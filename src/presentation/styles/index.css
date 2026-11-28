@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root {
+  /* Exclusive Dark Mode LAWD UFS Palette */
+  color-scheme: dark;
+  --bg: #090112;
+  --bg-subtle: #110421;
+  --fg: #f8f5ff;
+  --suave: #b5a4cf;
+  --superficie: #19092f;
+  --superficie-hover: #240e42;
+  --card-bg: rgba(20, 7, 38, 0.86);
+  --linha: rgba(199, 155, 255, 0.18);
+  --linha-forte: rgba(199, 155, 255, 0.34);
+  --acento: #8b3bff;
+  --acento-forte: #a366ff;
+  --acento-vivo: #b54dff;
+  --sobre-acento: #ffffff;
+  --maquina-bg: #06000c;
+  --maquina-surface: #130424;
+  --maquina-fg: #ffffff;
+  --maquina-suave: #cbb8e8;
+  --maquina-destaque: #d5b3ff;
+  --maquina-linha: rgba(255, 255, 255, 0.15);
+  --ok: #00d18f;
+  --warn: #fbbf24;
+  --danger: #fb7185;
+
+  --font-display: "MuseoModerno", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-tech: "Saira", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-tech {
+  font-family: var(--font-tech);
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+/* Signature LAWD card styling */
+.lawd-card {
+  background: var(--card-bg);
+  border: 1px solid var(--linha);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.lawd-card-active {
+  border-color: var(--acento);
+  box-shadow: 0 0 0 1px var(--acento), 0 16px 40px -14px rgba(139, 59, 255, 0.32);
+}
+
+.lawd-machine {
+  background: linear-gradient(155deg, #21073d 0%, #0d021c 56%, #18052e 100%);
+  color: var(--maquina-fg);
+  border: 1px solid var(--maquina-linha);
+}
+
+/* Subtle ambient floating animations (~20% calm motion inspired by margarida-transparencia-gov) */
+@keyframes orbFloatA {
+  0%, 100% {
+    transform: translate3d(-14px, -10px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(16px, 12px, 0) scale(1.03);
+  }
+}
+
+@keyframes orbFloatB {
+  0%, 100% {
+    transform: translate3d(16px, 10px, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-16px, -12px, 0) scale(0.98);
+  }
+}
+
+@keyframes orbFloatC {
+  0%, 100% {
+    transform: translate3d(-10px, 14px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(12px, -14px, 0) rotate(2.5deg);
+  }
+}
+
+@keyframes statusBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-orb-float-a {
+  will-change: transform;
+  animation: orbFloatA 13s ease-in-out infinite;
+}
+
+.animate-orb-float-b {
+  will-change: transform;
+  animation: orbFloatB 16s ease-in-out infinite;
+}
+
+.animate-orb-float-c {
+  will-change: transform;
+  animation: orbFloatC 19s ease-in-out infinite;
+}
+
+.animate-status-blink {
+  animation: statusBlink 1.3s steps(2) infinite;
+}
+
+.animate-gentle-bob {
+  animation: gentleBob 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-float-a,
+  .animate-orb-float-b,
+  .animate-orb-float-c,
+  .animate-status-blink,
+  .animate-gentle-bob {
+    animation: none !important;
+  }
+}

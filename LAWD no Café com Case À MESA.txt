@@ -1,0 +1,194 @@
+﻿LAWD no Café com Case À MESA 
+
+
+1.Título:  
+Stand Interativo[a] 
+
+
+2. Objetivo: 
+        Proporcionar visibilidade a LAWD, a partir de um tom acolhedor e convidativo.  A fim de  fomentar um espaço de troca (networking e feedback), avaliação de experiência do evento e despertar o interesse de novas pessoas  (Àrea de Ciências Humanas, Natureza e Comunicação) para conhecer a liga acadêmica e atuação como parceira do Café com Case À Mesa e na UFS.
+
+
+3. Proposta:
+Criar um jogo on-line, na qual seja divertido e descontraído sobre o tema aderindo o recorte alimentação e comunicação. Para isso será utilizada a técnica publicitária antropomorfismo ( consiste em descrever a atribuição de forma, fala, emoções ou intenções humanas a alimentos  ou objetos  inanimados), buscando personificar os ingredientes alimentares do cotidiano por meio de traços humanos, as pessoas precisaram responder a quatro perguntas que definiram qual ingrediente cada uma representaria. Essa estratégia transforma algo simples em um personagem divertido, capaz de criar afeto imediato, facilitar a memorização e fortalecer a identificação com a marca e a cultura sergipana. Por fim, será apresentada a última página com uma dinâmica de compatibilidade.
+
+
+4. Público-Alvo:
+Público Primário: estudantes de Comunicação da UFS e de outras instituições de ensino como a UNIT. Interesses: Mercado de trabalho; Networking;  Portfólio; Experiências práticas;
+Público Secundário: estudantes de áreas correlatas, da UFS e demais instituições de ensino. Na qual possuam interesse em: Direitos humanos; Políticas públicas; Segurança alimentar; Comunicação social; Impacto Social.
+
+
+5. Detalhamento da ação:
+A ação  desenvolvida no Stand da LAWD durante o Café com Case à Mesa será dividida em três etapas: abertura, experiência principal e encerramento.
+ 
+* Abertura: Concentra-se em uma apresentação breve, contendo no máximo um minuto, na qual será apresentada a LAWD, sua atuação e o processo criativo envolvido no desenvolvimento do site do Café com Case à Mesa. Nesse primeiro momento, também será realizada a entrega de um folder informativo ao participante, contendo informações sobre liga e o projeto desenvolvido.
+
+
+* Experiência principal:  Consiste em um jogo on-line interativo, composto por um conjunto de perguntas que permitirá ao participante descobrir com qual ingrediente regional sua personalidade mais se identifica. A dinâmica será conduzida  pela pergunta central:   Qual ingrediente regional você seria?, para chegar ao resultado, o participante responderá a quatro perguntas de múltipla escolha, elaboradas para identificar características de sua personalidade e relacioná-las a ingredientes representativos da gastronomia sergipana.
+
+
+* Encerramento: Após descobrir qual ingrediente representa sua personalidade, o jogador passa para a última fase, a dinâmica de compatibilidade. Na qual, ele será convidado a encontrar outro participante e combinar seus ingredientes revelados, a partir disso, o jogo apresentará a compatibilidade dos dois elementos. Dessa forma,  proporcionando uma experiência colaborativa e descontraída, que estimula a interação  entre os visitantes e valoriza a diversidade gastronômica regional.
+
+
+6. Duração prevista por participante:
+
+
+Ação
+	Tempo
+	Abertura: 
+	1 minuto
+	Apresentação de como funcionará a dinâmica
+	15 segundos
+	Responder quatro perguntas
+	1 minuto e meio
+	Revelação do ingrediente e entrega do adesivo:
+	15 segundos
+	Compatibilidade
+	30 segundos
+	Tempo total
+	3 minutos e meio
+	
+        7. Guia para a construção do jogo
+
+
+Cada alternativa tem uma pontuação previamente associada aos ingredientes, cada resposta soma  pontos para um ou mais ingredientes.  Ao final das quatro perguntas, o sistema identifica o ingrediente com maior pontuação, o resultado aparece com uma ilustração, o nome do alimento e uma descrição divertida da personalidade, como são seis ingredientes e apenas quatro perguntas, algumas alternativas precisarão pontuar mais de um ingrediente. Além disso, o sistema também deve ter um critério de desempate para garantir que todos recebam um resultado.
+
+
+8. Personalidades que o jogo precisa identificar:
+
+
+1. Amendoim: Afetuoso
+2. Milho: Generoso
+3. Macaxeira: Versátil
+4. Caranguejo: Protetor
+5. Coco: Tranquilo
+6. Aratú: Ágil
+
+
+9. Perguntas bases:
+*  Quando surge uma situação inesperada, como você reage?
+Entro de cabeça e procuro uma solução rapidamente. (Aratu)
+Mantenho a calma e observo antes de agir. (Coco)
+Penso em quem está comigo e em como podemos resolver juntos. (Caranguejo)
+* O que você mais valoriza nas suas relações com outras pessoas?
+Criar conexões, demonstrar carinho e estar presente. (Amendoim)
+Transmitir confiança, cuidar e proteger quem é importante para mim. (Carangueijo)
+Compartilhar, ajudar e fazer todos se sentirem incluídos. (Milho)
+* Quando você tem um objetivo para alcançar, qual é sua postura?
+Mantenho o foco e sigo determinado até conseguir. (Caranguejo)
+Se algo não funciona, me adapto e encontro outro caminho. (Macaxeira)
+Não desisto facilmente, mesmo quando aparecem dificuldades. (Carangueijo)
+* Qual frase mais representa sua personalidade?
+Gosto de deixar minha marca por onde passo. (Amendoim)
+Tenho energia de sobra e gosto de movimentar as coisas. (Aratu)
+Sou tranquilo, mas sei agir rapidamente quando necessário. (Coco)
+
+
+10. Regra de funcionamento
+
+
+Cada resposta escolhida soma 1 ponto para o ingrediente correspondente
+
+
+Ingredientes
+	Respostas Disponíveis
+	Amendoim
+	2
+	Aratu
+	2
+	Caranguejo
+	3
+	Coco
+	2
+	Macaxeira
+	1
+	Milho
+	1
+	
+
+
+
+* Personalidade principal: Ingredientes  com mais pontos
+* Personalidade secundária: Ingrediente com a segunda maior pontuação
+* Empate: Apresentar os dois ingredientes como personalidade predominante
+
+
+11. Compatibilidade
+
+
+Macaxeira + Caranguejo = 100%  Compatível  (Combinação sem defeito)
+Vocês combinam demais! Um se adapta a qualquer situação, enquanto o outro está sempre pronto para proteger. Juntos, formam uma dupla de confiança, daquelas que têm tudo para dar certo! 
+
+
+Macaxeira + Coco =  100%  Compatível  (Combinação sem defeito)
+Vocês combinam demais! Um se adapta a tudo, enquanto o outro tem paciência de sobra. Juntos, formam uma dupla que se completa, se entende e encara qualquer desafio. 
+
+
+Macaxeira + Aratu = 100%  Compatível  (Combinação sem defeito)
+Vocês combinam demais! Um encara qualquer aventura, enquanto o outro está sempre cheio de energia. Juntos, fazem acontecer e transformam qualquer momento em uma boa história!  
+
+
+Coco + Milho = 100%  Compatível   (Combinação sem defeito)
+Vocês combinam demais! Um é pura generosidade, o outro transmite tranquilidade. Juntos, encontram o equilíbrio perfeito e fazem tudo ficar mais leve!
+ 
+Coco + Aratu = 100 %  Compatível  (Combinação sem defeito)
+Vocês são parceiros de verdade! Um corre na frente, o outro mantém a calma. Juntos, encontram o ritmo perfeito e se entendem até no olhar! 
+
+
+Coco + Caranguejo = 100%  Compatível   (Combinação sem defeito)
+Vocês combinam demais! Um traz a calma, o outro traz a proteção. Juntos, formam uma dupla que transmite segurança, carinho e tranquilidade! 
+
+
+Aratu + Carangueijo =  100% Compatível  (Combinação sem defeito)
+Vocês combinam demais! Um é pura agilidade, o outro é proteção. Juntos, formam uma dupla que sabe agir na hora certa e cuidar um do outro! 
+
+
+Milho + Amendoim = 100% Compatível  (Combinação sem defeito)
+Vocês combinam demais! Um reparte, o outro retribui em dobro. Juntos, formam uma mistura de generosidade e afeto, daquelas que nunca deixam faltar carinho! 
+
+
+Macaxeira + Milho = 95%  Compatível (  Boa combinação) 
+Vocês combinam demais! Um é cheio de possibilidades, o outro não economiza na generosidade. Juntos, fazem uma dupla que tem tudo para dar certo! 
+
+
+Macaxeira + Amendoim = 85%  Compatível (  Boa combinação) 
+Vocês se completam! Um se adapta a qualquer situação, o outro demonstra carinho em cada detalhe. Com jeitinho, tudo se encaixa! 
+
+
+Coco + Amendoim = 85%  Compatível (  Boa combinação) 
+Vocês têm tudo para dar certo! Um traz tranquilidade, o outro espalha carinho. Juntos, deixam qualquer momento mais gostoso! 
+
+
+Caranguejo + Milho = 80% Compatível  (Química que pede tempero )
+Vocês têm jeitos diferentes de demonstrar cuidado: um protege, o outro compartilha. Com compreensão e um pouquinho de jogo de cintura, essa parceria fica ainda melhor! 
+
+
+Caranguejo + Amendoim = 80% Compatível  (Química que pede tempero )
+Vocês são aquela combinação que surpreende! Um cuida e protege, o outro enche de carinho. Só precisam encontrar o jeitinho certo de demonstrar tudo isso!
+
+
+Aratu + Amendoim = 70% Compatível ( Química que pede tempero )
+Vocês têm ritmos diferentes: um está sempre na correria, o outro gosta de aproveitar cada momento. Se cada um respeitar o tempo do outro, a parceria promete! 
+
+
+Aratu + Milho = 70% Compatível (Química que pede tempero )
+Vocês precisam acertar o compasso: um vive acelerado, o outro gosta de compartilhar sem pressa. Com paciência e compreensão, até os ritmos mais diferentes entram em sintonia! 
+
+
+12. Créditos:
+Quem escreveu este documento foi Flávia Silva Gomes. A ideia basilar  surgiu em uma reunião composta por: Ervany Leticia Dorea Carvalhal, Guilherme Lavrador Viana,  Pedro Lucas Souza Nascimento  e Flávia Silva Gomes. Após a reunião, houve diálogo no grupo, a integrante Lauane trouxe uma nova ideia complementar. 
+
+
+13. Referências:
+
+
+CELESTINO, Sabrina Victoria Durval; ROCHA, Maria Cândida Ferreira De Novaes. Manual de Comunicação do Café com Case 2026. [S.I]: [s. n.], 2026
+
+
+14. Anexo: 
+ Neste briefieng foi utilizado inteligência artificial (ChatGPT), a fim de compreender como conectar os alimentos às perguntas, realizar correções ortográficas, auxílio para a criança das perguntas base e respostas da compatibilidade..
+
+
+
+
+[a]Precisamos de um nome melhor ;(
