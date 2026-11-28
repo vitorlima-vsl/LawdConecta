@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { resetSeedParticipants } from '../_lib/db';
-import { sendError, sendJson } from '../_lib/http';
+import { resetSeedParticipants } from '../_lib/db.js';
+import { sendError, sendJson } from '../_lib/http.js';
 
 export default async function handler(
   req: VercelRequest,

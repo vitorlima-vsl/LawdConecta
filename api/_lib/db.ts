@@ -1,5 +1,5 @@
 import { neon } from '@neondatabase/serverless';
-import type { IngredientId } from '../../src/domain/entities/Ingredient';
+import type { IngredientId } from '../../src/domain/entities/Ingredient.js';
 import type {
   AcademicArea,
   CompatibilityInteraction,
@@ -9,21 +9,45 @@ import type {
   LawdAwareness,
   Participant,
   QuizAnswers,
-} from '../../src/domain/entities/Participant';
-import type { QuizEvaluationResult } from '../../src/domain/entities/QuizResult';
-import { buildSeedParticipants } from '../../src/infrastructure/persistence/seedParticipants';
-import { MAX_TOTAL_PARTICIPANTS } from './security';
+} from '../../src/domain/entities/Participant.js';
+import type { QuizEvaluationResult } from '../../src/domain/entities/QuizResult.js';
+import { buildSeedParticipants } from '../../src/infrastructure/persistence/seedParticipants.js';
+import { MAX_TOTAL_PARTICIPANTS } from './security.js';
 
 type SqlClient = ReturnType<typeof neon>;
 
 let cachedClient: SqlClient | null = null;
 let initializedPromise: Promise<void> | null = null;
 
-function getSql(): SqlClient {
-  const connectionString =
+function resolveConnectionString(): string | undefined {
+  const direct =
     process.env.DATABASE_URL ||
     process.env.POSTGRES_URL ||
-    process.env.NEON_DATABASE_URL;
+    process.env.NEON_DATABASE_URL ||
+    process.env.STORAGE_URL ||
+    process.env.STORAGE_DATABASE_URL ||
+    process.env.STORAGE_POSTGRES_URL;
+
+  if (direct) return direct;
+
+  // Fallback for any custom prefix configured in Vercel Storage (e.g. MYPREFIX_DATABASE_URL)
+  for (const [key, value] of Object.entries(process.env)) {
+    if (
+      value &&
+      value.startsWith('postgres') &&
+      (key.endsWith('_DATABASE_URL') ||
+        key.endsWith('_POSTGRES_URL') ||
+        key.endsWith('_URL'))
+    ) {
+      return value;
+    }
+  }
+
+  return undefined;
+}
+
+function getSql(): SqlClient {
+  const connectionString = resolveConnectionString();
 
   if (!connectionString) {
     throw new Error(

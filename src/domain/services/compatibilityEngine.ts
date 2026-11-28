@@ -1,10 +1,10 @@
 import {
   buildPairKey,
   COMPATIBILITY_MATRIX,
-} from '../data/compatibilityMatrix';
-import type { CompatibilityResult } from '../entities/Compatibility';
-import { INGREDIENT_IDS, type IngredientId } from '../entities/Ingredient';
-import type { InterestTag, Participant } from '../entities/Participant';
+} from '../data/compatibilityMatrix.js';
+import type { CompatibilityResult } from '../entities/Compatibility.js';
+import { INGREDIENT_IDS, type IngredientId } from '../entities/Ingredient.js';
+import type { InterestTag, Participant } from '../entities/Participant.js';
 
 export interface ParticipantCompatibilityMatch {
   readonly candidate: Participant;

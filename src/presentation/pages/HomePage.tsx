@@ -74,6 +74,7 @@ export const HomePage: React.FC = () => {
   const [answers, setAnswers] = useState<Partial<QuizAnswers>>({});
   const [questionIndex, setQuestionIndex] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const [currentParticipant, setCurrentParticipant] =
     useState<Participant | null>(null);
@@ -134,6 +135,7 @@ export const HomePage: React.FC = () => {
   const handleFinishQuiz = async (finalAnswers: QuizAnswers) => {
     if (!identification || isSubmitting) return;
     setIsSubmitting(true);
+    setSubmitError(null);
     try {
       const [
         { SubmitQuizUseCase, RecordCompatibilityCheckUseCase },
@@ -195,6 +197,12 @@ export const HomePage: React.FC = () => {
       setStage('result');
       void loadCompatibilityMatcher();
       scrollToTop();
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'Erro ao salvar sua resposta. Tente novamente em instantes.';
+      setSubmitError(msg);
     } finally {
       setIsSubmitting(false);
     }
@@ -305,6 +313,19 @@ export const HomePage: React.FC = () => {
 
       {stage === 'quiz' && identification && (
         <Suspense fallback={<StepLoadingFallback />}>
+          {submitError && (
+            <div
+              role="alert"
+              className="mb-3 rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium"
+              style={{
+                backgroundColor: 'rgba(225, 29, 72, 0.14)',
+                color: '#fda4af',
+                border: '1px solid rgba(225, 29, 72, 0.4)',
+              }}
+            >
+              {submitError}
+            </div>
+          )}
           <QuizFlow
             participantName={identification.fullName}
             answers={answers}

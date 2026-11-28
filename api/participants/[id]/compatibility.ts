@@ -1,12 +1,12 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import type { CompatibilityInteraction } from '../../../src/domain/entities/Participant';
-import { addCompatibilityCheck } from '../../_lib/db';
-import { getParam, parseRequestBody, sendError, sendJson } from '../../_lib/http';
+import type { CompatibilityInteraction } from '../../../src/domain/entities/Participant.js';
+import { addCompatibilityCheck } from '../../_lib/db.js';
+import { getParam, parseRequestBody, sendError, sendJson } from '../../_lib/http.js';
 import {
   extractClientIp,
   secondaryWriteLimiter,
   validateCompatibilityPayload,
-} from '../../_lib/security';
+} from '../../_lib/security.js';
 
 export default async function handler(
   req: VercelRequest,

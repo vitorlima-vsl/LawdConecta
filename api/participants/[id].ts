@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { deleteParticipantById, getParticipantById } from '../_lib/db';
-import { getParam, sendError, sendJson } from '../_lib/http';
+import { deleteParticipantById, getParticipantById } from '../_lib/db.js';
+import { getParam, sendError, sendJson } from '../_lib/http.js';
 
 export default async function handler(
   req: VercelRequest,

@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getDemosEnabled, setDemosEnabled } from '../../_lib/db';
-import { parseRequestBody, sendError, sendJson } from '../../_lib/http';
+import { getDemosEnabled, setDemosEnabled } from '../../_lib/db.js';
+import { parseRequestBody, sendError, sendJson } from '../../_lib/http.js';
 
 export default async function handler(
   req: VercelRequest,

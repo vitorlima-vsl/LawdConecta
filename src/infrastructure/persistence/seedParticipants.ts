@@ -4,9 +4,9 @@ import type {
   Participant,
   ParticipantIdentification,
   QuizAnswers,
-} from '../../domain/entities/Participant';
-import { calculateCompatibility } from '../../domain/services/compatibilityEngine';
-import { evaluateQuiz } from '../../domain/services/quizEngine';
+} from '../../domain/entities/Participant.js';
+import { calculateCompatibility } from '../../domain/services/compatibilityEngine.js';
+import { evaluateQuiz } from '../../domain/services/quizEngine.js';
 
 interface SeedParticipantSpec {
   readonly id: string;

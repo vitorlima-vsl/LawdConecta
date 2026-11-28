@@ -1,17 +1,17 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import type { Participant } from '../../src/domain/entities/Participant';
-import { evaluateQuiz } from '../../src/domain/services/quizEngine';
+import type { Participant } from '../../src/domain/entities/Participant.js';
+import { evaluateQuiz } from '../../src/domain/services/quizEngine.js';
 import {
   clearParticipants,
   listParticipants,
   saveParticipant,
-} from '../_lib/db';
-import { parseRequestBody, sendError, sendJson } from '../_lib/http';
+} from '../_lib/db.js';
+import { parseRequestBody, sendError, sendJson } from '../_lib/http.js';
 import {
   extractClientIp,
   submitParticipantLimiter,
   validateParticipantPayload,
-} from '../_lib/security';
+} from '../_lib/security.js';
 
 export default async function handler(
   req: VercelRequest,

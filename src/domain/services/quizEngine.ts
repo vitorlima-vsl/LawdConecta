@@ -1,14 +1,14 @@
-import { INGREDIENTS } from '../data/ingredients';
-import { QUIZ_QUESTIONS } from '../data/questions';
-import { INGREDIENT_IDS, type IngredientId } from '../entities/Ingredient';
-import type { QuizAnswers } from '../entities/Participant';
-import type { QuestionId, QuizOption } from '../entities/Question';
+import { INGREDIENTS } from '../data/ingredients.js';
+import { QUIZ_QUESTIONS } from '../data/questions.js';
+import { INGREDIENT_IDS, type IngredientId } from '../entities/Ingredient.js';
+import type { QuizAnswers } from '../entities/Participant.js';
+import type { QuestionId, QuizOption } from '../entities/Question.js';
 import type {
   IngredientRankingEntry,
   QuizEvaluationResult,
   ScoreMap,
   TieBreakReason,
-} from '../entities/QuizResult';
+} from '../entities/QuizResult.js';
 
 export interface AnswerValidationResult {
   readonly valid: boolean;

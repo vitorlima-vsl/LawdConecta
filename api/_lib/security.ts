@@ -1,5 +1,5 @@
 import type { VercelRequest } from '@vercel/node';
-import { INGREDIENT_IDS, type IngredientId } from '../../src/domain/entities/Ingredient';
+import { INGREDIENT_IDS, type IngredientId } from '../../src/domain/entities/Ingredient.js';
 import type {
   AcademicArea,
   CompatibilityInteraction,
@@ -7,8 +7,8 @@ import type {
   InstitutionType,
   LawdAwareness,
   Participant,
-} from '../../src/domain/entities/Participant';
-import { validateQuizAnswers } from '../../src/domain/services/quizEngine';
+} from '../../src/domain/entities/Participant.js';
+import { validateQuizAnswers } from '../../src/domain/services/quizEngine.js';
 
 export const MAX_PAYLOAD_BYTES = 16 * 1024; // 16 KB ceiling per request
 export const MAX_TOTAL_PARTICIPANTS = 5_000;
