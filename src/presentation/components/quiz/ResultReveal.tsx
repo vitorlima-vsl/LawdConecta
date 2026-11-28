@@ -569,7 +569,7 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
           <div className="min-w-0 flex-1">
             <span
               className="font-tech text-[11px] font-semibold uppercase tracking-widest"
-              style={{ color: 'var(--acento)' }}
+              style={{ color: 'var(--acento-texto)' }}
             >
               Personalidade Secundária
             </span>
@@ -598,7 +598,7 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
           <div>
             <span
               className="font-tech text-[11px] font-semibold uppercase tracking-widest"
-              style={{ color: 'var(--acento)' }}
+              style={{ color: 'var(--acento-texto)' }}
             >
               Avaliação do Stand • Feedback
             </span>
@@ -687,12 +687,13 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
       <div className="lawd-card rounded-2xl overflow-hidden">
         <button
           type="button"
+          aria-expanded={showBreakdown}
           onClick={() => setShowBreakdown((v) => !v)}
           className="w-full px-4 py-3.5 flex items-center justify-between gap-2 font-tech text-xs font-semibold uppercase tracking-wider cursor-pointer"
           style={{ color: 'var(--suave)' }}
         >
           <span className="inline-flex items-center gap-2">
-            <Terminal className="w-4 h-4" style={{ color: 'var(--acento)' }} />
+            <Terminal className="w-4 h-4" style={{ color: 'var(--acento-texto)' }} />
             Ver pontuação detalhada do algoritmo
           </span>
           {showBreakdown ? (

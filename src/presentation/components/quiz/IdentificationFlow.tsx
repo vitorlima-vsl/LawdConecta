@@ -152,7 +152,7 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
           className="inline-flex items-center gap-2 px-3 py-1 rounded-full font-tech text-xs font-semibold uppercase tracking-widest"
           style={{
             backgroundColor: 'var(--superficie)',
-            color: 'var(--acento)',
+            color: 'var(--acento-texto)',
             border: '1px solid var(--linha)',
           }}
         >
@@ -205,13 +205,17 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                     className="block font-tech text-xs font-semibold uppercase tracking-wider mb-1.5"
                     style={{ color: 'var(--suave)' }}
                   >
-                    Seu nome <span style={{ color: 'var(--acento)' }}>*</span>
+                    Seu nome <span style={{ color: 'var(--acento-texto)' }}>*</span>
                   </label>
                   <input
                     id="fullName"
                     type="text"
                     autoComplete="name"
                     autoFocus
+                    required
+                    aria-required="true"
+                    aria-invalid={Boolean(errors.fullName)}
+                    aria-describedby={errors.fullName ? 'err-fullName' : undefined}
                     placeholder="Ex: Maria Clara Santos"
                     value={draft.fullName}
                     onChange={(e) => updateField('fullName', e.target.value)}
@@ -226,6 +230,8 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                   />
                   {errors.fullName && (
                     <p
+                      id="err-fullName"
+                      role="alert"
                       className="text-xs font-medium mt-1.5"
                       style={{ color: 'var(--danger)' }}
                     >
@@ -241,7 +247,7 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                       className="block font-tech text-xs font-semibold uppercase tracking-wider mb-1.5"
                       style={{ color: 'var(--suave)' }}
                     >
-                      Idade <span style={{ color: 'var(--acento)' }}>*</span>
+                      Idade <span style={{ color: 'var(--acento-texto)' }}>*</span>
                     </label>
                     <input
                       id="age"
@@ -249,6 +255,10 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                       inputMode="numeric"
                       min={10}
                       max={110}
+                      required
+                      aria-required="true"
+                      aria-invalid={Boolean(errors.age)}
+                      aria-describedby={errors.age ? 'err-age' : undefined}
                       placeholder="Ex: 21"
                       value={draft.age}
                       onChange={(e) => updateField('age', e.target.value)}
@@ -263,6 +273,8 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                     />
                     {errors.age && (
                       <p
+                        id="err-age"
+                        role="alert"
                         className="text-xs font-medium mt-1.5"
                         style={{ color: 'var(--danger)' }}
                       >
@@ -317,7 +329,7 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
               <div>
                 <h2 className="font-display font-semibold text-2xl leading-tight">
                   De onde você vem,{' '}
-                  <span style={{ color: 'var(--acento)' }}>
+                  <span style={{ color: 'var(--acento-texto)' }}>
                     {draft.fullName.trim().split(' ')[0]}
                   </span>
                   ?
@@ -335,15 +347,17 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                   style={{ color: 'var(--suave)' }}
                 >
                   Instituição / Vínculo{' '}
-                  <span style={{ color: 'var(--acento)' }}>*</span>
+                  <span style={{ color: 'var(--acento-texto)' }}>*</span>
                 </span>
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Instituição ou vínculo">
                   {INSTITUTIONS.map((inst) => {
                     const selected = draft.institution === inst.value;
                     return (
                       <button
                         key={inst.value}
                         type="button"
+                        role="radio"
+                        aria-checked={selected}
                         onClick={() => updateField('institution', inst.value)}
                         className="text-left p-3.5 rounded-2xl transition-all cursor-pointer active:scale-[0.98]"
                         style={{
@@ -393,27 +407,30 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                   style={{ color: 'var(--suave)' }}
                 >
                   Área de estudo ou atuação{' '}
-                  <span style={{ color: 'var(--acento)' }}>*</span>
+                  <span style={{ color: 'var(--acento-texto)' }}>*</span>
                 </span>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Área de estudo ou atuação">
                   {AREAS.map((area) => {
                     const selected = draft.area === area;
                     return (
                       <button
                         key={area}
                         type="button"
+                        role="radio"
+                        aria-checked={selected}
                         onClick={() => updateField('area', area)}
-                        className="min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer active:scale-[0.98]"
+                        className="min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer active:scale-[0.98]"
                         style={{
                           backgroundColor: selected
                             ? 'var(--acento)'
                             : 'var(--superficie)',
                           color: selected ? '#ffffff' : 'var(--fg)',
                           border: selected
-                            ? '1.5px solid var(--acento)'
+                            ? '2px solid #e9ddff'
                             : '1.5px solid var(--linha)',
                         }}
                       >
+                        {selected && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
                         {area}
                       </button>
                     );
@@ -478,15 +495,16 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                   style={{ color: 'var(--suave)' }}
                 >
                   Seus temas favoritos{' '}
-                  <span style={{ color: 'var(--acento)' }}>*</span>
+                  <span style={{ color: 'var(--acento-texto)' }}>*</span>
                 </span>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Seus temas favoritos">
                   {INTERESTS.map((interest) => {
                     const selected = draft.interests.includes(interest);
                     return (
                       <button
                         key={interest}
                         type="button"
+                        aria-pressed={selected}
                         onClick={() => toggleInterest(interest)}
                         className="min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-all cursor-pointer active:scale-[0.98]"
                         style={{
@@ -522,15 +540,17 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                   style={{ color: 'var(--suave)' }}
                 >
                   Você já conhecia a LAWD UFS?{' '}
-                  <span style={{ color: 'var(--acento)' }}>*</span>
+                  <span style={{ color: 'var(--acento-texto)' }}>*</span>
                 </span>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Você já conhecia a LAWD UFS?">
                   {AWARENESS_OPTIONS.map((opt) => {
                     const selected = draft.knewLawdBefore === opt.value;
                     return (
                       <button
                         key={opt.value}
                         type="button"
+                        role="radio"
+                        aria-checked={selected}
                         onClick={() => updateField('knewLawdBefore', opt.value)}
                         className="p-3 rounded-2xl text-center transition-all cursor-pointer active:scale-[0.98]"
                         style={{
@@ -539,11 +559,12 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                             : 'var(--superficie)',
                           color: selected ? '#ffffff' : 'var(--fg)',
                           border: selected
-                            ? '1.5px solid var(--acento)'
+                            ? '2px solid #e9ddff'
                             : '1.5px solid var(--linha)',
                         }}
                       >
-                        <span className="block font-display font-semibold text-sm">
+                        <span className="inline-flex items-center justify-center gap-1 font-display font-semibold text-sm">
+                          {selected && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
                           {opt.label}
                         </span>
                         <span

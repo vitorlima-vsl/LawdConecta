@@ -124,7 +124,7 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
         <div className="flex items-center justify-between gap-2">
           <span
             className="font-tech text-xs font-semibold uppercase tracking-widest"
-            style={{ color: 'var(--acento)' }}
+            style={{ color: 'var(--acento-texto)' }}
           >
             Como funciona no stand
           </span>
@@ -167,7 +167,7 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
             >
               <span
                 className="font-tech text-[11px] font-bold tracking-widest"
-                style={{ color: 'var(--acento)' }}
+                style={{ color: 'var(--acento-texto)' }}
               >
                 ETAPA {item.step}
               </span>
@@ -196,7 +196,7 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
               className="w-8 h-8 rounded-xl inline-flex items-center justify-center shrink-0"
               style={{
                 backgroundColor: 'var(--superficie)',
-                color: 'var(--acento)',
+                color: 'var(--acento-texto)',
               }}
             >
               <Users className="w-4 h-4" />
@@ -231,7 +231,7 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
             type="button"
             onClick={onOpenQuickCompatibility}
             className="lawd-card rounded-2xl px-4 py-3 inline-flex items-center justify-center gap-2 font-tech text-xs font-semibold tracking-wide transition-colors hover:border-[var(--acento)] cursor-pointer"
-            style={{ color: 'var(--acento)' }}
+            style={{ color: 'var(--acento-texto)' }}
           >
             <HeartHandshake className="w-4 h-4 shrink-0" />
             Só testar compatibilidade

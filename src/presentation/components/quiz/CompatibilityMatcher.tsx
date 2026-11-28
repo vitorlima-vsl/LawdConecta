@@ -170,7 +170,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
           className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-tech text-xs font-semibold uppercase tracking-widest"
           style={{
             backgroundColor: 'var(--superficie)',
-            color: 'var(--acento)',
+            color: 'var(--acento-texto)',
             border: '1px solid var(--linha)',
           }}
         >
@@ -250,6 +250,8 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
       {compatibility && partnerProfile && (
         <div
           key={`${selfIngredient}-${partnerIngredient}-${selectedCandidateId ?? 'manual'}`}
+          aria-live="polite"
+          aria-atomic="true"
           className="lawd-machine rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 animate-step-in"
         >
           {selectedMatchEntry &&
@@ -517,6 +519,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
       <div className="lawd-card rounded-2xl overflow-hidden">
         <button
           type="button"
+          aria-expanded={showAllMatches}
           onClick={() => setShowAllMatches((v) => !v)}
           className="w-full px-4 py-3.5 flex items-center justify-between gap-2 font-tech text-xs font-semibold uppercase tracking-wider cursor-pointer"
           style={{ color: 'var(--suave)' }}
@@ -563,7 +566,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
                   </div>
                   <span
                     className="font-tech font-bold text-sm tabular-nums shrink-0"
-                    style={{ color: 'var(--acento)' }}
+                    style={{ color: 'var(--acento-texto)' }}
                   >
                     {item.percentage}%
                   </span>
@@ -582,7 +585,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
           className="w-full min-h-[50px] px-5 rounded-2xl font-display font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
           style={{
             backgroundColor: 'var(--superficie)',
-            color: 'var(--acento)',
+            color: 'var(--acento-texto)',
             border: '1.5px solid var(--acento)',
           }}
         >

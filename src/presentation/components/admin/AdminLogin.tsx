@@ -37,7 +37,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onAuthenticate }) => {
               className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest"
               style={{
                 backgroundColor: 'var(--superficie)',
-                color: 'var(--acento)',
+                color: 'var(--acento-texto)',
               }}
             >
               <Lock className="w-3 h-3" />

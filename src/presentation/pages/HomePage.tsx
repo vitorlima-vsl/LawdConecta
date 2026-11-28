@@ -107,6 +107,10 @@ export const HomePage: React.FC = () => {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Move focus to main content landmark so screen readers (TalkBack/VoiceOver/NVDA) read the new step from the top
+    window.requestAnimationFrame(() => {
+      document.getElementById('conteudo-principal')?.focus({ preventScroll: true });
+    });
   };
 
   const handleResetFlow = () => {
@@ -275,6 +279,14 @@ export const HomePage: React.FC = () => {
       statusText={statusText}
       onLogoClick={handleResetFlow}
     >
+      {/* Screen Reader Live Region for stage transitions */}
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {stage === 'identification' && `Etapa de identificação ${idSubStep} de 3`}
+        {stage === 'quiz' && `Quiz: pergunta ${questionIndex + 1} de 4`}
+        {stage === 'result' && 'Resultado do quiz revelado com sucesso.'}
+        {stage === 'compatibility' && 'Ranking e dinâmica de compatibilidade abertos.'}
+      </div>
+
       {stage === 'welcome' && (
         <WelcomeStep
           totalParticipants={recentParticipants.length}

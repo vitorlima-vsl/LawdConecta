@@ -4,6 +4,7 @@ import type { IngredientId } from '../../../domain/entities/Ingredient';
 interface IngredientIllustrationProps {
   readonly ingredientId: IngredientId;
   readonly className?: string;
+  readonly decorative?: boolean;
 }
 
 /**
@@ -13,11 +14,17 @@ interface IngredientIllustrationProps {
 export const IngredientIllustration: React.FC<IngredientIllustrationProps> = ({
   ingredientId,
   className = 'w-28 h-28',
+  decorative = false,
 }) => {
+  const a11yProps = (label: string) =>
+    decorative
+      ? ({ 'aria-hidden': true } as const)
+      : ({ role: 'img', 'aria-label': label } as const);
+
   switch (ingredientId) {
     case 'amendoim':
       return (
-        <svg viewBox="0 0 120 120" className={className} aria-label="Ilustração do Amendoim Afetuoso">
+        <svg viewBox="0 0 120 120" className={className} {...a11yProps('Ilustração do Amendoim Afetuoso')}>
           <defs>
             <linearGradient id="amendoimBody" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#F5C07A" />
@@ -63,7 +70,7 @@ export const IngredientIllustration: React.FC<IngredientIllustrationProps> = ({
 
     case 'milho':
       return (
-        <svg viewBox="0 0 120 120" className={className} aria-label="Ilustração do Milho Generoso">
+        <svg viewBox="0 0 120 120" className={className} {...a11yProps('Ilustração do Milho Generoso')}>
           <defs>
             <linearGradient id="milhoCob" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#FDE047" />
@@ -117,7 +124,7 @@ export const IngredientIllustration: React.FC<IngredientIllustrationProps> = ({
 
     case 'macaxeira':
       return (
-        <svg viewBox="0 0 120 120" className={className} aria-label="Ilustração da Macaxeira Versátil">
+        <svg viewBox="0 0 120 120" className={className} {...a11yProps('Ilustração da Macaxeira Versátil')}>
           <defs>
             <linearGradient id="macaxeiraRoot" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#B88456" />
@@ -159,7 +166,7 @@ export const IngredientIllustration: React.FC<IngredientIllustrationProps> = ({
 
     case 'caranguejo':
       return (
-        <svg viewBox="0 0 120 120" className={className} aria-label="Ilustração do Caranguejo Protetor">
+        <svg viewBox="0 0 120 120" className={className} {...a11yProps('Ilustração do Caranguejo Protetor')}>
           <defs>
             <linearGradient id="crabShell" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#FB7185" />
@@ -191,7 +198,7 @@ export const IngredientIllustration: React.FC<IngredientIllustrationProps> = ({
 
     case 'coco':
       return (
-        <svg viewBox="0 0 120 120" className={className} aria-label="Ilustração do Coco Tranquilo">
+        <svg viewBox="0 0 120 120" className={className} {...a11yProps('Ilustração do Coco Tranquilo')}>
           <defs>
             <linearGradient id="cocoGreen" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#34D399" />
@@ -226,7 +233,7 @@ export const IngredientIllustration: React.FC<IngredientIllustrationProps> = ({
 
     case 'aratu':
       return (
-        <svg viewBox="0 0 120 120" className={className} aria-label="Ilustração do Aratu Ágil">
+        <svg viewBox="0 0 120 120" className={className} {...a11yProps('Ilustração do Aratu Ágil')}>
           <defs>
             <linearGradient id="aratuGrad" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#FB923C" />

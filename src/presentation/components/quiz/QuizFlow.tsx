@@ -141,7 +141,7 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
                       backgroundColor: isSelected
                         ? 'rgba(255,255,255,0.22)'
                         : 'var(--card-bg)',
-                      color: isSelected ? '#ffffff' : 'var(--acento)',
+                      color: isSelected ? '#ffffff' : 'var(--acento-texto)',
                       border: isSelected
                         ? '1px solid rgba(255,255,255,0.35)'
                         : '1px solid var(--linha)',
@@ -235,15 +235,20 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
                   onChangeIndex(idx);
                 }
               }}
-              aria-label={`Ir para pergunta ${idx + 1}`}
-              className="h-2 rounded-full transition-all duration-300 cursor-pointer disabled:cursor-default"
+              aria-label={`Pergunta ${idx + 1} (${active ? 'atual' : answered ? 'respondida' : 'pendente'})`}
+              className="h-2.5 rounded-full transition-all duration-300 cursor-pointer disabled:cursor-default"
               style={{
                 width: active ? '28px' : '10px',
                 backgroundColor: active
-                  ? 'var(--acento)'
+                  ? '#ffffff'
                   : answered
                     ? 'var(--ok)'
-                    : 'var(--linha)',
+                    : 'transparent',
+                border: active
+                  ? '2px solid var(--acento)'
+                  : answered
+                    ? '2px solid var(--ok)'
+                    : '2px solid var(--linha-forte)',
               }}
             />
           );

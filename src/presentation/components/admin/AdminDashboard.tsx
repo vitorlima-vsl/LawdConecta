@@ -404,7 +404,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </span>
           <p
             className="font-tech font-bold text-3xl tabular-nums"
-            style={{ color: 'var(--acento)' }}
+            style={{ color: 'var(--acento-texto)' }}
           >
             {analytics.knewLawdRate}%
           </p>
@@ -448,7 +448,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <div className="lawd-card rounded-3xl p-5 lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-display font-semibold text-lg flex items-center gap-2">
-              <Sparkles className="w-4 h-4" style={{ color: 'var(--acento)' }} />
+              <Sparkles className="w-4 h-4" style={{ color: 'var(--acento-texto)' }} />
               Distribuição dos Ingredientes
             </h2>
             <span
@@ -506,7 +506,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <div className="lawd-card rounded-3xl p-5 lg:col-span-5 space-y-5">
           <div>
             <h2 className="font-display font-semibold text-lg flex items-center gap-2 mb-3">
-              <Users className="w-4 h-4" style={{ color: 'var(--acento)' }} />
+              <Users className="w-4 h-4" style={{ color: 'var(--acento-texto)' }} />
               Instituições & Áreas
             </h2>
 
@@ -525,7 +525,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   </span>
                   <span
                     className="font-tech font-bold text-sm tabular-nums shrink-0"
-                    style={{ color: 'var(--acento)' }}
+                    style={{ color: 'var(--acento-texto)' }}
                   >
                     {analytics.institutionCounts[inst]}
                   </span>
@@ -767,7 +767,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       className="min-h-[38px] px-3 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
                       style={{
                         backgroundColor: 'var(--card-bg)',
-                        color: 'var(--acento)',
+                        color: 'var(--acento-texto)',
                         border: '1px solid var(--linha)',
                       }}
                     >
@@ -1258,7 +1258,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <div>
                   <span
                     className="font-tech text-[11px] font-semibold uppercase tracking-widest"
-                    style={{ color: 'var(--acento)' }}
+                    style={{ color: 'var(--acento-texto)' }}
                   >
                     Ficha do Participante
                   </span>
@@ -1369,7 +1369,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <p style={{ color: 'var(--suave)' }}>
                         → {chosenOption?.text}{' '}
                         {chosenOption && (
-                          <strong style={{ color: 'var(--acento)' }}>
+                          <strong style={{ color: 'var(--acento-texto)' }}>
                             ({INGREDIENTS[chosenOption.ingredientId].name})
                           </strong>
                         )}
@@ -1408,7 +1408,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         </span>
                         <strong
                           className="font-tech tabular-nums"
-                          style={{ color: 'var(--acento)' }}
+                          style={{ color: 'var(--acento-texto)' }}
                         >
                           {chk.percentage}%
                         </strong>

@@ -13,6 +13,7 @@
   --linha: rgba(199, 155, 255, 0.18);
   --linha-forte: rgba(199, 155, 255, 0.34);
   --acento: #8b3bff;
+  --acento-texto: #c79bff;
   --acento-forte: #a366ff;
   --acento-vivo: #b54dff;
   --sobre-acento: #ffffff;
@@ -22,9 +23,9 @@
   --maquina-suave: #cbb8e8;
   --maquina-destaque: #d5b3ff;
   --maquina-linha: rgba(255, 255, 255, 0.15);
-  --ok: #00d18f;
-  --warn: #fbbf24;
-  --danger: #fb7185;
+  --ok: #34d399;
+  --warn: #fde047;
+  --danger: #fda4af;
 
   --font-display: "MuseoModerno", ui-rounded, "Segoe UI", system-ui, sans-serif;
   --font-tech: "Saira", ui-sans-serif, system-ui, sans-serif;
@@ -34,6 +35,39 @@
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2.5px solid #c79bff;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: #8b3bff;
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 0 0 0.75rem 0;
+}
+
+.skip-link:focus {
+  left: 0;
 }
 
 html {

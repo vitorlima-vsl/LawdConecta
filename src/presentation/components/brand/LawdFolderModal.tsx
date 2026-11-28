@@ -1,5 +1,5 @@
 import { Code2, HeartHandshake, Sparkles, Users, X } from 'lucide-react';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { LawdBrandMark, LawdChevrons } from './LawdLogo';
 
@@ -9,13 +9,22 @@ interface LawdFolderModalProps {
 }
 
 /**
- * Digital Leaflet ("Folder Informativo" — Briefing Section 5 Abertura & Section 12 Créditos)
- * introducing LAWD UFS, the creative process behind Café com Case À MESA, and the team.
+ * Digital Leaflet ("Folder Informativo" — Briefing Section 5 Abertura)
+ * introducing LAWD UFS and the creative process behind Café com Case À MESA.
  */
 export const LawdFolderModal: React.FC<LawdFolderModalProps> = ({
   open,
   onClose,
 }) => {
+  useEffect(() => {
+    if (!open) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [open, onClose]);
+
   if (!open || typeof document === 'undefined') return null;
 
   return createPortal(

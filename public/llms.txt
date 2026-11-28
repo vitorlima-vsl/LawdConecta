@@ -1,0 +1,7 @@
+# Lawd Conecta — Stand Interativo LAWD UFS
+
+> Quiz interativo de personalidade com ingredientes da gastronomia sergipana e dinâmica de compatibilidade para o evento Café com Case À MESA (UFS).
+
+## Links Principais
+- [Início — Quiz de Ingredientes Sergipanos](https://lawd-conecta.vercel.app/)
+- [LAWD UFS — Liga Acadêmica de Desenvolvimento Web](https://lawd-ufs.github.io/http/)

@@ -24,6 +24,9 @@ export const AppShell: React.FC<AppShellProps> = ({
 
   return (
     <div className="relative min-h-dvh flex flex-col">
+      <a href="#conteudo-principal" className="skip-link font-tech text-xs uppercase tracking-wider">
+        Pular para o conteúdo principal
+      </a>
       <AmbientOrbsCanvas />
 
       {/* Sticky Top Chrome (Dark Mode LAWD UFS) */}
@@ -101,6 +104,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             className="w-full h-[3px] overflow-hidden"
             style={{ backgroundColor: 'var(--superficie)' }}
             role="progressbar"
+            aria-label="Progresso do quiz"
             aria-valuenow={Math.round(progressPercent)}
             aria-valuemin={0}
             aria-valuemax={100}
@@ -118,7 +122,9 @@ export const AppShell: React.FC<AppShellProps> = ({
       </header>
 
       <main
-        className={`relative z-10 flex-1 w-full mx-auto px-4 pt-5 pb-12 sm:pt-7 ${
+        id="conteudo-principal"
+        tabIndex={-1}
+        className={`relative z-10 flex-1 w-full mx-auto px-4 pt-5 pb-12 sm:pt-7 focus:outline-none ${
           wide ? 'max-w-5xl' : 'max-w-[38rem]'
         }`}
       >
@@ -136,7 +142,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           style={{ color: 'var(--suave)' }}
         >
           <p className="font-tech tracking-wide">
-            <strong style={{ color: 'var(--acento)' }}>LAWD UFS</strong> • Café
+            <strong style={{ color: 'var(--acento-texto)' }}>LAWD UFS</strong> • Café
             com Case À MESA
           </p>
           <p className="text-[11px]">
