@@ -93,142 +93,12 @@ export const DuplasPage: React.FC = () => {
   return (
     <AppShell wide statusText="Painel Ao Vivo">
       <section className="animate-step-in">
-        {/* Compact Top Bar for Portrait / Mobile Monitors (< lg) so Duplas stay at the top! */}
-        <div className="lg:hidden lawd-machine rounded-2xl px-4 py-3 mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-tech text-[11px] font-semibold uppercase tracking-wider"
-              style={{
-                backgroundColor: 'var(--superficie)',
-                color: 'var(--ok)',
-                border: '1px solid var(--ok)',
-              }}
-            >
-              <span
-                className={`w-2 h-2 rounded-full ${
-                  autoRefresh ? 'animate-status-blink' : ''
-                }`}
-                style={{ backgroundColor: 'var(--ok)' }}
-              />
-              {autoRefresh ? 'Ao Vivo' : 'Pausado'}
-            </span>
-
-            <div className="flex items-center gap-3 font-tech text-xs tabular-nums">
-              <span>
-                <strong className="text-white">{participants.length}</strong>{' '}
-                <span style={{ color: 'var(--suave)' }}>mesa</span>
-              </span>
-              <span>
-                <strong style={{ color: 'var(--ok)' }}>
-                  {couplesNewestFirst.length}
-                </strong>{' '}
-                <span style={{ color: 'var(--suave)' }}>duplas</span>
-              </span>
-              <span>
-                <strong style={{ color: 'var(--warn)' }}>
-                  {unpaired.length}
-                </strong>{' '}
-                <span style={{ color: 'var(--suave)' }}>espera</span>
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setAutoRefresh((v) => !v)}
-              aria-label={
-                autoRefresh
-                  ? 'Pausar atualização automática'
-                  : 'Retomar atualização automática'
-              }
-              className="h-8 px-2.5 rounded-lg font-tech text-[11px] font-semibold uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer"
-              style={{
-                backgroundColor: 'var(--superficie)',
-                color: 'var(--fg)',
-                border: '1px solid var(--linha)',
-              }}
-            >
-              {autoRefresh ? (
-                <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-              ) : (
-                <Play className="w-3.5 h-3.5" aria-hidden="true" />
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => void fetchLatest()}
-              disabled={isRefreshing}
-              aria-label="Atualizar duplas agora"
-              className="h-8 w-8 rounded-lg inline-flex items-center justify-center cursor-pointer disabled:opacity-50"
-              style={{
-                backgroundColor: 'var(--superficie)',
-                color: 'var(--fg)',
-                border: '1px solid var(--linha)',
-              }}
-            >
-              <RefreshCw
-                className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`}
-                aria-hidden="true"
-              />
-            </button>
-          </div>
-        </div>
-
-        {/* Portrait / Mobile Waiting Spotlight (shown right above Duplas ONLY when someone is waiting!) */}
-        {unpaired.length > 0 && (
-          <div className="lg:hidden mb-4 space-y-2.5" aria-live="polite">
-            {unpaired.map((person) => {
-              const primaryId = person.result.primaryIngredients[0];
-              const profile = INGREDIENTS[primaryId];
-              const bestTargets = getBestMatchesFor(primaryId, 3)
-                .filter((m) => m.percentage === 100)
-                .map((m) => INGREDIENTS[m.ingredientB].name);
-
-              return (
-                <div
-                  key={`mob-wait-${person.id}`}
-                  className="lawd-card rounded-2xl p-3.5 flex items-center justify-between gap-3"
-                  style={{
-                    borderColor: 'var(--warn)',
-                    boxShadow: '0 0 0 1px var(--warn)',
-                  }}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <IngredientIllustration
-                      ingredientId={primaryId}
-                      className="w-12 h-12 shrink-0"
-                    />
-                    <div className="min-w-0">
-                      <span
-                        className="font-tech text-[10px] font-bold uppercase tracking-wider block"
-                        style={{ color: 'var(--warn)' }}
-                      >
-                        #{person.registrationNumber} Em Espera • {profile.name}
-                      </span>
-                      <p className="font-display font-bold text-base text-white truncate">
-                        {person.identification.fullName}
-                      </p>
-                      {bestTargets.length > 0 && (
-                        <p className="text-[11px] truncate" style={{ color: 'var(--suave)' }}>
-                          100% com: <strong className="text-white">{bestTargets.join(' • ')}</strong>
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Desktop / Wide 2-Column Layout: Left Sidebar (Status + Queue) | Right Main Focus (Duplas) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* LEFT SIDEBAR ON PC (lg:col-span-4, sticky) */}
-          <aside className="hidden lg:block lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+        {/* Mobile (< md): stacked just like before. PC / Monitor (>= md): Status + Queue lateral on left, Duplas in focus on right */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          {/* STATUS + WAITING QUEUE (full stacked on mobile, sticky lateral column on PC/monitor) */}
+          <aside className="md:col-span-5 lg:col-span-4 md:sticky md:top-20 space-y-5">
             <div className="lawd-machine rounded-3xl p-5 space-y-4 shadow-2xl">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span
                   className="inline-flex items-center gap-2 px-3 py-1 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest"
                   style={{
@@ -298,25 +168,25 @@ export const DuplasPage: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <h1 className="font-display font-bold text-xl text-white leading-tight">
+                <h1 className="font-display font-bold text-xl sm:text-2xl md:text-xl text-white leading-tight">
                   Duplas à Mesa •{' '}
                   <span style={{ color: 'var(--acento-texto)' }}>
                     Lawd Conecta
                   </span>
                 </h1>
                 <p
-                  className="text-xs leading-relaxed"
+                  className="text-xs sm:text-sm md:text-xs leading-relaxed"
                   style={{ color: 'var(--suave)' }}
                 >
                   Duplas <strong>100%</strong> ficam fechadas definitivamente;
-                  duplas provisórias (&lt; 100%) evoluem se chegar maior
-                  afinidade.
+                  duplas provisórias (&lt; 100%) evoluem automaticamente se
+                  chegar um par de maior afinidade!
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-2.5">
                 <div
-                  className="rounded-2xl p-2.5 text-center"
+                  className="rounded-2xl p-2.5 sm:p-3 md:p-2.5 text-center"
                   style={{
                     backgroundColor: 'var(--superficie)',
                     border: '1px solid var(--linha)',
@@ -326,14 +196,14 @@ export const DuplasPage: React.FC = () => {
                     className="block font-tech text-[10px] uppercase tracking-wider"
                     style={{ color: 'var(--suave)' }}
                   >
-                    Mesa
+                    Na Mesa
                   </span>
                   <strong className="font-tech text-2xl text-white tabular-nums">
                     {participants.length}
                   </strong>
                 </div>
                 <div
-                  className="rounded-2xl p-2.5 text-center"
+                  className="rounded-2xl p-2.5 sm:p-3 md:p-2.5 text-center"
                   style={{
                     backgroundColor: 'var(--superficie)',
                     border: '1px solid var(--linha)',
@@ -353,7 +223,7 @@ export const DuplasPage: React.FC = () => {
                   </strong>
                 </div>
                 <div
-                  className="rounded-2xl p-2.5 text-center"
+                  className="rounded-2xl p-2.5 sm:p-3 md:p-2.5 text-center"
                   style={{
                     backgroundColor: 'var(--superficie)',
                     border: '1px solid var(--linha)',
@@ -363,7 +233,7 @@ export const DuplasPage: React.FC = () => {
                     className="block font-tech text-[10px] uppercase tracking-wider"
                     style={{ color: 'var(--suave)' }}
                   >
-                    Espera
+                    Em Espera
                   </span>
                   <strong
                     className="font-tech text-2xl tabular-nums"
@@ -378,14 +248,14 @@ export const DuplasPage: React.FC = () => {
                 className="font-tech text-[11px] text-right tabular-nums"
                 style={{ color: 'var(--suave)' }}
               >
-                Atualizado: {formattedTime}
+                Última atualização: {formattedTime}
               </p>
             </div>
 
-            {/* Sidebar Waiting Queue */}
-            <div aria-live="polite" className="space-y-2.5">
+            {/* EM ESPERA NA FILA */}
+            <div aria-live="polite" className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-display font-bold text-base flex items-center gap-2">
+                <h2 className="font-display font-bold text-lg md:text-base flex items-center gap-2">
                   <Clock
                     className="w-4 h-4"
                     style={{ color: 'var(--warn)' }}
@@ -394,15 +264,15 @@ export const DuplasPage: React.FC = () => {
                   Em Espera na Fila
                 </h2>
                 <span
-                  className="font-tech text-[10px] uppercase tracking-wider"
+                  className="font-tech text-[11px] uppercase tracking-wider"
                   style={{ color: 'var(--suave)' }}
                 >
-                  #ID menor
+                  Prioridade #ID menor
                 </span>
               </div>
 
               {unpaired.length > 0 ? (
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   {unpaired.map((person) => {
                     const primaryId = person.result.primaryIngredients[0];
                     const profile = INGREDIENTS[primaryId];
@@ -433,7 +303,7 @@ export const DuplasPage: React.FC = () => {
                                 border: '1px solid var(--warn)',
                               }}
                             >
-                              #{person.registrationNumber} • AGUARDANDO
+                              #{person.registrationNumber} • AGUARDANDO PAR
                             </span>
                             <p className="font-display font-bold text-base text-white leading-tight truncate mt-1">
                               {person.identification.fullName}
@@ -472,7 +342,7 @@ export const DuplasPage: React.FC = () => {
                 </div>
               ) : (
                 <div
-                  className="lawd-card rounded-2xl p-3.5 flex items-center gap-2.5 text-xs"
+                  className="lawd-card rounded-2xl p-4 flex items-center gap-3 text-sm md:text-xs"
                   style={{ color: 'var(--suave)' }}
                 >
                   <Sparkles
@@ -482,18 +352,18 @@ export const DuplasPage: React.FC = () => {
                   />
                   <span>
                     {loading
-                      ? 'Carregando fila...'
+                      ? 'Carregando fila da mesa...'
                       : participants.length === 0
-                        ? 'Ninguém na mesa ainda.'
-                        : 'Ninguém em espera! Todas as duplas estão formadas.'}
+                        ? 'Ninguém na mesa ainda. Escaneie o QR Code no stand para inaugurar!'
+                        : 'Ninguém em espera! Todas as duplas atuais já foram formadas.'}
                   </span>
                 </div>
               )}
             </div>
           </aside>
 
-          {/* RIGHT MAIN STAGE: DUPLAS MAIS RECENTES IN IMMEDIATE FOCUS */}
-          <div className="lg:col-span-8 space-y-3.5">
+          {/* MAIN FOCUS: DUPLAS MAIS RECENTES */}
+          <div className="md:col-span-7 lg:col-span-8 space-y-3.5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display font-bold text-xl sm:text-2xl flex items-center gap-2">
                 <HeartHandshake
