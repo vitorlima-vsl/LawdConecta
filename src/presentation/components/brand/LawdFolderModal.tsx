@@ -1,4 +1,4 @@
-import { Code2, Globe, HeartHandshake, Sparkles, Users, X } from 'lucide-react';
+import { Code2, HeartHandshake, Sparkles, Users, X } from 'lucide-react';
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { LawdBrandMark, LawdChevrons } from './LawdLogo';
@@ -108,24 +108,6 @@ export const LawdFolderModal: React.FC<LawdFolderModalProps> = ({
               </div>
             );
           })}
-        </div>
-
-        <div
-          className="rounded-2xl p-3.5 space-y-1.5 text-xs"
-          style={{
-            backgroundColor: 'var(--superficie)',
-            border: '1px solid var(--linha)',
-            color: 'var(--suave)',
-          }}
-        >
-          <p className="font-tech font-semibold uppercase tracking-wider text-[#d5b3ff] flex items-center gap-1.5">
-            <Globe className="w-3.5 h-3.5" />
-            Idealização da Ação — Equipe LAWD
-          </p>
-          <p className="leading-relaxed">
-            Flávia Silva Gomes, Ervany Leticia Dorea Carvalhal, Guilherme
-            Lavrador Viana, Pedro Lucas Souza Nascimento e Lauane.
-          </p>
         </div>
 
         <button

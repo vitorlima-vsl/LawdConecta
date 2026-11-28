@@ -844,21 +844,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </section>
       )}
 
-      {/* Briefing Credits Footer */}
-      <section
-        className="lawd-card rounded-2xl p-4 text-xs space-y-1"
-        style={{ color: 'var(--suave)' }}
-      >
-        <p className="font-tech font-semibold uppercase tracking-wider" style={{ color: 'var(--acento)' }}>
-          Créditos da Concepção — Café com Case À MESA (LAWD UFS)
-        </p>
-        <p>
-          Idealização e briefing: Flávia Silva Gomes, Ervany Leticia Dorea
-          Carvalhal, Guilherme Lavrador Viana, Pedro Lucas Souza Nascimento e
-          Lauane.
-        </p>
-      </section>
-
       {/* Confirmation Modal for Demo Toggle, Reset & Clear Actions */}
       {pendingAction &&
         typeof document !== 'undefined' &&
