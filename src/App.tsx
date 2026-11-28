@@ -9,9 +9,16 @@ const AdminPage = lazy(() =>
   }))
 );
 
+const DuplasPage = lazy(() =>
+  import('./presentation/pages/DuplasPage').then((m) => ({
+    default: m.DuplasPage,
+  }))
+);
+
 const AppRoutes: React.FC = () => {
   const pathname = usePathname();
   const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
+  const isDuplas = pathname === '/duplas' || pathname.startsWith('/duplas/');
 
   if (isAdmin) {
     return (
@@ -23,6 +30,20 @@ const AppRoutes: React.FC = () => {
         }
       >
         <AdminPage />
+      </Suspense>
+    );
+  }
+
+  if (isDuplas) {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-dvh flex items-center justify-center font-tech text-xs uppercase tracking-widest opacity-70">
+            Carregando duplas...
+          </div>
+        }
+      >
+        <DuplasPage />
       </Suspense>
     );
   }

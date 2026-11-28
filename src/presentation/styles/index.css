@@ -32,8 +32,8 @@
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* High Contrast Mode (Color-blind, Low Vision & Bright Sunlight Accessibility) */
-:root[data-contrast="high"] {
+/* High Contrast Mode (Low Vision, Bright Sunlight & Achromatopsia) */
+:root[data-vision="high-contrast"] {
   --bg: #000000;
   --bg-subtle: #000000;
   --fg: #ffffff;
@@ -41,7 +41,7 @@
   --superficie: #0a0a0a;
   --superficie-hover: #1a1a1a;
   --card-bg: #000000;
-  --linha: rgba(255, 255, 255, 0.72);
+  --linha: rgba(255, 255, 255, 0.78);
   --linha-forte: #ffffff;
   --acento: #6a18e0;
   --acento-texto: #fde047;
@@ -54,28 +54,84 @@
   --maquina-suave: #f5f5f5;
   --maquina-destaque: #fde047;
   --maquina-linha: #fde047;
-  --ok: #4ade80;
-  --warn: #fde047;
-  --danger: #fda4af;
+  --ok: #fde047;
+  --warn: #ffffff;
+  --danger: #fde047;
 }
 
-:root[data-contrast="high"] .lawd-ambient-bg {
+:root[data-vision="high-contrast"] .lawd-ambient-bg {
   display: none !important;
 }
 
-:root[data-contrast="high"] .lawd-machine {
+:root[data-vision="high-contrast"] .lawd-machine {
   background: #000000 !important;
   border: 2px solid #fde047 !important;
 }
 
-:root[data-contrast="high"] .lawd-card {
+:root[data-vision="high-contrast"] .lawd-card {
   background: #000000 !important;
-  border: 2px solid rgba(255, 255, 255, 0.8) !important;
+  border: 2px solid rgba(255, 255, 255, 0.85) !important;
 }
 
-:root[data-contrast="high"] .lawd-card-active {
+:root[data-vision="high-contrast"] .lawd-card-active {
   border-color: #fde047 !important;
   box-shadow: 0 0 0 2px #fde047 !important;
+}
+
+/* Color-Blind Mode 1: Protanopia / Deuteranopia (Red-Green) — Okabe-Ito Blue + Gold Palette */
+:root[data-vision="deuteranopia"] {
+  --bg: #06101f;
+  --bg-subtle: #0b192e;
+  --fg: #f8fafc;
+  --suave: #cbd5e1;
+  --superficie: #0f223d;
+  --superficie-hover: #163056;
+  --card-bg: rgba(11, 25, 46, 0.95);
+  --linha: rgba(86, 180, 233, 0.34);
+  --linha-forte: rgba(86, 180, 233, 0.7);
+  --acento: #0072b2;
+  --acento-texto: #7dd3fc;
+  --acento-forte: #56b4e9;
+  --acento-vivo: #0284c7;
+  --maquina-bg: #040b16;
+  --maquina-surface: #0b192e;
+  --maquina-destaque: #f0e442;
+  --ok: #56b4e9;
+  --warn: #f0e442;
+  --danger: #ffad60;
+}
+
+:root[data-vision="deuteranopia"] .lawd-machine {
+  background: linear-gradient(155deg, #0c2342 0%, #050e1c 60%, #0a1b33 100%) !important;
+  border-color: rgba(86, 180, 233, 0.45) !important;
+}
+
+/* Color-Blind Mode 2: Tritanopia (Blue-Yellow) — Cyan + Rose-Magenta Palette */
+:root[data-vision="tritanopia"] {
+  --bg: #0c0612;
+  --bg-subtle: #160a20;
+  --fg: #ffffff;
+  --suave: #e2d9eb;
+  --superficie: #1e0f2c;
+  --superficie-hover: #2b153f;
+  --card-bg: rgba(24, 11, 36, 0.95);
+  --linha: rgba(34, 211, 238, 0.35);
+  --linha-forte: rgba(34, 211, 238, 0.72);
+  --acento: #be185d;
+  --acento-texto: #67e8f9;
+  --acento-forte: #22d3ee;
+  --acento-vivo: #db2777;
+  --maquina-bg: #07030b;
+  --maquina-surface: #140820;
+  --maquina-destaque: #67e8f9;
+  --ok: #22d3ee;
+  --warn: #fda4af;
+  --danger: #fb7185;
+}
+
+:root[data-vision="tritanopia"] .lawd-machine {
+  background: linear-gradient(155deg, #2a0d29 0%, #0a040f 60%, #170926 100%) !important;
+  border-color: rgba(34, 211, 238, 0.45) !important;
 }
 
 * {
