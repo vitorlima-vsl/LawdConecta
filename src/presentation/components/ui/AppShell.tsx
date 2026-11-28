@@ -257,9 +257,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                   backgroundColor: active
                     ? 'var(--acento)'
                     : 'var(--superficie)',
-                  color: active ? '#ffffff' : 'var(--fg)',
+                  color: active ? 'var(--sobre-acento)' : 'var(--fg)',
                   border: active
-                    ? '1.5px solid #ffffff'
+                    ? '2px solid var(--fg)'
                     : '1px solid var(--linha)',
                 }}
               >
@@ -270,7 +270,8 @@ export const AppShell: React.FC<AppShellProps> = ({
                   <span
                     className="text-[11px] block mt-0.5 leading-tight"
                     style={{
-                      color: active ? 'rgba(255,255,255,0.88)' : 'var(--suave)',
+                      color: active ? 'var(--sobre-acento)' : 'var(--suave)',
+                      opacity: active ? 0.85 : 1,
                     }}
                   >
                     {opt.desc}
@@ -388,7 +389,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 className="h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 font-tech text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors"
                 style={{
                   backgroundColor: 'var(--acento)',
-                  color: '#ffffff',
+                  color: 'var(--sobre-acento)',
                 }}
               >
                 <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -409,9 +410,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                   backgroundColor: hasCustomA11y
                     ? 'var(--acento)'
                     : 'var(--superficie)',
-                  color: hasCustomA11y ? '#ffffff' : 'var(--fg)',
+                  color: hasCustomA11y ? 'var(--sobre-acento)' : 'var(--fg)',
                   border: hasCustomA11y
-                    ? '1.5px solid var(--acento-texto)'
+                    ? '1.5px solid var(--fg)'
                     : '1px solid var(--linha)',
                 }}
               >
@@ -468,7 +469,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 className="h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 font-tech text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors"
                 style={{
                   backgroundColor: 'var(--acento)',
-                  color: '#ffffff',
+                  color: 'var(--sobre-acento)',
                 }}
               >
                 Ver Quiz
@@ -490,7 +491,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                   ? 'var(--acento)'
                   : 'var(--superficie)',
               color:
-                mobileMenuOpen || hasCustomA11y ? '#ffffff' : 'var(--fg)',
+                mobileMenuOpen || hasCustomA11y
+                  ? 'var(--sobre-acento)'
+                  : 'var(--fg)',
               border: '1px solid var(--linha)',
             }}
           >
@@ -533,7 +536,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                       ? 'var(--acento)'
                       : 'var(--superficie)',
                   color:
-                    !isAdminRoute && !isDuplasRoute ? '#ffffff' : 'var(--fg)',
+                    !isAdminRoute && !isDuplasRoute
+                      ? 'var(--sobre-acento)'
+                      : 'var(--fg)',
                   border: '1px solid var(--linha)',
                 }}
               >
@@ -556,7 +561,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                   backgroundColor: isDuplasRoute
                     ? 'var(--acento)'
                     : 'var(--superficie)',
-                  color: isDuplasRoute ? '#ffffff' : 'var(--acento-texto)',
+                  color: isDuplasRoute
+                    ? 'var(--sobre-acento)'
+                    : 'var(--acento-texto)',
                   border: '1px solid var(--linha)',
                 }}
               >
@@ -574,7 +581,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   backgroundColor: isAdminRoute
                     ? 'var(--acento)'
                     : 'var(--superficie)',
-                  color: isAdminRoute ? '#ffffff' : 'var(--suave)',
+                  color: isAdminRoute ? 'var(--sobre-acento)' : 'var(--suave)',
                   border: '1px solid var(--linha)',
                 }}
               >

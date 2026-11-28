@@ -43,11 +43,11 @@
   --card-bg: #000000;
   --linha: rgba(255, 255, 255, 0.78);
   --linha-forte: #ffffff;
-  --acento: #6a18e0;
+  --acento: #fde047;
   --acento-texto: #fde047;
-  --acento-forte: #fde047;
-  --acento-vivo: #9b1dff;
-  --sobre-acento: #ffffff;
+  --acento-forte: #facc15;
+  --acento-vivo: #fde047;
+  --sobre-acento: #000000;
   --maquina-bg: #000000;
   --maquina-surface: #000000;
   --maquina-fg: #ffffff;
@@ -216,6 +216,17 @@ body {
   background: linear-gradient(155deg, #21073d 0%, #0d021c 56%, #18052e 100%);
   color: var(--maquina-fg);
   border: 1px solid var(--maquina-linha);
+}
+
+.lawd-btn-primary {
+  background: linear-gradient(135deg, var(--acento) 0%, var(--acento-vivo) 100%);
+  color: var(--sobre-acento);
+}
+
+:root[data-vision="high-contrast"] .lawd-btn-primary {
+  background: #fde047 !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
 }
 
 /* Zero-JS step transitions (replaces framer-motion, saving ~140KB JS!) */

@@ -122,10 +122,7 @@ export const LawdFolderModal: React.FC<LawdFolderModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="w-full min-h-[46px] rounded-2xl font-display font-semibold text-sm text-white cursor-pointer"
-          style={{
-            background: 'linear-gradient(135deg, #8b3bff 0%, #6a18e0 100%)',
-          }}
+          className="lawd-btn-primary w-full min-h-[46px] rounded-2xl font-display font-semibold text-sm cursor-pointer"
         >
           Fechar e voltar ao Quiz
         </button>

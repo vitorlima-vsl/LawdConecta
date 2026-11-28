@@ -502,10 +502,7 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
           <button
             type="button"
             onClick={onGoToCompatibility}
-            className="w-full min-h-[50px] px-5 py-3 rounded-2xl font-display font-semibold text-sm sm:text-base text-white inline-flex items-center justify-center gap-2 transition-all active:translate-y-[1px] cursor-pointer shadow-lg"
-            style={{
-              background: 'linear-gradient(135deg, #8b3bff 0%, #6a18e0 100%)',
-            }}
+            className="lawd-btn-primary w-full min-h-[50px] px-5 py-3 rounded-2xl font-display font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-all active:translate-y-[1px] cursor-pointer shadow-lg"
           >
             <HeartHandshake className="w-4 h-4" />
             Explorar Ranking Completo & Testar Outras Duplas
@@ -540,10 +537,7 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
           <button
             type="button"
             onClick={onGoToCompatibility}
-            className="w-full min-h-[50px] px-5 py-3 rounded-2xl font-display font-semibold text-sm sm:text-base text-white inline-flex items-center justify-center gap-2 transition-all active:translate-y-[1px] cursor-pointer shadow-lg"
-            style={{
-              background: 'linear-gradient(135deg, #8b3bff 0%, #6a18e0 100%)',
-            }}
+            className="lawd-btn-primary w-full min-h-[50px] px-5 py-3 rounded-2xl font-display font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-all active:translate-y-[1px] cursor-pointer shadow-lg"
           >
             <HeartHandshake className="w-4 h-4" />
             Testar Compatibilidade Manualmente

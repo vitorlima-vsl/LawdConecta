@@ -169,6 +169,40 @@ describe('compatibilityEngine — Matriz de Compatibilidade (Seção 11) & Prece
     expect(matchForCoco2?.compatibility.percentage).toBe(100);
   });
 
+  it('UPGRADE PROVISÓRIO & TRAVA 100%: dupla 70% evolui para 100% com novo cadastro, e dupla 100% fica presa permanentemente', () => {
+    const aratuAnswers: QuizAnswers = { q1: 'q1_a', q2: 'q2_a', q3: 'q3_b', q4: 'q4_b' };
+    const amendoimAnswers: QuizAnswers = { q1: 'q1_b', q2: 'q2_a', q3: 'q3_b', q4: 'q4_a' };
+    const milhoAnswers: QuizAnswers = { q1: 'q1_a', q2: 'q2_c', q3: 'q3_a', q4: 'q4_c' };
+    const cocoAnswers: QuizAnswers = { q1: 'q1_b', q2: 'q2_c', q3: 'q3_a', q4: 'q4_c' };
+
+    const p1Aratu = makeTestParticipant('u1', 1, 'Aratu #1', aratuAnswers);
+    const p2Amendoim = makeTestParticipant('u2', 2, 'Amendoim #2', amendoimAnswers);
+    const p3Milho = makeTestParticipant('u3', 3, 'Milho #3', milhoAnswers);
+    const p4Coco = makeTestParticipant('u4', 4, 'Coco #4', cocoAnswers);
+
+    // 1. Apenas #1 Aratu e #2 Amendoim -> dupla provisória de 70%
+    const step1 = assignExclusiveFifoCouples([p1Aratu, p2Amendoim]);
+    expect(step1.couples).toHaveLength(1);
+    expect(step1.couples[0].compatibility.percentage).toBe(70);
+
+    // 2. Chega #3 Milho -> #2 Amendoim evolui de 70% para 100% com #3 Milho! #1 Aratu vai para espera
+    const step2 = assignExclusiveFifoCouples([p1Aratu, p2Amendoim, p3Milho]);
+    expect(step2.couples).toHaveLength(1);
+    expect(step2.couples[0].participantA.id).toBe('u2');
+    expect(step2.couples[0].participantB.id).toBe('u3');
+    expect(step2.couples[0].compatibility.percentage).toBe(100);
+    expect(step2.unpaired.map((p) => p.id)).toEqual(['u1']);
+
+    // 3. Chega #4 Coco (100% tanto com #3 Milho quanto com #1 Aratu) ->
+    //    #2 Amendoim + #3 Milho PERMANECE PRESA (100%), e #1 Aratu fecha 100% com #4 Coco!
+    const step3 = assignExclusiveFifoCouples([p1Aratu, p2Amendoim, p3Milho, p4Coco]);
+    expect(step3.couples).toHaveLength(2);
+    expect(step3.unpaired).toHaveLength(0);
+    const pairIds = step3.couples.map((c) => [c.participantA.id, c.participantB.id]);
+    expect(pairIds).toContainEqual(['u2', 'u3']);
+    expect(pairIds).toContainEqual(['u1', 'u4']);
+  });
+
   it('rankParticipantsByCompatibility prioriza menor registrationNumber em caso de empate no percentual', () => {
     const seeded = buildSeedParticipants(new Date('2026-11-28T16:00:00.000Z'));
 

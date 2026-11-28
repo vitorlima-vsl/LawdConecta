@@ -101,8 +101,8 @@ export const LawdBrandMark: React.FC<LawdBrandMarkProps> = ({
         <span
           className="font-display font-bold tracking-[0.04em] text-sm px-2.5 py-0.5 rounded-[5px] select-none"
           style={{
-            backgroundColor: inverted ? '#9b1dff' : 'var(--acento)',
-            color: '#ffffff',
+            backgroundColor: 'var(--acento)',
+            color: 'var(--sobre-acento)',
           }}
         >
           Lawd Conecta
@@ -113,7 +113,7 @@ export const LawdBrandMark: React.FC<LawdBrandMarkProps> = ({
             backgroundColor: inverted
               ? 'rgba(255,255,255,0.12)'
               : 'var(--superficie)',
-            color: inverted ? '#d8b4fe' : 'var(--acento)',
+            color: 'var(--acento-texto)',
           }}
         >
           UFS

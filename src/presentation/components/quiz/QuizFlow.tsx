@@ -69,7 +69,7 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-tech text-xs font-semibold uppercase tracking-widest"
             style={{
               backgroundColor: 'var(--acento)',
-              color: '#ffffff',
+              color: 'var(--sobre-acento)',
             }}
           >
             Pergunta 0{currentIndex + 1} / 0{QUIZ_QUESTIONS.length}
@@ -126,12 +126,12 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
                     backgroundColor: isSelected
                       ? 'var(--acento)'
                       : 'var(--superficie)',
-                    color: isSelected ? '#ffffff' : 'var(--fg)',
+                    color: isSelected ? 'var(--sobre-acento)' : 'var(--fg)',
                     border: isSelected
-                      ? '1.5px solid var(--acento)'
+                      ? '2px solid var(--fg)'
                       : '1.5px solid var(--linha)',
                     boxShadow: isSelected
-                      ? '0 10px 26px -10px rgba(106, 24, 224, 0.55)'
+                      ? '0 10px 26px -10px rgba(106, 24, 224, 0.45)'
                       : 'none',
                   }}
                 >
@@ -139,11 +139,13 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
                     className="w-8 h-8 rounded-xl font-tech text-sm font-bold inline-flex items-center justify-center shrink-0 mt-0.5 transition-colors"
                     style={{
                       backgroundColor: isSelected
-                        ? 'rgba(255,255,255,0.22)'
+                        ? 'rgba(0,0,0,0.18)'
                         : 'var(--card-bg)',
-                      color: isSelected ? '#ffffff' : 'var(--acento-texto)',
+                      color: isSelected
+                        ? 'var(--sobre-acento)'
+                        : 'var(--acento-texto)',
                       border: isSelected
-                        ? '1px solid rgba(255,255,255,0.35)'
+                        ? '1px solid currentColor'
                         : '1px solid var(--linha)',
                     }}
                   >
@@ -183,15 +185,12 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
             type="button"
             disabled={!selectedOptionId || isSubmitting}
             onClick={handleConfirmChoice}
-            className="flex-1 sm:flex-none sm:min-w-[215px] min-h-[48px] px-5 rounded-xl font-display font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-all active:translate-y-[1px] cursor-pointer disabled:cursor-not-allowed"
+            className={`${
+              selectedOptionId ? 'lawd-btn-primary' : ''
+            } flex-1 sm:flex-none sm:min-w-[215px] min-h-[48px] px-5 rounded-xl font-display font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-all active:translate-y-[1px] cursor-pointer disabled:cursor-not-allowed`}
             style={
               selectedOptionId
-                ? {
-                    background:
-                      'linear-gradient(135deg, var(--acento) 0%, var(--acento-vivo) 100%)',
-                    color: '#ffffff',
-                    boxShadow: '0 8px 22px -8px rgba(139, 59, 255, 0.55)',
-                  }
+                ? undefined
                 : {
                     backgroundColor: 'var(--superficie)',
                     color: 'var(--suave)',

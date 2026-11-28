@@ -142,11 +142,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onAuthenticate }) => {
 
           <button
             type="submit"
-            className="w-full min-h-[50px] px-5 rounded-xl font-display font-semibold text-base text-white inline-flex items-center justify-center gap-2 transition-all active:translate-y-[1px] cursor-pointer shadow-md"
-            style={{
-              background:
-                'linear-gradient(135deg, var(--acento) 0%, var(--acento-vivo) 100%)',
-            }}
+            className="lawd-btn-primary w-full min-h-[50px] px-5 rounded-xl font-display font-semibold text-base inline-flex items-center justify-center gap-2 transition-all active:translate-y-[1px] cursor-pointer shadow-md"
           >
             <ShieldCheck className="w-4 h-4" />
             Entrar no Painel

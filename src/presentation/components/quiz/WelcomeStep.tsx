@@ -75,7 +75,7 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
           <div className="space-y-2.5">
             <h1 className="font-display font-semibold text-[1.95rem] sm:text-[2.4rem] leading-[1.06] tracking-[-0.02em] text-white">
               Qual ingrediente sergipano{' '}
-              <span className="text-[#c79bff]">você seria?</span>
+              <span style={{ color: 'var(--acento-texto)' }}>você seria?</span>
             </h1>
             <p className="text-sm sm:text-[15px] text-[#d6c8eb] leading-relaxed max-w-[42ch]">
               Responda 4 perguntas rápidas, descubra qual ícone da nossa mesa
@@ -107,13 +107,10 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
               onClick={onStart}
               onMouseEnter={onPrefetchNext}
               onTouchStart={onPrefetchNext}
-              className="w-full sm:flex-1 min-h-[52px] px-5 py-3.5 rounded-2xl font-display font-semibold text-base text-white inline-flex items-center justify-center gap-2 transition-transform active:translate-y-[1px] cursor-pointer shadow-lg shadow-purple-950/50"
-              style={{
-                background: 'linear-gradient(135deg, #8b3bff 0%, #6a18e0 100%)',
-              }}
+              className="lawd-btn-primary w-full sm:flex-1 min-h-[52px] px-5 py-3.5 rounded-2xl font-display font-semibold text-base inline-flex items-center justify-center gap-2 transition-transform active:translate-y-[1px] cursor-pointer shadow-lg shadow-purple-950/50"
             >
               Começar o Quiz
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -211,7 +208,14 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
               participantes já passaram pela mesa
             </span>
           </div>
-          <span className="font-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#00d18f]/15 text-[#00d18f] shrink-0">
+          <span
+            className="font-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0"
+            style={{
+              backgroundColor: 'var(--superficie)',
+              color: 'var(--ok)',
+              border: '1px solid var(--linha)',
+            }}
+          >
             Ao vivo
           </span>
         </div>

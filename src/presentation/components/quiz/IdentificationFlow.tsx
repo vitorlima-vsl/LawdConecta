@@ -364,9 +364,9 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                           backgroundColor: selected
                             ? 'var(--acento)'
                             : 'var(--superficie)',
-                          color: selected ? '#ffffff' : 'var(--fg)',
+                          color: selected ? 'var(--sobre-acento)' : 'var(--fg)',
                           border: selected
-                            ? '1.5px solid var(--acento)'
+                            ? '2px solid var(--fg)'
                             : '1.5px solid var(--linha)',
                         }}
                       >
@@ -374,14 +374,15 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                           <span className="font-display font-semibold text-sm">
                             {inst.value}
                           </span>
-                          {selected && <Check className="w-4 h-4 shrink-0" />}
+                          {selected && <Check className="w-4 h-4 shrink-0" aria-hidden="true" />}
                         </div>
                         <span
                           className="block text-[11px] mt-0.5 leading-snug"
                           style={{
                             color: selected
-                              ? 'rgba(255,255,255,0.82)'
+                              ? 'var(--sobre-acento)'
                               : 'var(--suave)',
+                            opacity: selected ? 0.85 : 1,
                           }}
                         >
                           {inst.subtitle}
@@ -424,9 +425,9 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                           backgroundColor: selected
                             ? 'var(--acento)'
                             : 'var(--superficie)',
-                          color: selected ? '#ffffff' : 'var(--fg)',
+                          color: selected ? 'var(--sobre-acento)' : 'var(--fg)',
                           border: selected
-                            ? '2px solid #e9ddff'
+                            ? '2px solid var(--fg)'
                             : '1.5px solid var(--linha)',
                         }}
                       >
@@ -511,9 +512,9 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                           backgroundColor: selected
                             ? 'var(--acento)'
                             : 'var(--superficie)',
-                          color: selected ? '#ffffff' : 'var(--fg)',
+                          color: selected ? 'var(--sobre-acento)' : 'var(--fg)',
                           border: selected
-                            ? '1.5px solid var(--acento)'
+                            ? '2px solid var(--fg)'
                             : '1.5px solid var(--linha)',
                         }}
                       >
@@ -557,9 +558,9 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                           backgroundColor: selected
                             ? 'var(--acento)'
                             : 'var(--superficie)',
-                          color: selected ? '#ffffff' : 'var(--fg)',
+                          color: selected ? 'var(--sobre-acento)' : 'var(--fg)',
                           border: selected
-                            ? '2px solid #e9ddff'
+                            ? '2px solid var(--fg)'
                             : '1.5px solid var(--linha)',
                         }}
                       >
@@ -571,8 +572,9 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                           className="block text-[10px] mt-0.5 leading-tight"
                           style={{
                             color: selected
-                              ? 'rgba(255,255,255,0.82)'
+                              ? 'var(--sobre-acento)'
                               : 'var(--suave)',
+                            opacity: selected ? 0.85 : 1,
                           }}
                         >
                           {opt.desc}
@@ -641,11 +643,7 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
 
           <button
             type="submit"
-            className="flex-1 sm:flex-none sm:min-w-[190px] min-h-[48px] px-5 rounded-xl font-display font-semibold text-sm sm:text-base text-white inline-flex items-center justify-center gap-2 transition-all active:translate-y-[1px] cursor-pointer shadow-md"
-            style={{
-              background:
-                'linear-gradient(135deg, var(--acento) 0%, var(--acento-vivo) 100%)',
-            }}
+            className="lawd-btn-primary flex-1 sm:flex-none sm:min-w-[190px] min-h-[48px] px-5 rounded-xl font-display font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-all active:translate-y-[1px] cursor-pointer shadow-md"
           >
             {currentSubStep < 3 ? 'Continuar' : 'Ir para o Quiz'}
             <ArrowRight className="w-4 h-4" />
