@@ -32,6 +32,52 @@
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
+/* High Contrast Mode (Color-blind, Low Vision & Bright Sunlight Accessibility) */
+:root[data-contrast="high"] {
+  --bg: #000000;
+  --bg-subtle: #000000;
+  --fg: #ffffff;
+  --suave: #f0f0f0;
+  --superficie: #0a0a0a;
+  --superficie-hover: #1a1a1a;
+  --card-bg: #000000;
+  --linha: rgba(255, 255, 255, 0.72);
+  --linha-forte: #ffffff;
+  --acento: #6a18e0;
+  --acento-texto: #fde047;
+  --acento-forte: #fde047;
+  --acento-vivo: #9b1dff;
+  --sobre-acento: #ffffff;
+  --maquina-bg: #000000;
+  --maquina-surface: #000000;
+  --maquina-fg: #ffffff;
+  --maquina-suave: #f5f5f5;
+  --maquina-destaque: #fde047;
+  --maquina-linha: #fde047;
+  --ok: #4ade80;
+  --warn: #fde047;
+  --danger: #fda4af;
+}
+
+:root[data-contrast="high"] .lawd-ambient-bg {
+  display: none !important;
+}
+
+:root[data-contrast="high"] .lawd-machine {
+  background: #000000 !important;
+  border: 2px solid #fde047 !important;
+}
+
+:root[data-contrast="high"] .lawd-card {
+  background: #000000 !important;
+  border: 2px solid rgba(255, 255, 255, 0.8) !important;
+}
+
+:root[data-contrast="high"] .lawd-card-active {
+  border-color: #fde047 !important;
+  box-shadow: 0 0 0 2px #fde047 !important;
+}
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;

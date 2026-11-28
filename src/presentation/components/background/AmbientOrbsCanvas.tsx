@@ -21,7 +21,7 @@ export const AmbientOrbsCanvas: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none select-none overflow-hidden z-0"
+      className="lawd-ambient-bg fixed inset-0 pointer-events-none select-none overflow-hidden z-0"
       style={{ backgroundImage: bgGradient }}
     >
       <svg

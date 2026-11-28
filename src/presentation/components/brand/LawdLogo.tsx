@@ -108,7 +108,7 @@ export const LawdBrandMark: React.FC<LawdBrandMarkProps> = ({
           Lawd Conecta
         </span>
         <span
-          className="font-tech text-[10px] font-semibold uppercase tracking-widest px-1.5 py-0.5 rounded-full"
+          className="hidden sm:inline-flex font-tech text-[10px] font-semibold uppercase tracking-widest px-1.5 py-0.5 rounded-full"
           style={{
             backgroundColor: inverted
               ? 'rgba(255,255,255,0.12)'
