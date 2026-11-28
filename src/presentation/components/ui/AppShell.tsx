@@ -3,7 +3,9 @@ import {
   Eye,
   HeartHandshake,
   Lock,
+  Menu,
   RotateCcw,
+  Sparkles,
   X,
 } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
@@ -100,6 +102,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   const [visionMode, setVisionMode] = useState<VisionMode>(readInitialVision);
   const [scaleIndex, setScaleIndex] = useState<number>(readInitialScaleIndex);
   const [a11yOpen, setA11yOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -125,13 +128,22 @@ export const AppShell: React.FC<AppShellProps> = ({
     }
   }, [scaleIndex]);
 
+  // Close menus on route change
   useEffect(() => {
-    if (!a11yOpen) return;
+    setMobileMenuOpen(false);
+    setA11yOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!a11yOpen && !mobileMenuOpen) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setA11yOpen(false);
+      if (e.key === 'Escape') {
+        setA11yOpen(false);
+        setMobileMenuOpen(false);
+      }
     };
     const handleClickOutside = (e: MouseEvent) => {
-      if (panelRef.current && !panelRef.current.contains(e.target as Node)) {
+      if (a11yOpen && panelRef.current && !panelRef.current.contains(e.target as Node)) {
         setA11yOpen(false);
       }
     };
@@ -141,7 +153,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       window.removeEventListener('keydown', handleKey);
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [a11yOpen]);
+  }, [a11yOpen, mobileMenuOpen]);
 
   const hasCustomA11y = visionMode !== 'default' || scaleIndex !== 0;
   const canDecrease = scaleIndex > 0;
@@ -151,6 +163,158 @@ export const AppShell: React.FC<AppShellProps> = ({
     setVisionMode('default');
     setScaleIndex(0);
   };
+
+  const renderAccessibilityControls = () => (
+    <div className="space-y-4">
+      {/* Font Size Controls */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between text-xs">
+          <span
+            className="font-tech font-semibold uppercase tracking-wider"
+            style={{ color: 'var(--suave)' }}
+          >
+            Tamanho do Texto
+          </span>
+          <span
+            className="font-tech font-bold tabular-nums"
+            style={{ color: 'var(--acento-texto)' }}
+          >
+            {Math.round(FONT_SCALES[scaleIndex])}%
+          </span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            disabled={!canDecrease}
+            onClick={() => setScaleIndex((i) => Math.max(0, i - 1))}
+            aria-label="Diminuir tamanho do texto"
+            className="min-h-[40px] rounded-xl font-tech text-xs font-bold cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+            style={{
+              backgroundColor: 'var(--superficie)',
+              color: 'var(--fg)',
+              border: '1px solid var(--linha)',
+            }}
+          >
+            A-
+          </button>
+          <button
+            type="button"
+            disabled={scaleIndex === 0}
+            onClick={() => setScaleIndex(0)}
+            aria-label="Voltar texto ao tamanho padrão 100%"
+            className="min-h-[40px] rounded-xl font-tech text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+            style={{
+              backgroundColor: 'var(--superficie)',
+              color: 'var(--suave)',
+              border: '1px solid var(--linha)',
+            }}
+          >
+            100%
+          </button>
+          <button
+            type="button"
+            disabled={!canIncrease}
+            onClick={() =>
+              setScaleIndex((i) => Math.min(FONT_SCALES.length - 1, i + 1))
+            }
+            aria-label="Aumentar tamanho do texto"
+            className="min-h-[40px] rounded-xl font-tech text-xs font-bold cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+            style={{
+              backgroundColor: 'var(--superficie)',
+              color: 'var(--fg)',
+              border: '1px solid var(--linha)',
+            }}
+          >
+            A+
+          </button>
+        </div>
+      </div>
+
+      {/* Vision / Color-Blind Modes */}
+      <div className="space-y-2">
+        <span
+          className="block font-tech text-xs font-semibold uppercase tracking-wider"
+          style={{ color: 'var(--suave)' }}
+        >
+          Cores & Daltonismo
+        </span>
+        <div
+          className="space-y-1.5"
+          role="radiogroup"
+          aria-label="Modo de cores e daltonismo"
+        >
+          {VISION_OPTIONS.map((opt) => {
+            const active = visionMode === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setVisionMode(opt.id)}
+                className="w-full p-2.5 rounded-xl flex items-center justify-between gap-2 text-left cursor-pointer transition-colors"
+                style={{
+                  backgroundColor: active
+                    ? 'var(--acento)'
+                    : 'var(--superficie)',
+                  color: active ? '#ffffff' : 'var(--fg)',
+                  border: active
+                    ? '1.5px solid #ffffff'
+                    : '1px solid var(--linha)',
+                }}
+              >
+                <div className="min-w-0">
+                  <span className="font-display font-semibold text-xs block leading-tight">
+                    {opt.label}
+                  </span>
+                  <span
+                    className="text-[11px] block mt-0.5 leading-tight"
+                    style={{
+                      color: active ? 'rgba(255,255,255,0.88)' : 'var(--suave)',
+                    }}
+                  >
+                    {opt.desc}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-1 shrink-0">
+                  <span
+                    aria-hidden="true"
+                    className="w-3.5 h-3.5 rounded-full border border-white/60"
+                    style={{ backgroundColor: opt.swatches[0] }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="w-3.5 h-3.5 rounded-full border border-white/60"
+                    style={{ backgroundColor: opt.swatches[1] }}
+                  />
+                  {active && (
+                    <Check className="w-3.5 h-3.5 ml-0.5" aria-hidden="true" />
+                  )}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Reset All Accessibility Settings */}
+      <button
+        type="button"
+        disabled={!hasCustomA11y}
+        onClick={handleResetA11y}
+        className="w-full min-h-[40px] px-3 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        style={{
+          backgroundColor: 'var(--superficie)',
+          color: 'var(--acento-texto)',
+          border: '1px solid var(--linha)',
+        }}
+      >
+        <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+        Resetar texto e cores
+      </button>
+    </div>
+  );
 
   return (
     <div className="relative min-h-dvh flex flex-col">
@@ -162,7 +326,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       </a>
       <AmbientOrbsCanvas />
 
-      {/* Sticky Top Chrome */}
+      {/* Sticky Top Chrome — wide spacious bar on desktop, clean hamburger on mobile */}
       <header
         className="sticky top-0 z-30"
         style={{
@@ -173,11 +337,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           borderBottom: '1px solid var(--linha)',
         }}
       >
-        <div
-          className={`mx-auto w-full px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 ${
-            wide ? 'max-w-5xl' : 'max-w-[38rem]'
-          }`}
-        >
+        <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
           <Link
             to="/"
             onClick={onLogoClick}
@@ -187,10 +347,14 @@ export const AppShell: React.FC<AppShellProps> = ({
             <LawdBrandMark compact inverted />
           </Link>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Desktop Navigation & Accessibility Bar (md+) */}
+          <nav
+            aria-label="Navegação principal"
+            className="hidden md:flex items-center gap-2.5"
+          >
             {statusText && (
               <div
-                className="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded-full font-tech text-[11px] font-medium tracking-wide"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-tech text-xs font-medium tracking-wide whitespace-nowrap"
                 style={{
                   backgroundColor: 'var(--superficie)',
                   color: 'var(--suave)',
@@ -198,52 +362,49 @@ export const AppShell: React.FC<AppShellProps> = ({
                 }}
               >
                 <span
-                  className="w-1.5 h-1.5 rounded-full animate-status-blink"
+                  className="w-1.5 h-1.5 rounded-full animate-status-blink shrink-0"
                   style={{ backgroundColor: 'var(--acento-texto)' }}
                 />
                 {statusText}
               </div>
             )}
 
-            {/* Live Duplas Monitor Route Button */}
             {!isDuplasRoute ? (
               <Link
                 to="/duplas"
-                aria-label="Ver Duplas Ao Vivo"
-                title="Painel Ao Vivo de Duplas"
-                className="h-9 px-2.5 sm:px-3 rounded-full inline-flex items-center gap-1.5 font-tech text-[11px] font-semibold uppercase tracking-wider transition-colors hover:border-[var(--acento)] shrink-0"
+                className="h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 font-tech text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors hover:border-[var(--acento)]"
                 style={{
                   backgroundColor: 'var(--superficie)',
                   color: 'var(--acento-texto)',
                   border: '1px solid var(--linha)',
                 }}
               >
-                <HeartHandshake className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Duplas</span>
+                <HeartHandshake className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                Duplas
               </Link>
             ) : (
               <Link
                 to="/"
-                className="h-9 px-3 rounded-full inline-flex items-center gap-1.5 font-tech text-[11px] font-semibold uppercase tracking-wider transition-colors shrink-0"
+                className="h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 font-tech text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors"
                 style={{
                   backgroundColor: 'var(--acento)',
                   color: '#ffffff',
                 }}
               >
+                <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 Quiz
               </Link>
             )}
 
-            {/* Accessibility Popover Menu (A-/A+, Color-Blind Palettes, High Contrast & Reset) */}
+            {/* Desktop Accessibility Popover */}
             <div className="relative" ref={panelRef}>
               <button
                 type="button"
                 aria-expanded={a11yOpen}
                 aria-haspopup="dialog"
                 aria-label="Menu de acessibilidade (texto, daltonismo e alto contraste)"
-                title="Acessibilidade"
                 onClick={() => setA11yOpen((v) => !v)}
-                className="h-9 px-2.5 rounded-full inline-flex items-center gap-1 font-tech text-[11px] font-bold cursor-pointer transition-colors relative"
+                className="h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 font-tech text-xs font-semibold uppercase tracking-wider whitespace-nowrap cursor-pointer transition-colors"
                 style={{
                   backgroundColor: hasCustomA11y
                     ? 'var(--acento)'
@@ -254,15 +415,15 @@ export const AppShell: React.FC<AppShellProps> = ({
                     : '1px solid var(--linha)',
                 }}
               >
-                <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Aa</span>
+                <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                Acessibilidade
               </button>
 
               {a11yOpen && (
                 <div
                   role="dialog"
                   aria-label="Opções de acessibilidade"
-                  className="absolute right-0 mt-2 w-[300px] sm:w-[320px] rounded-2xl p-4 shadow-2xl space-y-4 z-50"
+                  className="absolute right-0 mt-2 w-[330px] rounded-2xl p-4 shadow-2xl space-y-4 z-50"
                   style={{
                     backgroundColor: 'var(--bg)',
                     border: '1.5px solid var(--linha-forte)',
@@ -282,154 +443,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                       <X className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>
-
-                  {/* Font Size Controls */}
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span
-                        className="font-tech font-semibold uppercase tracking-wider"
-                        style={{ color: 'var(--suave)' }}
-                      >
-                        Tamanho do Texto
-                      </span>
-                      <span
-                        className="font-tech font-bold tabular-nums"
-                        style={{ color: 'var(--acento-texto)' }}
-                      >
-                        {Math.round(FONT_SCALES[scaleIndex])}%
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-3 gap-2">
-                      <button
-                        type="button"
-                        disabled={!canDecrease}
-                        onClick={() => setScaleIndex((i) => Math.max(0, i - 1))}
-                        aria-label="Diminuir tamanho do texto"
-                        className="min-h-[40px] rounded-xl font-tech text-xs font-bold cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
-                        style={{
-                          backgroundColor: 'var(--superficie)',
-                          color: 'var(--fg)',
-                          border: '1px solid var(--linha)',
-                        }}
-                      >
-                        A-
-                      </button>
-                      <button
-                        type="button"
-                        disabled={scaleIndex === 0}
-                        onClick={() => setScaleIndex(0)}
-                        aria-label="Voltar texto ao tamanho padrão 100%"
-                        className="min-h-[40px] rounded-xl font-tech text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
-                        style={{
-                          backgroundColor: 'var(--superficie)',
-                          color: 'var(--suave)',
-                          border: '1px solid var(--linha)',
-                        }}
-                      >
-                        100%
-                      </button>
-                      <button
-                        type="button"
-                        disabled={!canIncrease}
-                        onClick={() =>
-                          setScaleIndex((i) =>
-                            Math.min(FONT_SCALES.length - 1, i + 1)
-                          )
-                        }
-                        aria-label="Aumentar tamanho do texto"
-                        className="min-h-[40px] rounded-xl font-tech text-xs font-bold cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
-                        style={{
-                          backgroundColor: 'var(--superficie)',
-                          color: 'var(--fg)',
-                          border: '1px solid var(--linha)',
-                        }}
-                      >
-                        A+
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Vision / Color-Blind Modes */}
-                  <div className="space-y-2">
-                    <span
-                      className="block font-tech text-xs font-semibold uppercase tracking-wider"
-                      style={{ color: 'var(--suave)' }}
-                    >
-                      Cores & Daltonismo
-                    </span>
-                    <div className="space-y-1.5" role="radiogroup" aria-label="Modo de cores e daltonismo">
-                      {VISION_OPTIONS.map((opt) => {
-                        const active = visionMode === opt.id;
-                        return (
-                          <button
-                            key={opt.id}
-                            type="button"
-                            role="radio"
-                            aria-checked={active}
-                            onClick={() => setVisionMode(opt.id)}
-                            className="w-full p-2.5 rounded-xl flex items-center justify-between gap-2 text-left cursor-pointer transition-colors"
-                            style={{
-                              backgroundColor: active
-                                ? 'var(--acento)'
-                                : 'var(--superficie)',
-                              color: active ? '#ffffff' : 'var(--fg)',
-                              border: active
-                                ? '1.5px solid #ffffff'
-                                : '1px solid var(--linha)',
-                            }}
-                          >
-                            <div className="min-w-0">
-                              <span className="font-display font-semibold text-xs block leading-tight">
-                                {opt.label}
-                              </span>
-                              <span
-                                className="text-[11px] block mt-0.5 leading-tight"
-                                style={{
-                                  color: active
-                                    ? 'rgba(255,255,255,0.88)'
-                                    : 'var(--suave)',
-                                }}
-                              >
-                                {opt.desc}
-                              </span>
-                            </div>
-
-                            <div className="flex items-center gap-1 shrink-0">
-                              <span
-                                aria-hidden="true"
-                                className="w-3.5 h-3.5 rounded-full border border-white/60"
-                                style={{ backgroundColor: opt.swatches[0] }}
-                              />
-                              <span
-                                aria-hidden="true"
-                                className="w-3.5 h-3.5 rounded-full border border-white/60"
-                                style={{ backgroundColor: opt.swatches[1] }}
-                              />
-                              {active && (
-                                <Check className="w-3.5 h-3.5 ml-0.5" aria-hidden="true" />
-                              )}
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Reset All Accessibility Settings */}
-                  <button
-                    type="button"
-                    disabled={!hasCustomA11y}
-                    onClick={handleResetA11y}
-                    className="w-full min-h-[40px] px-3 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-                    style={{
-                      backgroundColor: 'var(--superficie)',
-                      color: 'var(--acento-texto)',
-                      border: '1px solid var(--linha)',
-                    }}
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                    Resetar texto e cores
-                  </button>
+                  {renderAccessibilityControls()}
                 </div>
               )}
             </div>
@@ -438,31 +452,147 @@ export const AppShell: React.FC<AppShellProps> = ({
               <Link
                 to="/admin"
                 aria-label="Acesso Administrativo LAWD"
-                title="Painel Administrativo LAWD"
-                className="h-9 px-2.5 rounded-full inline-flex items-center gap-1 font-tech text-[11px] font-semibold uppercase tracking-wider transition-colors hover:border-[var(--acento)] shrink-0"
+                className="h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 font-tech text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors hover:border-[var(--acento)]"
                 style={{
                   backgroundColor: 'var(--superficie)',
                   color: 'var(--suave)',
                   border: '1px solid var(--linha)',
                 }}
               >
-                <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">ADM</span>
+                <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                ADM
               </Link>
             ) : (
               <Link
                 to="/"
-                className="h-9 px-3 rounded-full inline-flex items-center gap-1.5 font-tech text-[11px] font-semibold uppercase tracking-wider transition-colors shrink-0"
+                className="h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 font-tech text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors"
                 style={{
                   backgroundColor: 'var(--acento)',
                   color: '#ffffff',
                 }}
               >
-                Quiz
+                Ver Quiz
               </Link>
             )}
-          </div>
+          </nav>
+
+          {/* Mobile Hamburger Button (< md) */}
+          <button
+            type="button"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu de navegação e acessibilidade'}
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="md:hidden h-10 px-3 rounded-xl inline-flex items-center gap-2 font-tech text-xs font-semibold uppercase tracking-wider cursor-pointer transition-colors"
+            style={{
+              backgroundColor:
+                mobileMenuOpen || hasCustomA11y
+                  ? 'var(--acento)'
+                  : 'var(--superficie)',
+              color:
+                mobileMenuOpen || hasCustomA11y ? '#ffffff' : 'var(--fg)',
+              border: '1px solid var(--linha)',
+            }}
+          >
+            {mobileMenuOpen ? (
+              <>
+                <X className="w-4 h-4" aria-hidden="true" />
+                <span>Fechar</span>
+              </>
+            ) : (
+              <>
+                <Menu className="w-4 h-4" aria-hidden="true" />
+                <span>Menu</span>
+              </>
+            )}
+          </button>
         </div>
+
+        {/* Mobile Hamburger Drawer */}
+        {mobileMenuOpen && (
+          <div
+            id="mobile-nav-drawer"
+            className="md:hidden px-4 pb-5 pt-2 space-y-5 max-h-[82dvh] overflow-y-auto animate-step-in"
+            style={{
+              backgroundColor:
+                visionMode === 'high-contrast' ? '#000000' : 'var(--bg)',
+              borderTop: '1px solid var(--linha)',
+            }}
+          >
+            <nav aria-label="Menu mobile" className="grid grid-cols-1 gap-2">
+              <Link
+                to="/"
+                onClick={() => {
+                  onLogoClick?.();
+                  setMobileMenuOpen(false);
+                }}
+                className="min-h-[46px] px-4 rounded-xl inline-flex items-center justify-between font-display font-semibold text-sm"
+                style={{
+                  backgroundColor:
+                    !isAdminRoute && !isDuplasRoute
+                      ? 'var(--acento)'
+                      : 'var(--superficie)',
+                  color:
+                    !isAdminRoute && !isDuplasRoute ? '#ffffff' : 'var(--fg)',
+                  border: '1px solid var(--linha)',
+                }}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Sparkles className="w-4 h-4" aria-hidden="true" />
+                  Quiz Interativo
+                </span>
+                {statusText && !isAdminRoute && !isDuplasRoute && (
+                  <span className="font-tech text-[11px] opacity-85">
+                    {statusText}
+                  </span>
+                )}
+              </Link>
+
+              <Link
+                to="/duplas"
+                onClick={() => setMobileMenuOpen(false)}
+                className="min-h-[46px] px-4 rounded-xl inline-flex items-center justify-between font-display font-semibold text-sm"
+                style={{
+                  backgroundColor: isDuplasRoute
+                    ? 'var(--acento)'
+                    : 'var(--superficie)',
+                  color: isDuplasRoute ? '#ffffff' : 'var(--acento-texto)',
+                  border: '1px solid var(--linha)',
+                }}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <HeartHandshake className="w-4 h-4" aria-hidden="true" />
+                  Duplas Ao Vivo (Monitor)
+                </span>
+              </Link>
+
+              <Link
+                to="/admin"
+                onClick={() => setMobileMenuOpen(false)}
+                className="min-h-[46px] px-4 rounded-xl inline-flex items-center justify-between font-display font-semibold text-sm"
+                style={{
+                  backgroundColor: isAdminRoute
+                    ? 'var(--acento)'
+                    : 'var(--superficie)',
+                  color: isAdminRoute ? '#ffffff' : 'var(--suave)',
+                  border: '1px solid var(--linha)',
+                }}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Lock className="w-4 h-4" aria-hidden="true" />
+                  Painel Administrativo (ADM)
+                </span>
+              </Link>
+            </nav>
+
+            <div
+              className="pt-4"
+              style={{ borderTop: '1px solid var(--linha)' }}
+            >
+              {renderAccessibilityControls()}
+            </div>
+          </div>
+        )}
 
         {typeof progressPercent === 'number' && (
           <div
@@ -502,12 +632,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         className="relative z-10 w-full py-5 px-4 text-center"
         style={{ borderTop: '1px solid var(--linha)' }}
       >
-        <div
-          className={`mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs ${
-            wide ? 'max-w-5xl' : 'max-w-[38rem]'
-          }`}
-          style={{ color: 'var(--suave)' }}
-        >
+        <div className="mx-auto w-full max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style={{ color: 'var(--suave)' }}>
           <p className="font-tech tracking-wide">
             <strong style={{ color: 'var(--acento-texto)' }}>LAWD UFS</strong> •
             Café com Case À MESA
