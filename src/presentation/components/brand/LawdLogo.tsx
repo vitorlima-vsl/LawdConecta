@@ -99,13 +99,13 @@ export const LawdBrandMark: React.FC<LawdBrandMarkProps> = ({
     <div className="flex flex-col leading-none">
       <div className="flex items-center gap-1.5">
         <span
-          className="font-display font-bold tracking-[0.08em] text-sm px-2 py-0.5 rounded-[5px] select-none"
+          className="font-display font-bold tracking-[0.04em] text-sm px-2.5 py-0.5 rounded-[5px] select-none"
           style={{
             backgroundColor: inverted ? '#9b1dff' : 'var(--acento)',
             color: '#ffffff',
           }}
         >
-          LAWD
+          Lawd Conecta
         </span>
         <span
           className="font-tech text-[10px] font-semibold uppercase tracking-widest px-1.5 py-0.5 rounded-full"
