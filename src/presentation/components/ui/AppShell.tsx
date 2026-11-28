@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, usePathname } from '../../router/Router';
 import { AmbientOrbsCanvas } from '../background/AmbientOrbsCanvas';
 import { LawdBrandMark } from '../brand/LawdLogo';
@@ -133,6 +134,19 @@ export const AppShell: React.FC<AppShellProps> = ({
     setMobileMenuOpen(false);
     setA11yOpen(false);
   }, [pathname]);
+
+  // Lock background page scroll while mobile fullscreen menu is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    const prevOverscroll = document.documentElement.style.overscrollBehavior;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overscrollBehavior = 'none';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.documentElement.style.overscrollBehavior = prevOverscroll;
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     if (!a11yOpen && !mobileMenuOpen) return;
@@ -511,95 +525,152 @@ export const AppShell: React.FC<AppShellProps> = ({
           </button>
         </div>
 
-        {/* Mobile Hamburger Drawer */}
-        {mobileMenuOpen && (
-          <div
-            id="mobile-nav-drawer"
-            className="md:hidden px-4 pb-5 pt-2 space-y-5 max-h-[82dvh] overflow-y-auto animate-step-in"
-            style={{
-              backgroundColor:
-                visionMode === 'high-contrast' ? '#000000' : 'var(--bg)',
-              borderTop: '1px solid var(--linha)',
-            }}
-          >
-            <nav aria-label="Menu mobile" className="grid grid-cols-1 gap-2">
-              <Link
-                to="/"
-                onClick={() => {
-                  onLogoClick?.();
-                  setMobileMenuOpen(false);
-                }}
-                className="min-h-[46px] px-4 rounded-xl inline-flex items-center justify-between font-display font-semibold text-sm"
-                style={{
-                  backgroundColor:
-                    !isAdminRoute && !isDuplasRoute
-                      ? 'var(--acento)'
-                      : 'var(--superficie)',
-                  color:
-                    !isAdminRoute && !isDuplasRoute
-                      ? 'var(--sobre-acento)'
-                      : 'var(--fg)',
-                  border: '1px solid var(--linha)',
-                }}
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Sparkles className="w-4 h-4" aria-hidden="true" />
-                  Quiz Interativo
-                </span>
-                {statusText && !isAdminRoute && !isDuplasRoute && (
-                  <span className="font-tech text-[11px] opacity-85">
-                    {statusText}
-                  </span>
-                )}
-              </Link>
-
-              <Link
-                to="/duplas"
-                onClick={() => setMobileMenuOpen(false)}
-                className="min-h-[46px] px-4 rounded-xl inline-flex items-center justify-between font-display font-semibold text-sm"
-                style={{
-                  backgroundColor: isDuplasRoute
-                    ? 'var(--acento)'
-                    : 'var(--superficie)',
-                  color: isDuplasRoute
-                    ? 'var(--sobre-acento)'
-                    : 'var(--acento-texto)',
-                  border: '1px solid var(--linha)',
-                }}
-              >
-                <span className="inline-flex items-center gap-2">
-                  <HeartHandshake className="w-4 h-4" aria-hidden="true" />
-                  Duplas Ao Vivo (Monitor)
-                </span>
-              </Link>
-
-              <Link
-                to="/admin"
-                onClick={() => setMobileMenuOpen(false)}
-                className="min-h-[46px] px-4 rounded-xl inline-flex items-center justify-between font-display font-semibold text-sm"
-                style={{
-                  backgroundColor: isAdminRoute
-                    ? 'var(--acento)'
-                    : 'var(--superficie)',
-                  color: isAdminRoute ? 'var(--sobre-acento)' : 'var(--suave)',
-                  border: '1px solid var(--linha)',
-                }}
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Lock className="w-4 h-4" aria-hidden="true" />
-                  Painel Administrativo (ADM)
-                </span>
-              </Link>
-            </nav>
-
+        {/* Mobile Fullscreen Drawer Overlay (portaled to body, locks background scroll) */}
+        {mobileMenuOpen &&
+          typeof document !== 'undefined' &&
+          createPortal(
             <div
-              className="pt-4"
-              style={{ borderTop: '1px solid var(--linha)' }}
+              id="mobile-nav-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu de navegação e acessibilidade"
+              className="md:hidden fixed inset-0 z-50 h-dvh w-screen flex flex-col animate-step-in"
+              style={{
+                backgroundColor:
+                  visionMode === 'high-contrast' ? '#000000' : 'var(--bg)',
+              }}
             >
-              {renderAccessibilityControls()}
-            </div>
-          </div>
-        )}
+              {/* Fixed Drawer Top Bar */}
+              <div
+                className="px-4 py-3 flex items-center justify-between gap-3 shrink-0"
+                style={{ borderBottom: '1px solid var(--linha)' }}
+              >
+                <Link
+                  to="/"
+                  onClick={() => {
+                    onLogoClick?.();
+                    setMobileMenuOpen(false);
+                  }}
+                  aria-label="Início Lawd Conecta"
+                >
+                  <LawdBrandMark compact inverted />
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Fechar menu"
+                  className="h-10 px-3.5 rounded-xl inline-flex items-center gap-1.5 font-tech text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                  style={{
+                    backgroundColor: 'var(--acento)',
+                    color: 'var(--sobre-acento)',
+                    border: '1.5px solid var(--fg)',
+                  }}
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                  <span>Fechar</span>
+                </button>
+              </div>
+
+              {/* Scrollable Fullscreen Content */}
+              <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 space-y-6">
+                <div className="space-y-2">
+                  <span
+                    className="block font-tech text-xs font-semibold uppercase tracking-wider"
+                    style={{ color: 'var(--suave)' }}
+                  >
+                    Navegação
+                  </span>
+                  <nav aria-label="Menu mobile" className="grid grid-cols-1 gap-2.5">
+                    <Link
+                      to="/"
+                      onClick={() => {
+                        onLogoClick?.();
+                        setMobileMenuOpen(false);
+                      }}
+                      className="min-h-[48px] px-4 rounded-xl inline-flex items-center justify-between font-display font-semibold text-sm"
+                      style={{
+                        backgroundColor:
+                          !isAdminRoute && !isDuplasRoute
+                            ? 'var(--acento)'
+                            : 'var(--superficie)',
+                        color:
+                          !isAdminRoute && !isDuplasRoute
+                            ? 'var(--sobre-acento)'
+                            : 'var(--fg)',
+                        border:
+                          !isAdminRoute && !isDuplasRoute
+                            ? '2px solid var(--fg)'
+                            : '1px solid var(--linha)',
+                      }}
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <Sparkles className="w-4 h-4" aria-hidden="true" />
+                        Quiz Interativo
+                      </span>
+                      {statusText && !isAdminRoute && !isDuplasRoute && (
+                        <span className="font-tech text-[11px] opacity-85">
+                          {statusText}
+                        </span>
+                      )}
+                    </Link>
+
+                    <Link
+                      to="/duplas"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="min-h-[48px] px-4 rounded-xl inline-flex items-center justify-between font-display font-semibold text-sm"
+                      style={{
+                        backgroundColor: isDuplasRoute
+                          ? 'var(--acento)'
+                          : 'var(--superficie)',
+                        color: isDuplasRoute
+                          ? 'var(--sobre-acento)'
+                          : 'var(--acento-texto)',
+                        border: isDuplasRoute
+                          ? '2px solid var(--fg)'
+                          : '1px solid var(--linha)',
+                      }}
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <HeartHandshake className="w-4 h-4" aria-hidden="true" />
+                        Duplas Ao Vivo (Monitor)
+                      </span>
+                    </Link>
+
+                    <Link
+                      to="/admin"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="min-h-[48px] px-4 rounded-xl inline-flex items-center justify-between font-display font-semibold text-sm"
+                      style={{
+                        backgroundColor: isAdminRoute
+                          ? 'var(--acento)'
+                          : 'var(--superficie)',
+                        color: isAdminRoute
+                          ? 'var(--sobre-acento)'
+                          : 'var(--suave)',
+                        border: isAdminRoute
+                          ? '2px solid var(--fg)'
+                          : '1px solid var(--linha)',
+                      }}
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <Lock className="w-4 h-4" aria-hidden="true" />
+                        Painel Administrativo (ADM)
+                      </span>
+                    </Link>
+                  </nav>
+                </div>
+
+                <div
+                  className="pt-5"
+                  style={{ borderTop: '1px solid var(--linha)' }}
+                >
+                  {renderAccessibilityControls()}
+                </div>
+              </div>
+            </div>,
+            document.body
+          )}
 
         {typeof progressPercent === 'number' && (
           <div
