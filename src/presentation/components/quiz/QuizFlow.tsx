@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, Check, Sparkles } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import { QUIZ_QUESTIONS } from '../../../domain/data/questions';
@@ -120,15 +119,10 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
 
       {/* Main Active Question Card */}
       <div className="lawd-card lawd-card-active rounded-3xl p-5 sm:p-6 overflow-hidden">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={question.id}
-            initial={{ opacity: 0, x: direction * 28 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: direction * -28 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="space-y-5"
-          >
+        <div
+          key={question.id}
+          className={`space-y-5 ${direction === 1 ? 'animate-slide-next' : 'animate-slide-prev'}`}
+        >
             <h2 className="font-display font-semibold text-[1.4rem] sm:text-[1.65rem] leading-[1.2]">
               {question.prompt}
             </h2>
@@ -180,8 +174,7 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
                 );
               })}
             </div>
-          </motion.div>
-        </AnimatePresence>
+          </div>
 
         {/* Bottom Navigation */}
         <div

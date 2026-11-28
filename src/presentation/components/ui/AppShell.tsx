@@ -1,6 +1,6 @@
 import { Lock } from 'lucide-react';
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, usePathname } from '../../router/Router';
 import { AmbientOrbsCanvas } from '../background/AmbientOrbsCanvas';
 import { LawdBrandMark } from '../brand/LawdLogo';
 
@@ -19,8 +19,8 @@ export const AppShell: React.FC<AppShellProps> = ({
   wide = false,
   onLogoClick,
 }) => {
-  const location = useLocation();
-  const isAdminRoute = location.pathname.startsWith('/admin');
+  const pathname = usePathname();
+  const isAdminRoute = pathname.startsWith('/admin');
 
   return (
     <div className="relative min-h-dvh flex flex-col">
@@ -28,9 +28,9 @@ export const AppShell: React.FC<AppShellProps> = ({
 
       {/* Sticky Top Chrome (Dark Mode LAWD UFS) */}
       <header
-        className="sticky top-0 z-30 backdrop-blur-md"
+        className="sticky top-0 z-30"
         style={{
-          backgroundColor: 'rgba(9, 1, 18, 0.86)',
+          backgroundColor: 'rgba(9, 1, 18, 0.94)',
           borderBottom: '1px solid var(--linha)',
         }}
       >
@@ -43,7 +43,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             to="/"
             onClick={onLogoClick}
             className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--acento)] rounded-lg"
-            aria-label="Início LAWD Café com Case À MESA"
+            aria-label="Início Lawd Conecta"
           >
             <LawdBrandMark compact inverted />
           </Link>

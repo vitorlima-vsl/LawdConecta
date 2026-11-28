@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   ChevronDown,
@@ -164,12 +163,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
     : 'Você';
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className="space-y-4"
-    >
+    <section className="space-y-4 animate-step-in">
       {/* Header Row */}
       <div className="flex items-center justify-between gap-2">
         <span
@@ -254,12 +248,9 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
 
       {/* Active Match Spotlight Card */}
       {compatibility && partnerProfile && (
-        <motion.div
+        <div
           key={`${selfIngredient}-${partnerIngredient}-${selectedCandidateId ?? 'manual'}`}
-          initial={{ opacity: 0.6, y: 6, scale: 0.99 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="lawd-machine rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5"
+          className="lawd-machine rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 animate-step-in"
         >
           {selectedMatchEntry &&
             selectedMatchEntry.candidate.id === topMatch?.candidate.id && (
@@ -376,7 +367,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
                 </div>
               )}
           </div>
-        </motion.div>
+        </div>
       )}
 
       {/* Ranked Registered Participants List */}
@@ -599,6 +590,6 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
           Novo Participante • Responder o Quiz
         </button>
       </div>
-    </motion.section>
+    </section>
   );
 };

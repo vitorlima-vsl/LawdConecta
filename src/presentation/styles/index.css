@@ -9,7 +9,7 @@
   --suave: #b5a4cf;
   --superficie: #19092f;
   --superficie-hover: #240e42;
-  --card-bg: rgba(20, 7, 38, 0.86);
+  --card-bg: rgba(20, 7, 38, 0.93);
   --linha: rgba(199, 155, 255, 0.18);
   --linha-forte: rgba(199, 155, 255, 0.34);
   --acento: #8b3bff;
@@ -28,7 +28,7 @@
 
   --font-display: "MuseoModerno", ui-rounded, "Segoe UI", system-ui, sans-serif;
   --font-tech: "Saira", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 * {
@@ -65,17 +65,15 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Signature LAWD card styling */
+/* Signature LAWD card styling — zero expensive backdrop-filter blur on cards for 60fps mobile */
 .lawd-card {
   background: var(--card-bg);
   border: 1px solid var(--linha);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 .lawd-card-active {
   border-color: var(--acento);
-  box-shadow: 0 0 0 1px var(--acento), 0 16px 40px -14px rgba(139, 59, 255, 0.32);
+  box-shadow: 0 0 0 1px var(--acento), 0 14px 36px -14px rgba(139, 59, 255, 0.3);
 }
 
 .lawd-machine {
@@ -84,7 +82,68 @@ body {
   border: 1px solid var(--maquina-linha);
 }
 
-/* Subtle ambient floating animations (~20% calm motion inspired by margarida-transparencia-gov) */
+/* Zero-JS step transitions (replaces framer-motion, saving ~140KB JS!) */
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stepSlideNext {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stepSlidePrev {
+  from {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes popReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-step-in {
+  animation: stepFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-next {
+  animation: stepSlideNext 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-prev {
+  animation: stepSlidePrev 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop-reveal {
+  animation: popReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle ambient floating animations (~20% calm motion) */
 @keyframes orbFloatA {
   0%, 100% {
     transform: translate3d(-14px, -10px, 0) scale(1);
@@ -123,10 +182,10 @@ body {
 
 @keyframes gentleBob {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translate3d(0, -6px, 0);
   }
 }
 
@@ -158,7 +217,11 @@ body {
   .animate-orb-float-b,
   .animate-orb-float-c,
   .animate-status-blink,
-  .animate-gentle-bob {
+  .animate-gentle-bob,
+  .animate-step-in,
+  .animate-slide-next,
+  .animate-slide-prev,
+  .animate-pop-reveal {
     animation: none !important;
   }
 }

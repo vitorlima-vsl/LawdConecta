@@ -1,4 +1,11 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import type { IngredientId } from '../../domain/entities/Ingredient';
 import type {
   Participant,
@@ -6,21 +13,42 @@ import type {
   QuizAnswers,
 } from '../../domain/entities/Participant';
 import type { QuestionId } from '../../domain/entities/Question';
-import {
-  findAssignedCoupleForParticipant,
-  findTopCompatibleParticipant,
-} from '../../domain/services/compatibilityEngine';
-import {
-  INITIAL_IDENTIFICATION_DRAFT,
-  type IdentificationDraft,
-} from '../../domain/services/validation';
-import { CompatibilityMatcher } from '../components/quiz/CompatibilityMatcher';
-import { IdentificationFlow } from '../components/quiz/IdentificationFlow';
-import { QuizFlow } from '../components/quiz/QuizFlow';
-import { ResultReveal } from '../components/quiz/ResultReveal';
+import type { IdentificationDraft } from '../../domain/services/validation';
 import { WelcomeStep } from '../components/quiz/WelcomeStep';
 import { AppShell } from '../components/ui/AppShell';
 import { useDependencies } from '../context/DependenciesContext';
+
+const loadIdentificationFlow = () =>
+  import('../components/quiz/IdentificationFlow');
+const loadQuizFlow = () => import('../components/quiz/QuizFlow');
+const loadResultReveal = () => import('../components/quiz/ResultReveal');
+const loadCompatibilityMatcher = () =>
+  import('../components/quiz/CompatibilityMatcher');
+
+const IdentificationFlow = lazy(() =>
+  loadIdentificationFlow().then((m) => ({ default: m.IdentificationFlow }))
+);
+const QuizFlow = lazy(() =>
+  loadQuizFlow().then((m) => ({ default: m.QuizFlow }))
+);
+const ResultReveal = lazy(() =>
+  loadResultReveal().then((m) => ({ default: m.ResultReveal }))
+);
+const CompatibilityMatcher = lazy(() =>
+  loadCompatibilityMatcher().then((m) => ({ default: m.CompatibilityMatcher }))
+);
+
+const EMPTY_DRAFT: IdentificationDraft = {
+  fullName: '',
+  age: '',
+  contact: '',
+  institution: '',
+  area: '',
+  courseDetail: '',
+  interests: [],
+  knewLawdBefore: '',
+  wantsLawdUpdates: true,
+};
 
 type FlowStage =
   | 'welcome'
@@ -29,19 +57,18 @@ type FlowStage =
   | 'result'
   | 'compatibility';
 
+const StepLoadingFallback: React.FC = () => (
+  <div className="lawd-card rounded-3xl p-8 text-center font-tech text-xs uppercase tracking-widest opacity-70">
+    Carregando etapa...
+  </div>
+);
+
 export const HomePage: React.FC = () => {
-  const {
-    getParticipants,
-    submitQuiz,
-    recordCompatibilityCheck,
-    submitFeedback,
-  } = useDependencies();
+  const { repository } = useDependencies();
 
   const [stage, setStage] = useState<FlowStage>('welcome');
   const [idSubStep, setIdSubStep] = useState<1 | 2 | 3>(1);
-  const [draft, setDraft] = useState<IdentificationDraft>(
-    INITIAL_IDENTIFICATION_DRAFT
-  );
+  const [draft, setDraft] = useState<IdentificationDraft>(EMPTY_DRAFT);
   const [identification, setIdentification] =
     useState<ParticipantIdentification | null>(null);
   const [answers, setAnswers] = useState<Partial<QuizAnswers>>({});
@@ -55,14 +82,27 @@ export const HomePage: React.FC = () => {
   );
 
   const loadParticipants = useCallback(async () => {
-    const list = await getParticipants.execute();
-    setRecentParticipants(list);
-    return list;
-  }, [getParticipants]);
+    try {
+      const list = await repository.list();
+      const sorted = [...list].sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
+      setRecentParticipants(sorted);
+      return sorted;
+    } catch {
+      return [];
+    }
+  }, [repository]);
 
   useEffect(() => {
     loadParticipants();
   }, [loadParticipants]);
+
+  const prefetchNextSteps = useCallback(() => {
+    void loadIdentificationFlow();
+    void loadQuizFlow();
+  }, []);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -71,7 +111,7 @@ export const HomePage: React.FC = () => {
   const handleResetFlow = () => {
     setStage('welcome');
     setIdSubStep(1);
-    setDraft(INITIAL_IDENTIFICATION_DRAFT);
+    setDraft(EMPTY_DRAFT);
     setIdentification(null);
     setAnswers({});
     setQuestionIndex(0);
@@ -83,6 +123,7 @@ export const HomePage: React.FC = () => {
     setIdentification(built);
     setQuestionIndex(0);
     setStage('quiz');
+    void loadResultReveal();
     scrollToTop();
   };
 
@@ -94,6 +135,19 @@ export const HomePage: React.FC = () => {
     if (!identification || isSubmitting) return;
     setIsSubmitting(true);
     try {
+      const [
+        { SubmitQuizUseCase, RecordCompatibilityCheckUseCase },
+        { findAssignedCoupleForParticipant, findTopCompatibleParticipant },
+      ] = await Promise.all([
+        import('../../application/useCases/SubmitQuizUseCase'),
+        import('../../domain/services/compatibilityEngine'),
+      ]);
+
+      const submitQuiz = new SubmitQuizUseCase(repository);
+      const recordCompatibilityCheck = new RecordCompatibilityCheckUseCase(
+        repository
+      );
+
       let saved = await submitQuiz.execute({
         identification,
         answers: finalAnswers,
@@ -101,7 +155,6 @@ export const HomePage: React.FC = () => {
 
       const currentList = await loadParticipants();
 
-      // Prefer official exclusive FIFO couple; fallback to #1 general match if odd participant waiting in queue
       const assigned = findAssignedCoupleForParticipant(saved.id, currentList);
       const fallbackTop = !assigned
         ? findTopCompatibleParticipant(
@@ -140,6 +193,7 @@ export const HomePage: React.FC = () => {
 
       setCurrentParticipant(saved);
       setStage('result');
+      void loadCompatibilityMatcher();
       scrollToTop();
     } finally {
       setIsSubmitting(false);
@@ -152,7 +206,12 @@ export const HomePage: React.FC = () => {
     partnerName?: string;
   }) => {
     if (!currentParticipant) return;
-    const updated = await recordCompatibilityCheck.execute({
+    const { RecordCompatibilityCheckUseCase } = await import(
+      '../../application/useCases/SubmitQuizUseCase'
+    );
+    const updated = await new RecordCompatibilityCheckUseCase(
+      repository
+    ).execute({
       participantId: currentParticipant.id,
       ...params,
     });
@@ -167,7 +226,10 @@ export const HomePage: React.FC = () => {
     comment: string
   ) => {
     if (!currentParticipant) return;
-    const updated = await submitFeedback.execute({
+    const { SubmitFeedbackUseCase } = await import(
+      '../../application/useCases/SubmitQuizUseCase'
+    );
+    const updated = await new SubmitFeedbackUseCase(repository).execute({
       participantId: currentParticipant.id,
       rating,
       comment,
@@ -208,6 +270,7 @@ export const HomePage: React.FC = () => {
       {stage === 'welcome' && (
         <WelcomeStep
           totalParticipants={recentParticipants.length}
+          onPrefetchNext={prefetchNextSteps}
           onStart={() => {
             setStage('identification');
             setIdSubStep(1);
@@ -222,68 +285,76 @@ export const HomePage: React.FC = () => {
       )}
 
       {stage === 'identification' && (
-        <IdentificationFlow
-          draft={draft}
-          currentSubStep={idSubStep}
-          onChangeDraft={setDraft}
-          onChangeSubStep={(step) => {
-            setIdSubStep(step);
-            scrollToTop();
-          }}
-          onBackToWelcome={() => {
-            setStage('welcome');
-            scrollToTop();
-          }}
-          onComplete={handleIdentificationComplete}
-        />
+        <Suspense fallback={<StepLoadingFallback />}>
+          <IdentificationFlow
+            draft={draft}
+            currentSubStep={idSubStep}
+            onChangeDraft={setDraft}
+            onChangeSubStep={(step) => {
+              setIdSubStep(step);
+              scrollToTop();
+            }}
+            onBackToWelcome={() => {
+              setStage('welcome');
+              scrollToTop();
+            }}
+            onComplete={handleIdentificationComplete}
+          />
+        </Suspense>
       )}
 
       {stage === 'quiz' && identification && (
-        <QuizFlow
-          participantName={identification.fullName}
-          answers={answers}
-          currentIndex={questionIndex}
-          isSubmitting={isSubmitting}
-          onSelectAnswer={handleSelectAnswer}
-          onChangeIndex={(idx) => {
-            setQuestionIndex(idx);
-            scrollToTop();
-          }}
-          onBackToIdentification={() => {
-            setStage('identification');
-            setIdSubStep(3);
-            scrollToTop();
-          }}
-          onFinish={handleFinishQuiz}
-        />
+        <Suspense fallback={<StepLoadingFallback />}>
+          <QuizFlow
+            participantName={identification.fullName}
+            answers={answers}
+            currentIndex={questionIndex}
+            isSubmitting={isSubmitting}
+            onSelectAnswer={handleSelectAnswer}
+            onChangeIndex={(idx) => {
+              setQuestionIndex(idx);
+              scrollToTop();
+            }}
+            onBackToIdentification={() => {
+              setStage('identification');
+              setIdSubStep(3);
+              scrollToTop();
+            }}
+            onFinish={handleFinishQuiz}
+          />
+        </Suspense>
       )}
 
       {stage === 'result' && currentParticipant && (
-        <ResultReveal
-          participant={currentParticipant}
-          allParticipants={recentParticipants}
-          onSubmitFeedback={handleSubmitFeedback}
-          onGoToCompatibility={() => {
-            setStage('compatibility');
-            scrollToTop();
-          }}
-          onNewParticipant={handleResetFlow}
-        />
+        <Suspense fallback={<StepLoadingFallback />}>
+          <ResultReveal
+            participant={currentParticipant}
+            allParticipants={recentParticipants}
+            onSubmitFeedback={handleSubmitFeedback}
+            onGoToCompatibility={() => {
+              setStage('compatibility');
+              scrollToTop();
+            }}
+            onNewParticipant={handleResetFlow}
+          />
+        </Suspense>
       )}
 
       {stage === 'compatibility' && (
-        <CompatibilityMatcher
-          currentParticipant={currentParticipant}
-          recentParticipants={recentParticipants}
-          onRecordCheck={
-            currentParticipant ? handleRecordCompatibility : undefined
-          }
-          onBack={() => {
-            setStage(currentParticipant ? 'result' : 'welcome');
-            scrollToTop();
-          }}
-          onStartNewQuiz={handleResetFlow}
-        />
+        <Suspense fallback={<StepLoadingFallback />}>
+          <CompatibilityMatcher
+            currentParticipant={currentParticipant}
+            recentParticipants={recentParticipants}
+            onRecordCheck={
+              currentParticipant ? handleRecordCompatibility : undefined
+            }
+            onBack={() => {
+              setStage(currentParticipant ? 'result' : 'welcome');
+              scrollToTop();
+            }}
+            onStartNewQuiz={handleResetFlow}
+          />
+        </Suspense>
       )}
     </AppShell>
   );

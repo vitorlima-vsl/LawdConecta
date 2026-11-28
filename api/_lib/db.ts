@@ -12,6 +12,7 @@ import type {
 } from '../../src/domain/entities/Participant';
 import type { QuizEvaluationResult } from '../../src/domain/entities/QuizResult';
 import { buildSeedParticipants } from '../../src/infrastructure/persistence/seedParticipants';
+import { MAX_TOTAL_PARTICIPANTS } from './security';
 
 type SqlClient = ReturnType<typeof neon>;
 
@@ -446,6 +447,16 @@ export async function saveParticipant(
   if (existing.length > 0) {
     registrationNumber = Number(existing[0].registration_number);
   } else {
+    // Hard safety cap against unbounded spam storage growth
+    const totalRows = (await sql`
+      SELECT COUNT(*)::int AS total FROM participants
+    `) as Array<{ total: number }>;
+    if ((totalRows[0]?.total ?? 0) >= MAX_TOTAL_PARTICIPANTS) {
+      throw new Error(
+        'Limite máximo de cadastros do evento atingido com segurança.'
+      );
+    }
+
     // Authoritative sequential registration_number on the server (concurrency-safe for multiple phones!)
     const maxRows = (demosEnabled
       ? await sql`SELECT COALESCE(MAX(registration_number), 0)::int AS max_num FROM participants`

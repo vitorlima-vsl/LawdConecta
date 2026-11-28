@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { ArrowRight, Eye, EyeOff, Lock, ShieldCheck } from 'lucide-react';
 import React, { useState } from 'react';
 import { LawdGlobeIcon } from '../brand/LawdLogo';
@@ -27,12 +26,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onAuthenticate }) => {
   };
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className="max-w-md mx-auto pt-4 sm:pt-8"
-    >
+    <section className="max-w-md mx-auto pt-4 sm:pt-8 animate-step-in">
       <div className="lawd-card lawd-card-active rounded-3xl p-6 sm:p-7 space-y-6">
         <div className="text-center space-y-3">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mx-auto" style={{ backgroundColor: 'var(--superficie)', border: '1px solid var(--linha)' }}>
@@ -160,6 +154,6 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onAuthenticate }) => {
           </button>
         </form>
       </div>
-    </motion.section>
+    </section>
   );
 };

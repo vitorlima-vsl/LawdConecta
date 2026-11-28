@@ -1,18 +1,5 @@
 import React, { createContext, useContext, useMemo } from 'react';
-import { AdminAuthService } from '../../application/auth/AdminAuthService';
-import {
-  ClearAllParticipantsUseCase,
-  DeleteParticipantUseCase,
-  GetParticipantsUseCase,
-  GetStandAnalyticsUseCase,
-  ResetDemoDataUseCase,
-  SetDemosEnabledUseCase,
-} from '../../application/useCases/ParticipantUseCases';
-import {
-  RecordCompatibilityCheckUseCase,
-  SubmitFeedbackUseCase,
-  SubmitQuizUseCase,
-} from '../../application/useCases/SubmitQuizUseCase';
+import type { ParticipantRepository } from '../../domain/repositories/ParticipantRepository';
 import {
   createParticipantRepository,
   getActiveDataSourceMode,
@@ -20,17 +7,8 @@ import {
 } from '../../infrastructure/persistence/repositoryFactory';
 
 export interface AppDependencies {
+  readonly repository: ParticipantRepository;
   readonly dataSourceMode: DataSourceMode;
-  readonly submitQuiz: SubmitQuizUseCase;
-  readonly recordCompatibilityCheck: RecordCompatibilityCheckUseCase;
-  readonly submitFeedback: SubmitFeedbackUseCase;
-  readonly getParticipants: GetParticipantsUseCase;
-  readonly getStandAnalytics: GetStandAnalyticsUseCase;
-  readonly setDemosEnabled: SetDemosEnabledUseCase;
-  readonly deleteParticipant: DeleteParticipantUseCase;
-  readonly resetDemoData: ResetDemoDataUseCase;
-  readonly clearAllParticipants: ClearAllParticipantsUseCase;
-  readonly adminAuth: AdminAuthService;
 }
 
 const DependenciesContext = createContext<AppDependencies | null>(null);
@@ -38,24 +16,13 @@ const DependenciesContext = createContext<AppDependencies | null>(null);
 export const DependenciesProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const dependencies = useMemo<AppDependencies>(() => {
-    const repository = createParticipantRepository();
-    const dataSourceMode = getActiveDataSourceMode();
-
-    return {
-      dataSourceMode,
-      submitQuiz: new SubmitQuizUseCase(repository),
-      recordCompatibilityCheck: new RecordCompatibilityCheckUseCase(repository),
-      submitFeedback: new SubmitFeedbackUseCase(repository),
-      getParticipants: new GetParticipantsUseCase(repository),
-      getStandAnalytics: new GetStandAnalyticsUseCase(repository),
-      setDemosEnabled: new SetDemosEnabledUseCase(repository),
-      deleteParticipant: new DeleteParticipantUseCase(repository),
-      resetDemoData: new ResetDemoDataUseCase(repository),
-      clearAllParticipants: new ClearAllParticipantsUseCase(repository),
-      adminAuth: new AdminAuthService(),
-    };
-  }, []);
+  const dependencies = useMemo<AppDependencies>(
+    () => ({
+      repository: createParticipantRepository(),
+      dataSourceMode: getActiveDataSourceMode(),
+    }),
+    []
+  );
 
   return (
     <DependenciesContext.Provider value={dependencies}>

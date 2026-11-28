@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import {
   ArrowRight,
   BookOpen,
@@ -7,34 +6,35 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react';
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { INGREDIENT_LIST } from '../../../domain/data/ingredients';
 import { IngredientIllustration } from '../brand/IngredientIllustration';
-import { LawdFolderModal } from '../brand/LawdFolderModal';
 import { LawdChevrons } from '../brand/LawdLogo';
+
+const LawdFolderModal = lazy(() =>
+  import('../brand/LawdFolderModal').then((m) => ({
+    default: m.LawdFolderModal,
+  }))
+);
 
 interface WelcomeStepProps {
   readonly totalParticipants: number;
   readonly onStart: () => void;
   readonly onOpenQuickCompatibility: () => void;
+  readonly onPrefetchNext?: () => void;
 }
 
 export const WelcomeStep: React.FC<WelcomeStepProps> = ({
   totalParticipants,
   onStart,
   onOpenQuickCompatibility,
+  onPrefetchNext,
 }) => {
   const [folderOpen, setFolderOpen] = useState(false);
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-      className="space-y-5"
-    >
-      {/* Signature Dark Royal Violet LAWD Hero Card */}
+    <section className="space-y-5">
+      {/* Hero paints immediately at opacity 1 for instant LCP on mobile */}
       <div className="lawd-machine relative overflow-hidden rounded-3xl p-6 sm:p-7 shadow-xl">
         <svg
           aria-hidden="true"
@@ -84,14 +84,10 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
             </p>
           </div>
 
-          {/* 6 Anthropomorphic Sergipano Ingredient Mini Preview Grid */}
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2">
-            {INGREDIENT_LIST.map((item, idx) => (
-              <motion.div
+            {INGREDIENT_LIST.map((item) => (
+              <div
                 key={item.id}
-                initial={{ opacity: 0, scale: 0.85 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.06 + idx * 0.04, duration: 0.28 }}
                 className="flex flex-col items-center rounded-2xl py-2.5 px-1.5 bg-white/[0.06] border border-white/10"
               >
                 <IngredientIllustration
@@ -101,7 +97,7 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
                 <span className="font-tech text-[11px] sm:text-[10px] font-medium text-[#e9ddff] mt-1 text-center leading-tight">
                   {item.name}
                 </span>
-              </motion.div>
+              </div>
             ))}
           </div>
 
@@ -109,7 +105,9 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
             <button
               type="button"
               onClick={onStart}
-              className="w-full sm:flex-1 min-h-[52px] px-5 py-3.5 rounded-2xl font-display font-semibold text-base text-white inline-flex items-center justify-center gap-2 transition-all active:translate-y-[1px] cursor-pointer shadow-lg shadow-purple-950/50"
+              onMouseEnter={onPrefetchNext}
+              onTouchStart={onPrefetchNext}
+              className="w-full sm:flex-1 min-h-[52px] px-5 py-3.5 rounded-2xl font-display font-semibold text-base text-white inline-flex items-center justify-center gap-2 transition-transform active:translate-y-[1px] cursor-pointer shadow-lg shadow-purple-950/50"
               style={{
                 background: 'linear-gradient(135deg, #8b3bff 0%, #6a18e0 100%)',
               }}
@@ -205,7 +203,7 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
             </span>
             <span>
               <strong
-                className="font-tech text-sm tabular-nums"
+                className="font-tech text-sm tabular-nums inline-block min-w-[2ch]"
                 style={{ color: 'var(--fg)' }}
               >
                 {totalParticipants}
@@ -222,7 +220,7 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
           <button
             type="button"
             onClick={() => setFolderOpen(true)}
-            className="lawd-card rounded-2xl px-4 py-3 inline-flex items-center justify-center gap-2 font-tech text-xs font-semibold tracking-wide transition-all hover:border-[var(--acento)] cursor-pointer"
+            className="lawd-card rounded-2xl px-4 py-3 inline-flex items-center justify-center gap-2 font-tech text-xs font-semibold tracking-wide transition-colors hover:border-[var(--acento)] cursor-pointer"
             style={{ color: 'var(--fg)' }}
           >
             <BookOpen className="w-4 h-4 shrink-0 text-[#d5b3ff]" />
@@ -232,7 +230,7 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
           <button
             type="button"
             onClick={onOpenQuickCompatibility}
-            className="lawd-card rounded-2xl px-4 py-3 inline-flex items-center justify-center gap-2 font-tech text-xs font-semibold tracking-wide transition-all hover:border-[var(--acento)] cursor-pointer"
+            className="lawd-card rounded-2xl px-4 py-3 inline-flex items-center justify-center gap-2 font-tech text-xs font-semibold tracking-wide transition-colors hover:border-[var(--acento)] cursor-pointer"
             style={{ color: 'var(--acento)' }}
           >
             <HeartHandshake className="w-4 h-4 shrink-0" />
@@ -241,7 +239,11 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
         </div>
       </div>
 
-      <LawdFolderModal open={folderOpen} onClose={() => setFolderOpen(false)} />
-    </motion.section>
+      {folderOpen && (
+        <Suspense fallback={null}>
+          <LawdFolderModal open={folderOpen} onClose={() => setFolderOpen(false)} />
+        </Suspense>
+      )}
+    </section>
   );
 };

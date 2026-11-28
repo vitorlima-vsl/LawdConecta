@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import {
   BookOpen,
   Check,
@@ -15,7 +14,7 @@ import {
   Trophy,
   Users,
 } from 'lucide-react';
-import React, { useMemo, useState } from 'react';
+import React, { Suspense, lazy, useMemo, useState } from 'react';
 import { INGREDIENTS } from '../../../domain/data/ingredients';
 import type { Participant } from '../../../domain/entities/Participant';
 import {
@@ -23,8 +22,13 @@ import {
   rankParticipantsByCompatibility,
 } from '../../../domain/services/compatibilityEngine';
 import { IngredientIllustration } from '../brand/IngredientIllustration';
-import { LawdFolderModal } from '../brand/LawdFolderModal';
 import { LawdChevrons } from '../brand/LawdLogo';
+
+const LawdFolderModal = lazy(() =>
+  import('../brand/LawdFolderModal').then((m) => ({
+    default: m.LawdFolderModal,
+  }))
+);
 
 interface ResultRevealProps {
   readonly participant: Participant;
@@ -133,12 +137,7 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
   };
 
   return (
-    <motion.section
-      initial={{ opacity: 0, scale: 0.97 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-      className="space-y-4"
-    >
+    <section className="space-y-4 animate-step-in">
       {/* 1. Celebratory Ingredient Reveal Card */}
       <div className="lawd-machine relative overflow-hidden rounded-3xl p-6 sm:p-7 shadow-2xl">
         <div
@@ -172,18 +171,10 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
               result.isTie ? 'gap-4 sm:gap-7' : ''
             }`}
           >
-            {primaryProfiles.map((profile, idx) => (
-              <motion.div
+            {primaryProfiles.map((profile) => (
+              <div
                 key={profile.id}
-                initial={{ opacity: 0, y: 18, scale: 0.85 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{
-                  delay: 0.1 + idx * 0.12,
-                  duration: 0.42,
-                  type: 'spring',
-                  stiffness: 180,
-                }}
-                className="flex flex-col items-center text-center"
+                className="flex flex-col items-center text-center animate-pop-reveal"
               >
                 <div
                   className="rounded-3xl p-3 sm:p-4 border border-white/15 shadow-lg animate-gentle-bob"
@@ -213,7 +204,7 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
                 >
                   {profile.trait}
                 </span>
-              </motion.div>
+              </div>
             ))}
           </div>
 
@@ -303,12 +294,7 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
 
       {/* 2. TOP COMPATIBLE PARTICIPANT / EXCLUSIVE FIFO COUPLE SPOTLIGHT (also handles N=1 cleanly when demos are off!) */}
       {spotlightPartner ? (
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.16, duration: 0.34 }}
-          className="lawd-card lawd-card-active rounded-3xl p-5 sm:p-6 space-y-4"
-        >
+        <div className="lawd-card lawd-card-active rounded-3xl p-5 sm:p-6 space-y-4 animate-step-in">
           <div className="flex flex-wrap items-center justify-between gap-2">
             {spotlightPartner.isOfficialFifoCouple ? (
               <span
@@ -524,14 +510,9 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
             <HeartHandshake className="w-4 h-4" />
             Explorar Ranking Completo & Testar Outras Duplas
           </button>
-        </motion.div>
+        </div>
       ) : (
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.16, duration: 0.34 }}
-          className="lawd-card lawd-card-active rounded-3xl p-5 sm:p-6 space-y-4"
-        >
+        <div className="lawd-card lawd-card-active rounded-3xl p-5 sm:p-6 space-y-4 animate-step-in">
           <span
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest"
             style={{
@@ -567,7 +548,7 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
             <HeartHandshake className="w-4 h-4" />
             Testar Compatibilidade Manualmente
           </button>
-        </motion.div>
+        </div>
       )}
 
       {/* 3. Personalidade Secundária Card */}
@@ -802,7 +783,11 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
         </button>
       </div>
 
-      <LawdFolderModal open={folderOpen} onClose={() => setFolderOpen(false)} />
-    </motion.section>
+      {folderOpen && (
+        <Suspense fallback={null}>
+          <LawdFolderModal open={folderOpen} onClose={() => setFolderOpen(false)} />
+        </Suspense>
+      )}
+    </section>
   );
 };

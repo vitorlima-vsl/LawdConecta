@@ -1,11 +1,17 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import type { Participant } from '../../src/domain/entities/Participant';
+import { evaluateQuiz } from '../../src/domain/services/quizEngine';
 import {
   clearParticipants,
   listParticipants,
   saveParticipant,
 } from '../_lib/db';
 import { parseRequestBody, sendError, sendJson } from '../_lib/http';
+import {
+  extractClientIp,
+  submitParticipantLimiter,
+  validateParticipantPayload,
+} from '../_lib/security';
 
 export default async function handler(
   req: VercelRequest,
@@ -19,12 +25,44 @@ export default async function handler(
     }
 
     if (req.method === 'POST') {
-      const body = parseRequestBody<Participant>(req);
-      if (!body || !body.id || !body.identification || !body.answers || !body.result) {
-        sendError(res, 400, 'Payload de participante inválido ou incompleto.');
+      const ip = extractClientIp(req);
+      const rate = submitParticipantLimiter.check(ip);
+      if (!rate.allowed) {
+        res.setHeader('Retry-After', String(rate.retryAfterSeconds));
+        sendError(
+          res,
+          429,
+          'Muitas tentativas seguidas. Aguarde alguns segundos e tente novamente.'
+        );
         return;
       }
-      const saved = await saveParticipant(body);
+
+      const body = parseRequestBody<Participant>(req);
+      const validation = validateParticipantPayload(body);
+      if (!validation.valid) {
+        sendError(
+          res,
+          validation.status ?? 400,
+          validation.error ?? 'Payload de participante inválido.'
+        );
+        return;
+      }
+
+      // Recalculate result authoritatively on server from validated answers
+      const sanitizedParticipant: Participant = {
+        ...body,
+        identification: {
+          ...body.identification,
+          fullName: body.identification.fullName.trim(),
+          contact: body.identification.contact?.trim() || undefined,
+          courseDetail: body.identification.courseDetail?.trim() || undefined,
+        },
+        result: evaluateQuiz(body.answers),
+        compatibilityChecks: [],
+        isSeedData: false,
+      };
+
+      const saved = await saveParticipant(sanitizedParticipant);
       sendJson(res, 201, saved);
       return;
     }

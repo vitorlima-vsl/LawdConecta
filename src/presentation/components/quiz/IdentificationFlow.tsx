@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -184,16 +183,11 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
         noValidate
         className="lawd-card lawd-card-active rounded-3xl p-5 sm:p-6 overflow-hidden"
       >
-        <AnimatePresence mode="wait" initial={false}>
-          {currentSubStep === 1 && (
-            <motion.div
-              key="id-step-1"
-              initial={{ opacity: 0, x: direction * 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: direction * -24 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-5"
-            >
+        {currentSubStep === 1 && (
+          <div
+            key="id-step-1"
+            className={`space-y-5 ${direction === 1 ? 'animate-slide-next' : 'animate-slide-prev'}`}
+          >
               <div>
                 <h2 className="font-display font-semibold text-2xl leading-tight">
                   Quem está chegando à mesa?
@@ -312,17 +306,13 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           )}
 
           {currentSubStep === 2 && (
-            <motion.div
+            <div
               key="id-step-2"
-              initial={{ opacity: 0, x: direction * 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: direction * -24 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-5"
+              className={`space-y-5 ${direction === 1 ? 'animate-slide-next' : 'animate-slide-prev'}`}
             >
               <div>
                 <h2 className="font-display font-semibold text-2xl leading-tight">
@@ -463,17 +453,13 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                   }}
                 />
               </div>
-            </motion.div>
+            </div>
           )}
 
           {currentSubStep === 3 && (
-            <motion.div
+            <div
               key="id-step-3"
-              initial={{ opacity: 0, x: direction * 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: direction * -24 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-5"
+              className={`space-y-5 ${direction === 1 ? 'animate-slide-next' : 'animate-slide-prev'}`}
             >
               <div>
                 <h2 className="font-display font-semibold text-2xl leading-tight">
@@ -610,9 +596,8 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                   </span>
                 </span>
               </label>
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
 
         {/* Action Bar */}
         <div

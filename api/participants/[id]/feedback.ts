@@ -2,6 +2,11 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import type { EventFeedback } from '../../../src/domain/entities/Participant';
 import { saveParticipantFeedback } from '../../_lib/db';
 import { getParam, parseRequestBody, sendError, sendJson } from '../../_lib/http';
+import {
+  extractClientIp,
+  secondaryWriteLimiter,
+  validateFeedbackPayload,
+} from '../../_lib/security';
 
 export default async function handler(
   req: VercelRequest,
@@ -13,15 +18,37 @@ export default async function handler(
       return;
     }
 
-    const id = getParam(req, 'id');
-    const body = parseRequestBody<EventFeedback>(req);
-
-    if (!id || !body || body.rating < 1 || body.rating > 5) {
-      sendError(res, 400, 'Nota de avaliação inválida (use de 1 a 5).');
+    const ip = extractClientIp(req);
+    const rate = secondaryWriteLimiter.check(`feedback:${ip}`);
+    if (!rate.allowed) {
+      res.setHeader('Retry-After', String(rate.retryAfterSeconds));
+      sendError(res, 429, 'Muitas requisições seguidas. Aguarde alguns segundos.');
       return;
     }
 
-    const updated = await saveParticipantFeedback(id, body);
+    const id = getParam(req, 'id');
+    const body = parseRequestBody<EventFeedback>(req);
+
+    if (!id || id.length > 64) {
+      sendError(res, 400, 'ID do participante inválido.');
+      return;
+    }
+
+    const validation = validateFeedbackPayload(body);
+    if (!validation.valid) {
+      sendError(
+        res,
+        validation.status ?? 400,
+        validation.error ?? 'Dados de avaliação inválidos.'
+      );
+      return;
+    }
+
+    const updated = await saveParticipantFeedback(id, {
+      rating: body.rating,
+      comment: body.comment?.trim() || undefined,
+      submittedAt: body.submittedAt || new Date().toISOString(),
+    });
     if (!updated) {
       sendError(res, 404, 'Participante não encontrado.');
       return;
