@@ -1,5 +1,5 @@
-import { ArrowLeft, Check, Sparkles } from 'lucide-react';
-import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Check, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
 import { QUIZ_QUESTIONS } from '../../../domain/data/questions';
 import type { QuizAnswers } from '../../../domain/entities/Participant';
 import type { QuestionId } from '../../../domain/entities/Question';
@@ -26,15 +26,6 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
   onFinish,
 }) => {
   const [direction, setDirection] = useState<1 | -1>(1);
-  const autoAdvanceTimer = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (autoAdvanceTimer.current !== null) {
-        window.clearTimeout(autoAdvanceTimer.current);
-      }
-    };
-  }, []);
 
   const question = QUIZ_QUESTIONS[currentIndex];
   const selectedOptionId = answers[question.id];
@@ -43,38 +34,24 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
 
   const handleOptionClick = (optionId: string) => {
     if (isSubmitting) return;
+    onSelectAnswer(question.id, optionId);
+  };
 
-    if (autoAdvanceTimer.current !== null) {
-      window.clearTimeout(autoAdvanceTimer.current);
+  const handleConfirmChoice = () => {
+    if (!selectedOptionId || isSubmitting) return;
+
+    if (isLastQuestion) {
+      if (answers.q1 && answers.q2 && answers.q3 && answers.q4) {
+        onFinish(answers as QuizAnswers);
+      }
+      return;
     }
 
-    onSelectAnswer(question.id, optionId);
-    const updatedAnswers: Partial<QuizAnswers> = {
-      ...answers,
-      [question.id]: optionId,
-    };
-
-    autoAdvanceTimer.current = window.setTimeout(() => {
-      if (isLastQuestion) {
-        if (
-          updatedAnswers.q1 &&
-          updatedAnswers.q2 &&
-          updatedAnswers.q3 &&
-          updatedAnswers.q4
-        ) {
-          onFinish(updatedAnswers as QuizAnswers);
-        }
-      } else {
-        setDirection(1);
-        onChangeIndex(currentIndex + 1);
-      }
-    }, 260);
+    setDirection(1);
+    onChangeIndex(currentIndex + 1);
   };
 
   const handleBack = () => {
-    if (autoAdvanceTimer.current !== null) {
-      window.clearTimeout(autoAdvanceTimer.current);
-    }
     setDirection(-1);
     if (currentIndex === 0) {
       onBackToIdentification();
@@ -121,62 +98,68 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
       <div className="lawd-card lawd-card-active rounded-3xl p-5 sm:p-6 overflow-hidden">
         <div
           key={question.id}
-          className={`space-y-5 ${direction === 1 ? 'animate-slide-next' : 'animate-slide-prev'}`}
+          className={`space-y-5 ${
+            direction === 1 ? 'animate-slide-next' : 'animate-slide-prev'
+          }`}
         >
-            <h2 className="font-display font-semibold text-[1.4rem] sm:text-[1.65rem] leading-[1.2]">
-              {question.prompt}
-            </h2>
+          <h2 className="font-display font-semibold text-[1.4rem] sm:text-[1.65rem] leading-[1.2]">
+            {question.prompt}
+          </h2>
 
-            <div className="space-y-3" role="radiogroup" aria-label={question.prompt}>
-              {question.options.map((opt) => {
-                const isSelected = selectedOptionId === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={isSelected}
-                    disabled={isSubmitting}
-                    onClick={() => handleOptionClick(opt.id)}
-                    className="w-full text-left p-4 rounded-2xl flex items-start gap-3.5 transition-all duration-200 cursor-pointer active:scale-[0.985] group"
+          <div
+            className="space-y-3"
+            role="radiogroup"
+            aria-label={question.prompt}
+          >
+            {question.options.map((opt) => {
+              const isSelected = selectedOptionId === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={isSelected}
+                  disabled={isSubmitting}
+                  onClick={() => handleOptionClick(opt.id)}
+                  className="w-full text-left p-4 rounded-2xl flex items-start gap-3.5 transition-all duration-200 cursor-pointer active:scale-[0.985] group"
+                  style={{
+                    backgroundColor: isSelected
+                      ? 'var(--acento)'
+                      : 'var(--superficie)',
+                    color: isSelected ? '#ffffff' : 'var(--fg)',
+                    border: isSelected
+                      ? '1.5px solid var(--acento)'
+                      : '1.5px solid var(--linha)',
+                    boxShadow: isSelected
+                      ? '0 10px 26px -10px rgba(106, 24, 224, 0.55)'
+                      : 'none',
+                  }}
+                >
+                  <span
+                    className="w-8 h-8 rounded-xl font-tech text-sm font-bold inline-flex items-center justify-center shrink-0 mt-0.5 transition-colors"
                     style={{
                       backgroundColor: isSelected
-                        ? 'var(--acento)'
-                        : 'var(--superficie)',
-                      color: isSelected ? '#ffffff' : 'var(--fg)',
+                        ? 'rgba(255,255,255,0.22)'
+                        : 'var(--card-bg)',
+                      color: isSelected ? '#ffffff' : 'var(--acento)',
                       border: isSelected
-                        ? '1.5px solid var(--acento)'
-                        : '1.5px solid var(--linha)',
-                      boxShadow: isSelected
-                        ? '0 10px 26px -10px rgba(106, 24, 224, 0.55)'
-                        : 'none',
+                        ? '1px solid rgba(255,255,255,0.35)'
+                        : '1px solid var(--linha)',
                     }}
                   >
-                    <span
-                      className="w-8 h-8 rounded-xl font-tech text-sm font-bold inline-flex items-center justify-center shrink-0 mt-0.5 transition-colors"
-                      style={{
-                        backgroundColor: isSelected
-                          ? 'rgba(255,255,255,0.22)'
-                          : 'var(--card-bg)',
-                        color: isSelected ? '#ffffff' : 'var(--acento)',
-                        border: isSelected
-                          ? '1px solid rgba(255,255,255,0.35)'
-                          : '1px solid var(--linha)',
-                      }}
-                    >
-                      {isSelected ? <Check className="w-4 h-4" /> : opt.label}
-                    </span>
+                    {isSelected ? <Check className="w-4 h-4" /> : opt.label}
+                  </span>
 
-                    <span className="text-[15px] sm:text-base font-medium leading-snug pt-0.5">
-                      {opt.text}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+                  <span className="text-[15px] sm:text-base font-medium leading-snug pt-0.5">
+                    {opt.text}
+                  </span>
+                </button>
+              );
+            })}
           </div>
+        </div>
 
-        {/* Bottom Navigation */}
+        {/* Bottom Confirmation & Back Bar (no accidental auto-advance!) */}
         <div
           className="mt-6 pt-4 flex items-center justify-between gap-3"
           style={{ borderTop: '1px solid var(--linha)' }}
@@ -185,7 +168,7 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
             type="button"
             onClick={handleBack}
             disabled={isSubmitting}
-            className="min-h-[44px] px-4 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="min-h-[48px] px-4 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             style={{
               backgroundColor: 'var(--superficie)',
               color: 'var(--suave)',
@@ -196,39 +179,43 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
             Voltar
           </button>
 
-          {selectedOptionId && !isLastQuestion && (
-            <button
-              type="button"
-              onClick={() => {
-                setDirection(1);
-                onChangeIndex(currentIndex + 1);
-              }}
-              className="min-h-[44px] px-4 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider text-white cursor-pointer"
-              style={{ backgroundColor: 'var(--acento)' }}
-            >
-              Próxima →
-            </button>
-          )}
-
-          {selectedOptionId && isLastQuestion && (
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={() => {
-                if (answers.q1 && answers.q2 && answers.q3 && answers.q4) {
-                  onFinish(answers as QuizAnswers);
-                }
-              }}
-              className="min-h-[44px] px-4 rounded-xl font-display font-semibold text-sm text-white inline-flex items-center gap-1.5 cursor-pointer"
-              style={{
-                background:
-                  'linear-gradient(135deg, var(--acento) 0%, var(--acento-vivo) 100%)',
-              }}
-            >
-              <Sparkles className="w-4 h-4" />
-              {isSubmitting ? 'Revelando...' : 'Ver meu ingrediente'}
-            </button>
-          )}
+          <button
+            type="button"
+            disabled={!selectedOptionId || isSubmitting}
+            onClick={handleConfirmChoice}
+            className="flex-1 sm:flex-none sm:min-w-[215px] min-h-[48px] px-5 rounded-xl font-display font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-all active:translate-y-[1px] cursor-pointer disabled:cursor-not-allowed"
+            style={
+              selectedOptionId
+                ? {
+                    background:
+                      'linear-gradient(135deg, var(--acento) 0%, var(--acento-vivo) 100%)',
+                    color: '#ffffff',
+                    boxShadow: '0 8px 22px -8px rgba(139, 59, 255, 0.55)',
+                  }
+                : {
+                    backgroundColor: 'var(--superficie)',
+                    color: 'var(--suave)',
+                    border: '1px solid var(--linha)',
+                    opacity: 0.65,
+                  }
+            }
+          >
+            {isLastQuestion ? (
+              <>
+                <Sparkles className="w-4 h-4" />
+                {isSubmitting
+                  ? 'Revelando...'
+                  : selectedOptionId
+                    ? 'Confirmar e ver resultado'
+                    : 'Escolha uma opção'}
+              </>
+            ) : (
+              <>
+                {selectedOptionId ? 'Confirmar escolha' : 'Escolha uma opção'}
+                <ArrowRight className="w-4 h-4" />
+              </>
+            )}
+          </button>
         </div>
       </div>
 
