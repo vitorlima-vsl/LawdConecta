@@ -36,7 +36,7 @@
       ]
     },
     {
-      "source": "/favicon.svg",
+      "source": "/(favicon-32\\.png|favicon-192\\.png|apple-touch-icon\\.png)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -47,7 +47,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|robots\\.txt|llms\\.txt|favicon\\.svg).*)",
+      "source": "/((?!api/|assets/|robots\\.txt|llms\\.txt|texturas/|favicon-|apple-touch-icon\\.png).*)",
       "destination": "/index.html"
     }
   ]
