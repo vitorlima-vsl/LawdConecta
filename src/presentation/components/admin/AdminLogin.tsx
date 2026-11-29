@@ -27,7 +27,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onAuthenticate }) => {
 
   return (
     <section className="max-w-md mx-auto pt-4 sm:pt-8 animate-step-in">
-      <div className="lawd-card lawd-card-active rounded-3xl p-6 sm:p-7 space-y-6">
+      <div className="lawd-card lawd-card-active p-6 sm:p-7 space-y-6">
         <div className="text-center space-y-3">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mx-auto" style={{ backgroundColor: 'var(--superficie)', border: '1px solid var(--linha)' }}>
             <LawdGlobeIcon className="w-10 h-10" />
@@ -43,12 +43,12 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onAuthenticate }) => {
               <Lock className="w-3 h-3" />
               Área Restrita • Equipe LAWD
             </span>
-            <h1 className="font-display font-semibold text-2xl mt-2">
+            <h1 className="font-titulo text-2xl mt-2">
               Painel do Stand
             </h1>
             <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--suave)' }}>
               Acompanhe respostas em tempo real, métricas do público e exporte
-              os dados do Café com Case À MESA.
+              os dados do Café com Case À Mesa.
             </p>
           </div>
         </div>
@@ -131,9 +131,9 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onAuthenticate }) => {
               role="alert"
               className="rounded-xl px-3.5 py-2.5 text-xs font-medium"
               style={{
-                backgroundColor: 'rgba(225, 29, 72, 0.12)',
+                backgroundColor: 'color-mix(in srgb, var(--danger) 12%, transparent)',
                 color: 'var(--danger)',
-                border: '1px solid rgba(225, 29, 72, 0.35)',
+                border: '1px solid color-mix(in srgb, var(--danger) 35%, transparent)',
               }}
             >
               {error}

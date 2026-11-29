@@ -1,88 +1,26 @@
 import React from 'react';
+import lawdGlobo from '../../assets/logos/lawd-globo.webp';
 
 interface LawdGlobeProps {
   readonly className?: string;
 }
 
 /**
- * Faithful crisp vector rendition of the iconic LAWD purple network globe
- * from the official LAWD UFS visual identity.
+ * Official LAWD network globe (symbol only, no lettering), from the league's
+ * own artwork in `assets/logos/lawd-globo.webp`.
  */
 export const LawdGlobeIcon: React.FC<LawdGlobeProps> = ({
   className = 'w-9 h-9',
 }) => (
-  <svg
-    viewBox="0 0 100 100"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
+  <img
+    src={lawdGlobo}
+    alt=""
     aria-hidden="true"
-  >
-    <circle
-      cx="50"
-      cy="50"
-      r="44.5"
-      fill="#9B1DFF"
-      stroke="#0B0114"
-      strokeWidth="6.5"
-    />
-    {/* Curved network grid arcs */}
-    <path
-      d="M17 33 C 33 45, 58 60, 83 70"
-      stroke="#0B0114"
-      strokeWidth="5.8"
-      strokeLinecap="round"
-    />
-    <path
-      d="M26 16 C 48 25, 68 42, 85 57"
-      stroke="#0B0114"
-      strokeWidth="5.8"
-      strokeLinecap="round"
-    />
-    <path
-      d="M11 52 C 30 58, 56 44, 73 16"
-      stroke="#0B0114"
-      strokeWidth="5.8"
-      strokeLinecap="round"
-    />
-    <path
-      d="M28 84 C 52 74, 70 50, 77 24"
-      stroke="#0B0114"
-      strokeWidth="5.8"
-      strokeLinecap="round"
-    />
-    <path
-      d="M23 76 C 24 52, 34 33, 52 24"
-      stroke="#0B0114"
-      strokeWidth="5.8"
-      strokeLinecap="round"
-    />
-    {/* 3 signature interconnected network nodes */}
-    <circle
-      cx="50"
-      cy="28"
-      r="8.5"
-      fill="#9B1DFF"
-      stroke="#0B0114"
-      strokeWidth="5.8"
-    />
-    <circle
-      cx="30"
-      cy="48"
-      r="8.5"
-      fill="#9B1DFF"
-      stroke="#0B0114"
-      strokeWidth="5.8"
-    />
-    <circle
-      cx="56"
-      cy="58"
-      r="8.5"
-      fill="#9B1DFF"
-      stroke="#0B0114"
-      strokeWidth="5.8"
-    />
-  </svg>
+    width={256}
+    height={256}
+    draggable={false}
+    className={`object-contain select-none ${className}`}
+  />
 );
 
 interface LawdBrandMarkProps {
@@ -99,7 +37,7 @@ export const LawdBrandMark: React.FC<LawdBrandMarkProps> = ({
     <div className="flex flex-col leading-none">
       <div className="flex items-center gap-1.5">
         <span
-          className="font-display font-bold tracking-[0.04em] text-sm px-2.5 py-0.5 rounded-[5px] select-none"
+          className="font-lawd font-bold tracking-[0.04em] text-sm px-2.5 py-0.5 rounded-[5px] select-none"
           style={{
             backgroundColor: 'var(--acento)',
             color: 'var(--sobre-acento)',
@@ -122,7 +60,7 @@ export const LawdBrandMark: React.FC<LawdBrandMarkProps> = ({
       {!compact && (
         <span
           className="font-tech text-[10px] sm:text-[11px] uppercase tracking-[0.06em] mt-1"
-          style={{ color: inverted ? '#cbb8e8' : 'var(--suave)' }}
+          style={{ color: inverted ? '#e8d3c4' : 'var(--suave)' }}
         >
           Liga Acadêmica de Desenvolvimento Web
         </span>
@@ -162,4 +100,20 @@ export const LawdChevrons: React.FC<{ className?: string }> = ({
       opacity="0.45"
     />
   </svg>
+);
+
+/**
+ * Official LAWD globe recolored to a single palette ink (follows currentColor),
+ * using the same mask technique as the event logo. The network lines stay
+ * transparent, so the paper shows through them.
+ */
+export const LawdGlobeTinta: React.FC<{ readonly className?: string }> = ({
+  className = 'w-20 h-20',
+}) => (
+  <span
+    role="img"
+    aria-label="LAWD — Liga Acadêmica de Desenvolvimento Web"
+    className={`lawd-logo-evento ${className}`}
+    style={{ ['--logo-src' as string]: `url("${lawdGlobo}")` }}
+  />
 );

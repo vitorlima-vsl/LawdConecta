@@ -10,7 +10,7 @@ interface LawdFolderModalProps {
 
 /**
  * Digital Leaflet ("Folder Informativo" — Briefing Section 5 Abertura)
- * introducing LAWD UFS and the creative process behind Café com Case À MESA.
+ * introducing LAWD UFS and the creative process behind Café com Case À Mesa.
  */
 export const LawdFolderModal: React.FC<LawdFolderModalProps> = ({
   open,
@@ -32,7 +32,7 @@ export const LawdFolderModal: React.FC<LawdFolderModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Conheça a LAWD — Folder Digital"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#1c1f1c]/85 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
@@ -56,19 +56,19 @@ export const LawdFolderModal: React.FC<LawdFolderModalProps> = ({
           </button>
         </div>
 
-        <div className="lawd-machine rounded-2xl p-4 sm:p-5 space-y-3">
+        <div className="lawd-machine p-4 sm:p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-tech text-[10px] font-semibold uppercase tracking-widest bg-white/10 text-[#00d18f] border border-white/15">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-tech text-[10px] font-semibold uppercase tracking-widest bg-[var(--veu)] text-[var(--ok)] border border-[var(--linha)]">
               <Sparkles className="w-3 h-3" />
               Folder Digital • Abertura do Stand
             </span>
-            <LawdChevrons className="w-8 h-3 text-white/60" />
+            <LawdChevrons className="w-8 h-3 text-[var(--suave)]" />
           </div>
-          <h2 className="font-display font-bold text-xl text-white leading-tight">
+          <h2 className="font-titulo text-xl text-[var(--fg)] leading-tight">
             Tecnologia, comunicação e impacto social à mesma mesa.
           </h2>
-          <p className="text-xs sm:text-sm text-[#d8cbe9] leading-relaxed">
-            A <strong className="text-white">LAWD (Liga Acadêmica de Desenvolvimento Web da UFS)</strong>{' '}
+          <p className="text-xs sm:text-sm text-[var(--suave)] leading-relaxed">
+            A <strong className="text-[var(--fg)]">LAWD (Liga Acadêmica de Desenvolvimento Web da UFS)</strong>{' '}
             reúne estudantes apaixonados por criar soluções digitais reais,
             conectando desenvolvimento web, design, comunicação e cultura
             sergipana.
@@ -79,7 +79,7 @@ export const LawdFolderModal: React.FC<LawdFolderModalProps> = ({
           {[
             {
               icon: Code2,
-              title: 'Parceira do Café com Case À MESA',
+              title: 'Parceira do Café com Case À Mesa',
               desc: 'Desenvolvemos a presença digital do projeto unindo criatividade, acessibilidade e experiência mobile — da ideia inicial até este stand interativo.',
             },
             {
@@ -103,11 +103,11 @@ export const LawdFolderModal: React.FC<LawdFolderModalProps> = ({
                   border: '1px solid var(--linha)',
                 }}
               >
-                <span className="w-9 h-9 rounded-xl bg-[#8b3bff]/20 text-[#d5b3ff] inline-flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-xl bg-[var(--veu)] text-[var(--acento-texto)] inline-flex items-center justify-center shrink-0">
                   <Icon className="w-4 h-4" />
                 </span>
                 <div className="space-y-0.5">
-                  <h3 className="font-display font-semibold text-sm text-white">
+                  <h3 className="font-evento font-semibold text-sm text-[var(--fg)]">
                     {item.title}
                   </h3>
                   <p className="text-xs leading-relaxed" style={{ color: 'var(--suave)' }}>

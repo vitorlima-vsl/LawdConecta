@@ -4,6 +4,16 @@ import { QUIZ_QUESTIONS } from '../../../domain/data/questions';
 import type { QuizAnswers } from '../../../domain/entities/Participant';
 import type { QuestionId } from '../../../domain/entities/Question';
 
+/** Options take turns through the event palette; ink always ≥ 4.5:1 on its block. */
+const CORES_OPCAO = [
+  { fundo: 'var(--cor-tomate)', tinta: 'var(--cor-areia)' },
+  { fundo: 'var(--cor-azul)', tinta: 'var(--cor-areia)' },
+  { fundo: 'var(--cor-amarelo)', tinta: 'var(--cor-pepino)' },
+  { fundo: 'var(--cor-cafe)', tinta: 'var(--cor-areia)' },
+  { fundo: 'var(--cor-laranja)', tinta: 'var(--cor-pepino)' },
+  { fundo: 'var(--cor-pepino)', tinta: 'var(--cor-areia)' },
+] as const;
+
 interface QuizFlowProps {
   readonly participantName: string;
   readonly answers: Partial<QuizAnswers>;
@@ -95,14 +105,14 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
       </div>
 
       {/* Main Active Question Card */}
-      <div className="lawd-card lawd-card-active rounded-3xl p-5 sm:p-6 overflow-hidden">
+      <div className="lawd-card lawd-card-active p-5 sm:p-6 overflow-hidden">
         <div
           key={question.id}
           className={`space-y-5 ${
             direction === 1 ? 'animate-slide-next' : 'animate-slide-prev'
           }`}
         >
-          <h2 className="font-display font-semibold text-[1.4rem] sm:text-[1.65rem] leading-[1.2]">
+          <h2 className="font-display font-bold italic text-[1.4rem] sm:text-[1.65rem] leading-[1.2]">
             {question.prompt}
           </h2>
 
@@ -111,8 +121,9 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
             role="radiogroup"
             aria-label={question.prompt}
           >
-            {question.options.map((opt) => {
+            {question.options.map((opt, idx) => {
               const isSelected = selectedOptionId === opt.id;
+              const cor = CORES_OPCAO[idx % CORES_OPCAO.length];
               return (
                 <button
                   key={opt.id}
@@ -121,38 +132,26 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
                   aria-checked={isSelected}
                   disabled={isSubmitting}
                   onClick={() => handleOptionClick(opt.id)}
-                  className="w-full text-left p-4 rounded-2xl flex items-start gap-3.5 transition-all duration-200 cursor-pointer active:scale-[0.985] group"
+                  className={`lawd-opcao w-full text-left p-4 flex items-start gap-3.5 cursor-pointer active:scale-[0.985] ${
+                    isSelected ? 'lawd-opcao--marcada' : ''
+                  }`}
                   style={{
-                    backgroundColor: isSelected
-                      ? 'var(--acento)'
-                      : 'var(--superficie)',
-                    color: isSelected ? 'var(--sobre-acento)' : 'var(--fg)',
-                    border: isSelected
-                      ? '2px solid var(--fg)'
-                      : '1.5px solid var(--linha)',
-                    boxShadow: isSelected
-                      ? '0 10px 26px -10px rgba(106, 24, 224, 0.45)'
-                      : 'none',
+                    ['--opcao-cor' as string]: cor.fundo,
+                    ['--opcao-tinta' as string]: cor.tinta,
                   }}
                 >
                   <span
-                    className="w-8 h-8 rounded-xl font-tech text-sm font-bold inline-flex items-center justify-center shrink-0 mt-0.5 transition-colors"
-                    style={{
-                      backgroundColor: isSelected
-                        ? 'rgba(0,0,0,0.18)'
-                        : 'var(--card-bg)',
-                      color: isSelected
-                        ? 'var(--sobre-acento)'
-                        : 'var(--acento-texto)',
-                      border: isSelected
-                        ? '1px solid currentColor'
-                        : '1px solid var(--linha)',
-                    }}
+                    className="lawd-opcao-letra w-8 h-8 font-tech text-sm font-bold inline-flex items-center justify-center shrink-0 mt-0.5"
+                    aria-hidden={isSelected || undefined}
                   >
-                    {isSelected ? <Check className="w-4 h-4" /> : opt.label}
+                    {isSelected ? <Check className="w-4 h-4" strokeWidth={3} /> : opt.label}
                   </span>
 
-                  <span className="text-[15px] sm:text-base font-medium leading-snug pt-0.5">
+                  <span
+                    className={`text-[15px] sm:text-base leading-snug pt-0.5 ${
+                      isSelected ? 'font-bold' : 'font-medium'
+                    }`}
+                  >
                     {opt.text}
                   </span>
                 </button>
@@ -218,38 +217,56 @@ export const QuizFlow: React.FC<QuizFlowProps> = ({
         </div>
       </div>
 
-      {/* Progress dots */}
-      <div className="flex items-center justify-center gap-2 pt-1">
+      {/* Progresso como nós da rede LAWD: cada resposta acende um nó */}
+      <div className="flex items-center justify-center pt-1" aria-label="Progresso do quiz">
         {QUIZ_QUESTIONS.map((q, idx) => {
           const answered = Boolean(answers[q.id]);
           const active = idx === currentIndex;
+          const linkLit = idx > 0 && Boolean(answers[QUIZ_QUESTIONS[idx - 1].id]);
           return (
-            <button
-              key={q.id}
-              type="button"
-              disabled={!answered && idx > currentIndex}
-              onClick={() => {
-                if (answered || idx <= currentIndex) {
-                  setDirection(idx > currentIndex ? 1 : -1);
-                  onChangeIndex(idx);
-                }
-              }}
-              aria-label={`Pergunta ${idx + 1} (${active ? 'atual' : answered ? 'respondida' : 'pendente'})`}
-              className="h-2.5 rounded-full transition-all duration-300 cursor-pointer disabled:cursor-default"
-              style={{
-                width: active ? '28px' : '10px',
-                backgroundColor: active
-                  ? '#ffffff'
-                  : answered
-                    ? 'var(--ok)'
-                    : 'transparent',
-                border: active
-                  ? '2px solid var(--acento)'
-                  : answered
-                    ? '2px solid var(--ok)'
-                    : '2px solid var(--linha-forte)',
-              }}
-            />
+            <React.Fragment key={q.id}>
+              {idx > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="h-[2.5px] w-7 sm:w-9 rounded-full transition-colors duration-300"
+                  style={{
+                    backgroundColor: linkLit ? 'var(--no-rede)' : 'var(--linha-forte)',
+                  }}
+                />
+              )}
+              <button
+                type="button"
+                disabled={!answered && idx > currentIndex}
+                onClick={() => {
+                  if (answered || idx <= currentIndex) {
+                    setDirection(idx > currentIndex ? 1 : -1);
+                    onChangeIndex(idx);
+                  }
+                }}
+                aria-label={`Pergunta ${idx + 1} (${active ? 'atual' : answered ? 'respondida' : 'pendente'})`}
+                aria-current={active ? 'step' : undefined}
+                className="p-2 -m-1 cursor-pointer disabled:cursor-default"
+              >
+                <span
+                  className="block rounded-full transition-all duration-300"
+                  style={{
+                    width: active ? '18px' : '14px',
+                    height: active ? '18px' : '14px',
+                    backgroundColor: active
+                      ? 'var(--acento)'
+                      : answered
+                        ? 'var(--no-rede)'
+                        : 'transparent',
+                    border: active
+                      ? '3px solid var(--fg)'
+                      : answered
+                        ? '3px solid var(--no-rede)'
+                        : '3px solid var(--linha-forte)',
+                    boxShadow: active ? '0 0 0 4px color-mix(in srgb, var(--acento) 35%, transparent)' : 'none',
+                  }}
+                />
+              </button>
+            </React.Fragment>
           );
         })}
       </div>

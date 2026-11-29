@@ -1,10 +1,12 @@
 import {
   BookOpen,
   Check,
+  Download,
   ChevronDown,
   ChevronUp,
   Clock,
   HeartHandshake,
+  Info,
   RotateCcw,
   Share2,
   Sparkles,
@@ -12,7 +14,6 @@ import {
   Sticker,
   Terminal,
   Trophy,
-  Users,
 } from 'lucide-react';
 import React, { Suspense, lazy, useMemo, useState } from 'react';
 import { INGREDIENTS } from '../../../domain/data/ingredients';
@@ -22,7 +23,10 @@ import {
   rankParticipantsByCompatibility,
 } from '../../../domain/services/compatibilityEngine';
 import { IngredientIllustration } from '../brand/IngredientIllustration';
-import { LawdChevrons } from '../brand/LawdLogo';
+import { SeloIngrediente } from '../brand/SeloIngrediente';
+import { PorqueModal } from './PorqueModal';
+import { EventoLogo } from '../brand/EventoMarca';
+import { downloadBlob, renderStoryArt, shareStoryArt } from '../../share/storyArt';
 
 const LawdFolderModal = lazy(() =>
   import('../brand/LawdFolderModal').then((m) => ({
@@ -46,8 +50,10 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
   onNewParticipant,
 }) => {
   const [showBreakdown, setShowBreakdown] = useState(false);
+  const [showPorque, setShowPorque] = useState(false);
   const [folderOpen, setFolderOpen] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
+  const [storyState, setStoryState] = useState<'idle' | 'busy' | 'shared' | 'downloaded' | 'error'>('idle');
 
   // Feedback form state (Section 2 of briefing: avaliação de experiência do evento)
   const [rating, setRating] = useState<number>(participant.feedback?.rating ?? 0);
@@ -113,7 +119,7 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
     const matchLine = spotlightPartner
       ? `Minha maior compatibilidade na mesa foi ${spotlightPartner.compatibility.percentage}% com ${spotlightPartner.candidate.identification.fullName.split(' ')[0]} (${INGREDIENTS[spotlightPartner.compatibility.ingredientB].name})!`
       : '';
-    const text = `Fiz o quiz da LAWD UFS no Café com Case À MESA e meu ingrediente sergipano é ${ingredientsLabel}! ${matchLine}`.trim();
+    const text = `Fiz o quiz da LAWD UFS no Café com Case À Mesa e meu ingrediente sergipano é ${ingredientsLabel}! ${matchLine}`.trim();
 
     try {
       await navigator.clipboard.writeText(text);
@@ -121,6 +127,32 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
       window.setTimeout(() => setCopiedShare(false), 2600);
     } catch {
       // Fallback ignored if clipboard blocked
+    }
+  };
+
+  const storyFilename = `lawd-${result.primaryIngredients.join('-')}.png`;
+  const makeStory = () =>
+    renderStoryArt({ firstName, ingredientIds: result.primaryIngredients });
+
+  const handleShareStory = async () => {
+    if (storyState === 'busy') return;
+    setStoryState('busy');
+    try {
+      const outcome = await shareStoryArt(await makeStory(), storyFilename);
+      setStoryState(outcome === 'cancelled' ? 'idle' : outcome === 'shared' ? 'shared' : 'downloaded');
+    } catch {
+      setStoryState('error');
+    }
+  };
+
+  const handleDownloadStory = async () => {
+    if (storyState === 'busy') return;
+    setStoryState('busy');
+    try {
+      downloadBlob(await makeStory(), storyFilename);
+      setStoryState('downloaded');
+    } catch {
+      setStoryState('error');
     }
   };
 
@@ -138,645 +170,430 @@ export const ResultReveal: React.FC<ResultRevealProps> = ({
 
   return (
     <section className="space-y-4 animate-step-in">
-      {/* 1. Celebratory Ingredient Reveal Card */}
-      <div className="lawd-machine relative overflow-hidden rounded-3xl p-6 sm:p-7 shadow-2xl">
-        <div
-          aria-hidden="true"
-          className="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full blur-3xl opacity-30 pointer-events-none"
-          style={{ backgroundColor: primaryProfiles[0].accentColor }}
-        />
-
-        <div className="relative z-10 space-y-5">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest bg-white/10 text-[#00d18f] border border-white/15">
-                <Sparkles className="w-3.5 h-3.5" />
-                {result.isTie
-                  ? 'Empate Predominante • Dose Dupla'
-                  : 'Resultado Revelado'}
-              </span>
-              <span className="px-2.5 py-1 rounded-full font-tech text-[11px] font-bold bg-[#8b3bff]/25 text-[#e9ddff] border border-[#8b3bff]/45 tabular-nums">
-                Cadastro #{participant.registrationNumber}
-              </span>
-            </div>
-            <LawdChevrons className="w-9 h-3 text-white/60 shrink-0" />
-          </div>
-
-          <p className="text-center font-tech text-xs uppercase tracking-[0.14em] text-[#cbb8e8]">
-            {firstName}, na mesa sergipana você é:
-          </p>
-
-          <div
-            className={`flex items-center justify-center ${
-              result.isTie ? 'gap-4 sm:gap-7' : ''
-            }`}
-          >
-            {primaryProfiles.map((profile) => (
-              <div
-                key={profile.id}
-                className="flex flex-col items-center text-center animate-pop-reveal"
-              >
-                <div
-                  className="rounded-3xl p-3 sm:p-4 border border-white/15 shadow-lg animate-gentle-bob"
-                  style={{
-                    background: `radial-gradient(circle at 50% 45%, ${profile.accentColor}33 0%, rgba(255,255,255,0.04) 75%)`,
-                  }}
-                >
-                  <IngredientIllustration
-                    ingredientId={profile.id}
-                    className={
-                      result.isTie
-                        ? 'w-24 h-24 sm:w-28 sm:h-28'
-                        : 'w-32 h-32 sm:w-36 sm:h-36'
-                    }
-                  />
-                </div>
-                <h1 className="font-display font-bold text-2xl sm:text-3xl text-white mt-3 leading-none">
-                  {profile.name}
-                </h1>
-                <span
-                  className="mt-2 inline-flex items-center px-3 py-0.5 rounded-full font-tech text-xs font-semibold uppercase tracking-widest"
-                  style={{
-                    backgroundColor: `${profile.accentColor}26`,
-                    color: profile.accentColor,
-                    border: `1px solid ${profile.accentColor}55`,
-                  }}
-                >
-                  {profile.trait}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className="space-y-3 pt-1">
-            {primaryProfiles.map((profile) => (
-              <div
-                key={profile.id}
-                className="rounded-2xl p-4 bg-white/[0.06] border border-white/12 space-y-2.5"
-              >
-                <p className="font-display font-medium text-base text-[#e9ddff]">
-                  {result.isTie && (
-                    <span
-                      className="font-tech text-xs uppercase tracking-wider mr-2 px-2 py-0.5 rounded-md"
-                      style={{
-                        backgroundColor: `${profile.accentColor}28`,
-                        color: profile.accentColor,
-                      }}
-                    >
-                      {profile.name}
-                    </span>
-                  )}
-                  “{profile.tagline}”
-                </p>
-                <p className="text-sm text-[#d8cbe9] leading-relaxed">
-                  {profile.description}
-                </p>
-                <p className="text-xs text-[#b7a2d6] italic border-l-2 border-[#8b3bff] pl-3">
-                  {profile.culturalNote}
-                </p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {profile.keywords.map((kw) => (
-                    <span
-                      key={kw}
-                      className="px-2.5 py-0.5 rounded-full font-tech text-[11px] bg-white/10 text-[#f1e9ff]"
-                    >
-                      #{kw}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div
-            className="rounded-2xl px-4 py-3.5 flex items-center gap-3"
-            style={{
-              background:
-                'linear-gradient(135deg, rgba(139,59,255,0.28) 0%, rgba(0,209,143,0.16) 100%)',
-              border: '1px solid rgba(199,155,255,0.32)',
-            }}
-          >
-            <span className="w-10 h-10 rounded-xl bg-white/12 inline-flex items-center justify-center shrink-0 text-[#00d18f]">
-              <Sticker className="w-5 h-5" />
+      {/* 1. Cartão de resultado "instagramável": cabe numa tela, pronto para print/story */}
+      <div className="lawd-card lawd-card-active relative px-5 pt-5 pb-6 sm:px-7 text-center">
+        <div className="flex items-start justify-between gap-2 text-left">
+          <EventoLogo className="w-14 h-14 shrink-0 text-[var(--fg)]" />
+          <div className="text-right space-y-0.5">
+            <span className="block font-tech text-[10px] font-semibold uppercase tracking-widest text-[var(--suave)]">
+              Stand interativo LAWD
             </span>
-            <div className="text-xs sm:text-sm">
-              <strong className="font-display text-white block">
-                Mostre esta tela e retire seu adesivo no stand!
-              </strong>
-              <span className="text-[#d6c8eb]">
-                {primaryProfiles.map((p) => p.stickerPhrase).join(' • ')}
+            <span className="inline-flex items-center gap-1 font-tech text-[11px] font-bold tabular-nums text-[var(--acento-texto)]">
+              <Sparkles className="w-3 h-3" aria-hidden="true" />
+              {result.isTie ? 'Dose dupla' : 'Resultado'} • #{participant.registrationNumber}
+            </span>
+          </div>
+        </div>
+
+        <p className="mt-3 font-tech text-xs uppercase tracking-[0.14em] text-[var(--suave)]">
+          {firstName}, na mesa sergipana você é
+        </p>
+
+        <div className={`mt-4 flex items-start justify-center ${result.isTie ? 'gap-4 sm:gap-7' : ''}`}>
+          {primaryProfiles.map((profile, i) => (
+            <div key={profile.id} className="flex flex-col items-center animate-pop-reveal">
+              <div
+                className="animate-gentle-bob"
+                style={{ transform: `rotate(${result.isTie ? (i === 0 ? -3 : 3) : -2.5}deg)` }}
+              >
+                <SeloIngrediente
+                  ingredientId={profile.id}
+                  colorido
+                  className={
+                    result.isTie
+                      ? 'w-[126px] h-[126px] sm:w-[150px] sm:h-[150px]'
+                      : 'w-[180px] h-[180px] sm:w-[210px] sm:h-[210px]'
+                  }
+                />
+              </div>
+              <h1 className="font-titulo text-4xl sm:text-5xl text-[var(--fg)] mt-4 leading-none">
+                {profile.name}
+              </h1>
+              <span className="lawd-carimbo mt-3 font-tech text-xs font-bold uppercase tracking-[0.2em]">
+                {profile.trait}
               </span>
             </div>
-          </div>
+          ))}
+        </div>
 
-          {/* Quick Share Result */}
-          <div className="flex justify-center">
+        <p className="mt-5 font-frase text-lg sm:text-xl leading-snug text-[var(--fg)] max-w-[30ch] mx-auto">
+          {primaryProfiles.map((p) => `“${p.tagline}”`).join(' ')}
+        </p>
+
+        <p className="mt-3 font-tech text-[11px] font-semibold tracking-wide text-[var(--acento-texto)]">
+          {primaryProfiles[0].keywords.slice(0, 3).map((kw) => `#${kw}`).join('  ')}
+        </p>
+
+        {/* Explicação do resultado: botão pequeno que abre um modal */}
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setShowPorque(true)}
+          className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--linha-forte)] font-evento font-bold text-sm text-[var(--fg)] hover:bg-[var(--veu)] cursor-pointer transition-colors"
+        >
+          <Info className="w-4 h-4" aria-hidden="true" />
+          Por que {primaryProfiles.map((p) => p.name).join(' e ')}?
+        </button>
+
+        <p className="mt-4 pt-3 border-t border-dashed border-[var(--linha)] font-tech text-[10px] uppercase tracking-widest text-[var(--suave)]">
+          Café com Case À Mesa • LAWD UFS
+        </p>
+      </div>
+
+      {/* Compartilhar nos Stories */}
+      <div className="flex flex-col items-center gap-2">
+        <button
+          type="button"
+          onClick={handleShareStory}
+          disabled={storyState === 'busy'}
+          className="lawd-btn-primary w-full min-h-[50px] px-5 py-3 font-display font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 active:translate-y-[1px] cursor-pointer disabled:opacity-70"
+        >
+          <Share2 className="w-4 h-4" aria-hidden="true" />
+          Compartilhar nos Stories
+        </button>
+        <button
+          type="button"
+          onClick={handleDownloadStory}
+          disabled={storyState === 'busy'}
+          className="inline-flex items-center gap-1.5 font-tech text-xs font-semibold uppercase text-[var(--acento-texto)] underline underline-offset-4 decoration-dashed cursor-pointer"
+        >
+          <Download className="w-3.5 h-3.5" aria-hidden="true" /> Baixar imagem
+        </button>
+        <p role="status" aria-live="polite" className="min-h-[1.25rem] text-xs text-center text-[var(--suave)]">
+          {storyState === 'busy' && 'Preparando sua arte…'}
+          {storyState === 'shared' && 'Pronto! Escolha Instagram › Stories'}
+          {storyState === 'downloaded' && 'Imagem salva. Abra o Instagram › Story › escolha a imagem da galeria.'}
+          {storyState === 'error' && 'Não foi possível gerar a imagem. Tente de novo.'}
+        </p>
+      </div>
+
+      {/*
+        2. Folha única abaixo do cartão: seções separadas por linha tracejada,
+        sem caixas aninhadas, para a tela respirar.
+      */}
+      <div className="lawd-card px-5 sm:px-7 divide-y divide-dashed divide-[var(--linha)]">
+        {/* Adesivo */}
+        <section className="py-5 flex items-start gap-3">
+          <Sticker className="w-5 h-5 mt-0.5 shrink-0 text-[var(--acento-texto)]" aria-hidden="true" />
+          <div className="min-w-0 flex-1 space-y-1">
+            <p className="font-evento font-bold text-base leading-tight">
+              Mostre esta tela e retire seu adesivo no stand!
+            </p>
+            <p className="text-sm text-[var(--suave)]">
+              {primaryProfiles.map((p) => p.stickerPhrase).join(' • ')}
+            </p>
             <button
               type="button"
               onClick={handleCopyShare}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-white/15 text-[#e9ddff] border border-white/15 cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 pt-1 font-tech text-xs font-semibold uppercase text-[var(--acento-texto)] underline underline-offset-4 decoration-dashed cursor-pointer"
             >
               {copiedShare ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-[#00d18f]" />
-                  Resultado copiado!
+                  <Check className="w-3.5 h-3.5" aria-hidden="true" /> Resultado copiado!
                 </>
               ) : (
                 <>
-                  <Share2 className="w-3.5 h-3.5" />
-                  Copiar resultado para compartilhar
+                  <Share2 className="w-3.5 h-3.5" aria-hidden="true" /> Copiar resultado
                 </>
               )}
             </button>
           </div>
-        </div>
-      </div>
+        </section>
 
-      {/* 2. TOP COMPATIBLE PARTICIPANT / EXCLUSIVE FIFO COUPLE SPOTLIGHT (also handles N=1 cleanly when demos are off!) */}
-      {spotlightPartner ? (
-        <div className="lawd-card lawd-card-active rounded-3xl p-5 sm:p-6 space-y-4 animate-step-in">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            {spotlightPartner.isOfficialFifoCouple ? (
-              <span
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest"
-                style={{
-                  backgroundColor: 'rgba(0, 209, 143, 0.16)',
-                  color: '#00d18f',
-                  border: '1px solid rgba(0, 209, 143, 0.4)',
-                }}
-              >
-                <Trophy className="w-3.5 h-3.5" />
-                Dupla Oficial #{spotlightPartner.coupleOrder} • Ordem de Chegada
-              </span>
-            ) : (
-              <span
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest"
-                style={{
-                  backgroundColor: 'rgba(251, 191, 36, 0.15)',
-                  color: '#fbbf24',
-                  border: '1px solid rgba(251, 191, 36, 0.4)',
-                }}
-              >
-                <Clock className="w-3.5 h-3.5" />
-                Fila #{participant.registrationNumber} • Maior Afinidade na Mesa
-              </span>
-            )}
-
-            <span className="font-tech font-bold text-sm text-[#00d18f] tabular-nums">
-              {spotlightPartner.compatibility.percentage}% Match
-            </span>
-          </div>
-
-          {!spotlightPartner.isOfficialFifoCouple && (
-            <p
-              className="text-xs rounded-xl px-3.5 py-2.5 leading-relaxed"
-              style={{
-                backgroundColor: 'rgba(251, 191, 36, 0.08)',
-                border: '1px solid rgba(251, 191, 36, 0.28)',
-                color: '#fde68a',
-              }}
-            >
-              Os participantes anteriores já fecharam duplas exclusivas! Você é o{' '}
-              <strong>#{participant.registrationNumber}</strong> com prioridade
-              para o próximo visitante compatível — enquanto isso, veja sua maior
-              compatibilidade atual:
-            </p>
-          )}
-
-          <div>
-            <h2 className="font-display font-bold text-xl sm:text-2xl leading-tight">
-              {spotlightPartner.isOfficialFifoCouple
-                ? 'Sua dupla formada é '
-                : 'Sua maior afinidade é com '}
-              <span className="text-[#d5b3ff]">
-                {spotlightPartner.candidate.identification.fullName}
-              </span>{' '}
-              <span className="font-tech text-sm font-semibold text-[#00d18f]">
-                (#{spotlightPartner.candidate.registrationNumber})
-              </span>
-            </h2>
-            <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--suave)' }}>
-              {spotlightPartner.candidate.identification.age} anos •{' '}
-              {spotlightPartner.candidate.identification.institution} •{' '}
-              {spotlightPartner.candidate.identification.area}
-              {spotlightPartner.candidate.identification.courseDetail
-                ? ` (${spotlightPartner.candidate.identification.courseDetail})`
-                : ''}
-              {spotlightPartner.candidate.identification.contact
-                ? ` • ${spotlightPartner.candidate.identification.contact}`
-                : ''}
-            </p>
-          </div>
-
-          <div
-            className="rounded-2xl p-4 flex items-center justify-between gap-2 sm:gap-4"
-            style={{
-              backgroundColor: 'var(--superficie)',
-              border: '1px solid var(--linha)',
-            }}
-          >
-            <div className="flex-1 flex flex-col items-center text-center">
-              <IngredientIllustration
-                ingredientId={spotlightPartner.compatibility.ingredientA}
-                className="w-16 h-16 sm:w-20 sm:h-20"
-              />
-              <span className="font-display font-semibold text-xs sm:text-sm mt-1">
-                {INGREDIENTS[spotlightPartner.compatibility.ingredientA].name}
-              </span>
-              <span
-                className="font-tech text-[10px] uppercase tracking-wider"
-                style={{ color: 'var(--suave)' }}
-              >
-                #{participant.registrationNumber} {firstName}
-              </span>
-            </div>
-
-            <div className="flex flex-col items-center shrink-0">
-              <div
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center"
-                style={{
-                  backgroundColor: 'rgba(0, 209, 143, 0.16)',
-                  border: '2px solid rgba(0, 209, 143, 0.5)',
-                }}
-              >
-                <span className="font-tech font-bold text-xl sm:text-2xl text-[#00d18f] tabular-nums leading-none">
-                  {spotlightPartner.compatibility.percentage}%
-                </span>
-                <span className="font-tech text-[9px] uppercase tracking-widest text-[#cbb8e8] mt-0.5">
-                  Match
-                </span>
-              </div>
-            </div>
-
-            <div className="flex-1 flex flex-col items-center text-center">
-              <IngredientIllustration
-                ingredientId={spotlightPartner.compatibility.ingredientB}
-                className="w-16 h-16 sm:w-20 sm:h-20"
-              />
-              <span className="font-display font-semibold text-xs sm:text-sm mt-1">
-                {INGREDIENTS[spotlightPartner.compatibility.ingredientB].name}
-              </span>
-              <span
-                className="font-tech text-[10px] uppercase tracking-wider truncate max-w-[115px]"
-                style={{ color: 'var(--suave)' }}
-              >
-                #{spotlightPartner.candidate.registrationNumber}{' '}
-                {spotlightPartner.candidate.identification.fullName.split(' ')[0]}
-              </span>
-            </div>
-          </div>
-
-          <div
-            className="rounded-2xl p-3.5 space-y-2"
-            style={{
-              backgroundColor: 'var(--superficie)',
-              border: '1px solid var(--linha)',
-            }}
-          >
-            <p className="font-tech text-xs font-semibold uppercase tracking-wider text-[#00d18f]">
-              {spotlightPartner.compatibility.label}
-            </p>
-            <p className="text-sm leading-relaxed text-[#efe7fc]">
-              {spotlightPartner.compatibility.description}
-            </p>
-
-            {spotlightPartner.sharedInterests.length > 0 && (
-              <div className="pt-1.5 flex flex-wrap items-center gap-1.5">
-                <span
-                  className="font-tech text-[11px] uppercase tracking-wider"
-                  style={{ color: 'var(--suave)' }}
-                >
-                  Interesses em comum:
-                </span>
-                {spotlightPartner.sharedInterests.map((interest) => (
-                  <span
-                    key={interest}
-                    className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#8b3bff]/25 text-[#e9ddff] border border-[#8b3bff]/40"
-                  >
-                    {interest}
+        {/* Sua dupla */}
+        <section className="py-6 space-y-4">
+          {spotlightPartner ? (
+            <>
+              <div className="space-y-1">
+                <p className="inline-flex items-center gap-1.5 font-tech text-xs font-semibold uppercase text-[var(--acento-texto)]">
+                  {spotlightPartner.isOfficialFifoCouple ? (
+                    <>
+                      <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
+                      Dupla oficial #{spotlightPartner.coupleOrder} • ordem de chegada
+                    </>
+                  ) : (
+                    <>
+                      <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                      Na fila • maior afinidade agora
+                    </>
+                  )}
+                </p>
+                <h2 className="font-titulo text-2xl leading-tight">
+                  {spotlightPartner.isOfficialFifoCouple ? 'Sua dupla é ' : 'Sua maior afinidade é '}
+                  <span className="text-[var(--acento-texto)]">
+                    {spotlightPartner.candidate.identification.fullName.split(' ').slice(0, 2).join(' ')}
                   </span>
-                ))}
+                </h2>
+                <p className="text-xs text-[var(--suave)]">
+                  #{spotlightPartner.candidate.registrationNumber} •{' '}
+                  {spotlightPartner.candidate.identification.age} anos •{' '}
+                  {spotlightPartner.candidate.identification.institution} •{' '}
+                  {spotlightPartner.candidate.identification.area}
+                  {spotlightPartner.candidate.identification.contact
+                    ? ` • ${spotlightPartner.candidate.identification.contact}`
+                    : ''}
+                </p>
               </div>
-            )}
-          </div>
 
-          {runnersUp.length > 0 && (
-            <div className="space-y-2 pt-1">
-              <span
-                className="inline-flex items-center gap-1.5 font-tech text-[11px] font-semibold uppercase tracking-wider"
-                style={{ color: 'var(--suave)' }}
-              >
-                <Users className="w-3.5 h-3.5 text-[#8b3bff]" />
-                Outras altas compatibilidades na mesa:
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                {runnersUp.map((m) => (
-                  <div
-                    key={m.candidate.id}
-                    className="rounded-xl p-2.5 flex items-center gap-2"
-                    style={{
-                      backgroundColor: 'var(--superficie)',
-                      border: '1px solid var(--linha)',
-                    }}
-                  >
-                    <IngredientIllustration
-                      ingredientId={m.compatibility.ingredientB}
-                      className="w-8 h-8 shrink-0"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold truncate">
-                        #{m.candidate.registrationNumber}{' '}
-                        {m.candidate.identification.fullName.split(' ')[0]}
-                      </p>
-                      <p className="font-tech text-[11px] text-[#00d18f] tabular-nums">
-                        {m.compatibility.percentage}% •{' '}
-                        {INGREDIENTS[m.compatibility.ingredientB].name}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+              {!spotlightPartner.isOfficialFifoCouple && (
+                <p className="text-sm text-[var(--suave)] leading-relaxed">
+                  As pessoas anteriores já fecharam suas duplas. Você
+                  (#{participant.registrationNumber}) tem prioridade com o próximo
+                  visitante compatível.
+                </p>
+              )}
+
+              <div className="flex items-center justify-center gap-4 sm:gap-8 py-1">
+                <div className="flex flex-col items-center">
+                  <SeloIngrediente
+                    ingredientId={spotlightPartner.compatibility.ingredientA}
+                    colorido
+                    className="w-[84px] h-[84px] -rotate-3"
+                  />
+                  <span className="font-evento font-bold text-sm mt-2">{firstName}</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <span className="font-tech font-bold text-3xl tabular-nums leading-none text-[var(--fg)]">
+                    {spotlightPartner.compatibility.percentage}%
+                  </span>
+                  <span className="font-tech text-[10px] uppercase text-[var(--suave)] mt-1">match</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <SeloIngrediente
+                    ingredientId={spotlightPartner.compatibility.ingredientB}
+                    colorido
+                    className="w-[84px] h-[84px] rotate-3"
+                  />
+                  <span className="font-evento font-bold text-sm mt-2 truncate max-w-[110px]">
+                    {spotlightPartner.candidate.identification.fullName.split(' ')[0]}
+                  </span>
+                </div>
               </div>
+
+              <div className="space-y-1.5 text-center max-w-[46ch] mx-auto">
+                <p className="font-evento font-bold text-lg leading-tight">
+                  {spotlightPartner.compatibility.label}
+                </p>
+                <p className="text-sm leading-relaxed text-[var(--suave)]">
+                  {spotlightPartner.compatibility.description}
+                </p>
+                {spotlightPartner.sharedInterests.length > 0 && (
+                  <p className="text-xs text-[var(--suave)] pt-1">
+                    <strong className="text-[var(--fg)]">Em comum:</strong>{' '}
+                    {spotlightPartner.sharedInterests.join(', ')}
+                  </p>
+                )}
+              </div>
+
+              {runnersUp.length > 0 && (
+                <div className="pt-1">
+                  <p className="font-tech text-xs font-semibold uppercase text-[var(--suave)] mb-1">
+                    Também combinam com você
+                  </p>
+                  <ul className="divide-y divide-[var(--linha)]">
+                    {runnersUp.map((m) => (
+                      <li key={m.candidate.id} className="flex items-center gap-3 py-2">
+                        <IngredientIllustration
+                          ingredientId={m.compatibility.ingredientB}
+                          className="w-8 h-8 shrink-0"
+                        />
+                        <span className="min-w-0 flex-1 text-sm truncate">
+                          <strong className="font-evento">
+                            {m.candidate.identification.fullName.split(' ')[0]}
+                          </strong>{' '}
+                          <span className="text-[var(--suave)]">
+                            • {INGREDIENTS[m.compatibility.ingredientB].name}
+                          </span>
+                        </span>
+                        <span className="font-tech text-sm font-bold tabular-nums">
+                          {m.compatibility.percentage}%
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="space-y-2">
+              <p className="inline-flex items-center gap-1.5 font-tech text-xs font-semibold uppercase text-[var(--acento-texto)]">
+                <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
+                Você inaugurou a mesa!
+              </p>
+              <h2 className="font-titulo text-2xl leading-tight">
+                Você forma a 1ª dupla oficial
+              </h2>
+              <p className="text-sm leading-relaxed text-[var(--suave)]">
+                Assim que a próxima pessoa compatível responder o quiz, a dupla é
+                formada pela ordem de chegada. Enquanto isso, teste a
+                compatibilidade com qualquer ingrediente.
+              </p>
             </div>
           )}
 
           <button
             type="button"
             onClick={onGoToCompatibility}
-            className="lawd-btn-primary w-full min-h-[50px] px-5 py-3 rounded-2xl font-display font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-all active:translate-y-[1px] cursor-pointer shadow-lg"
+            className="lawd-btn-primary w-full min-h-[50px] px-5 py-3 font-display font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 active:translate-y-[1px] cursor-pointer"
           >
-            <HeartHandshake className="w-4 h-4" />
-            Explorar Ranking Completo & Testar Outras Duplas
+            <HeartHandshake className="w-4 h-4" aria-hidden="true" />
+            {spotlightPartner ? 'Ver ranking e testar outras duplas' : 'Testar compatibilidade'}
           </button>
-        </div>
-      ) : (
-        <div className="lawd-card lawd-card-active rounded-3xl p-5 sm:p-6 space-y-4 animate-step-in">
-          <span
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest"
-            style={{
-              backgroundColor: 'rgba(0, 209, 143, 0.16)',
-              color: '#00d18f',
-              border: '1px solid rgba(0, 209, 143, 0.4)',
-            }}
-          >
-            <Trophy className="w-3.5 h-3.5" />
-            Cadastro #{participant.registrationNumber} • Você inaugurou a mesa!
-          </span>
+        </section>
 
-          <div className="space-y-1.5">
-            <h2 className="font-display font-bold text-xl leading-tight">
-              Você tem prioridade para formar a 1ª dupla oficial!
-            </h2>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--suave)' }}>
-              Assim que a próxima pessoa compatível responder o quiz no stand,
-              sua dupla será formada automaticamente pela ordem de chegada.
-              Enquanto isso, você já pode testar a compatibilidade manualmente
-              com qualquer ingrediente!
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={onGoToCompatibility}
-            className="lawd-btn-primary w-full min-h-[50px] px-5 py-3 rounded-2xl font-display font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-all active:translate-y-[1px] cursor-pointer shadow-lg"
-          >
-            <HeartHandshake className="w-4 h-4" />
-            Testar Compatibilidade Manualmente
-          </button>
-        </div>
-      )}
-
-      {/* 3. Personalidade Secundária Card */}
-      {secondaryProfile && (
-        <div className="lawd-card rounded-2xl p-4 flex items-center gap-3.5">
-          <div
-            className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
-            style={{
-              backgroundColor: secondaryProfile.badgeBg,
-              border: '1px solid var(--linha)',
-            }}
-          >
-            <IngredientIllustration
-              ingredientId={secondaryProfile.id}
-              className="w-12 h-12"
-            />
-          </div>
-          <div className="min-w-0 flex-1">
-            <span
-              className="font-tech text-[11px] font-semibold uppercase tracking-widest"
-              style={{ color: 'var(--acento-texto)' }}
-            >
-              Personalidade Secundária
-            </span>
-            <p className="font-display font-semibold text-base leading-tight mt-0.5">
-              {secondaryProfile.name}{' '}
-              <span
-                className="font-tech text-xs font-medium"
-                style={{ color: 'var(--suave)' }}
-              >
-                • {secondaryProfile.trait}
+        {/* Avaliação */}
+        <section className="py-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-evento font-bold text-base">O que achou do stand da LAWD?</p>
+            {feedbackSaved && (
+              <span className="inline-flex items-center gap-1 font-tech text-xs text-[var(--ok)]">
+                <Check className="w-3.5 h-3.5" aria-hidden="true" /> Enviado
               </span>
-            </p>
-            <p
-              className="text-xs mt-0.5 leading-snug"
-              style={{ color: 'var(--suave)' }}
-            >
-              {secondaryProfile.tagline}
-            </p>
+            )}
           </div>
-        </div>
-      )}
-
-      {/* 4. Quick Event & Stand Experience Evaluation (Briefing Section 2!) */}
-      <div className="lawd-card rounded-2xl p-4 sm:p-5 space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <span
-              className="font-tech text-[11px] font-semibold uppercase tracking-widest"
-              style={{ color: 'var(--acento-texto)' }}
-            >
-              Avaliação do Stand • Feedback
-            </span>
-            <h3 className="font-display font-semibold text-base mt-0.5">
-              O que achou da experiência da LAWD?
-            </h3>
-          </div>
-          {feedbackSaved && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-tech text-[10px] uppercase tracking-wider bg-[#00d18f]/15 text-[#00d18f]">
-              <Check className="w-3 h-3" /> Enviado
-            </span>
-          )}
-        </div>
-
-        <form onSubmit={handleSaveFeedback} className="space-y-3">
-          <div className="flex items-center gap-2" role="radiogroup" aria-label="Nota de 1 a 5 estrelas">
-            {[1, 2, 3, 4, 5].map((value) => {
-              const active = value <= rating;
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  role="radio"
-                  aria-checked={rating === value}
-                  aria-label={`${value} estrela${value > 1 ? 's' : ''}`}
-                  onClick={() => {
-                    setRating(value);
+          <form onSubmit={handleSaveFeedback} className="space-y-3">
+            <div className="flex items-center gap-1" role="radiogroup" aria-label="Nota de 1 a 5 estrelas">
+              {[1, 2, 3, 4, 5].map((value) => {
+                const active = value <= rating;
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    role="radio"
+                    aria-checked={rating === value}
+                    aria-label={`${value} estrela${value > 1 ? 's' : ''}`}
+                    onClick={() => {
+                      setRating(value);
+                      setFeedbackSaved(false);
+                    }}
+                    className="w-11 h-11 inline-flex items-center justify-center cursor-pointer active:scale-90 transition-transform"
+                  >
+                    <Star
+                      className="w-7 h-7"
+                      fill={active ? 'var(--cor-amarelo)' : 'none'}
+                      color={active ? 'var(--warn)' : 'var(--linha-forte)'}
+                      strokeWidth={1.75}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+            {rating > 0 && (
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  maxLength={180}
+                  aria-label="Comentário (opcional)"
+                  placeholder="Comentário ou sugestão (opcional)"
+                  value={comment}
+                  onChange={(e) => {
+                    setComment(e.target.value);
                     setFeedbackSaved(false);
                   }}
-                  className="w-11 h-11 rounded-xl inline-flex items-center justify-center transition-all cursor-pointer active:scale-95"
+                  className="flex-1 min-h-[44px] px-3.5 rounded-xl text-sm outline-none"
                   style={{
-                    backgroundColor: active
-                      ? 'rgba(250, 204, 21, 0.16)'
-                      : 'var(--superficie)',
-                    border: active
-                      ? '1.5px solid rgba(250, 204, 21, 0.6)'
-                      : '1px solid var(--linha)',
+                    backgroundColor: 'var(--superficie)',
+                    color: 'var(--fg)',
+                    border: '1px solid var(--linha)',
                   }}
+                />
+                <button
+                  type="submit"
+                  disabled={savingFeedback || feedbackSaved}
+                  className="lawd-btn-primary min-h-[44px] px-5 font-display font-semibold text-sm cursor-pointer disabled:opacity-55 shrink-0"
                 >
-                  <Star
-                    className="w-5 h-5"
-                    fill={active ? '#facc15' : 'none'}
-                    color={active ? '#facc15' : '#8b7da6'}
-                  />
+                  {feedbackSaved ? 'Avaliação salva!' : savingFeedback ? 'Salvando...' : 'Enviar'}
                 </button>
-              );
-            })}
-          </div>
-
-          {rating > 0 && (
-            <div className="flex flex-col sm:flex-row gap-2">
-              <input
-                type="text"
-                maxLength={180}
-                placeholder="Deixe um comentário ou sugestão rápida (opcional)..."
-                value={comment}
-                onChange={(e) => {
-                  setComment(e.target.value);
-                  setFeedbackSaved(false);
-                }}
-                className="flex-1 min-h-[42px] px-3.5 rounded-xl text-sm outline-none"
-                style={{
-                  backgroundColor: 'var(--superficie)',
-                  color: 'var(--fg)',
-                  border: '1px solid var(--linha)',
-                }}
-              />
-              <button
-                type="submit"
-                disabled={savingFeedback || feedbackSaved}
-                className="min-h-[42px] px-4 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider text-white cursor-pointer disabled:opacity-55 shrink-0"
-                style={{ backgroundColor: 'var(--acento)' }}
-              >
-                {feedbackSaved
-                  ? 'Avaliação salva!'
-                  : savingFeedback
-                    ? 'Salvando...'
-                    : 'Enviar feedback'}
-              </button>
-            </div>
-          )}
-        </form>
-      </div>
-
-      {/* 5. Expandable LAWD Console Score Breakdown */}
-      <div className="lawd-card rounded-2xl overflow-hidden">
-        <button
-          type="button"
-          aria-expanded={showBreakdown}
-          onClick={() => setShowBreakdown((v) => !v)}
-          className="w-full px-4 py-3.5 flex items-center justify-between gap-2 font-tech text-xs font-semibold uppercase tracking-wider cursor-pointer"
-          style={{ color: 'var(--suave)' }}
-        >
-          <span className="inline-flex items-center gap-2">
-            <Terminal className="w-4 h-4" style={{ color: 'var(--acento-texto)' }} />
-            Ver pontuação detalhada do algoritmo
-          </span>
-          {showBreakdown ? (
-            <ChevronUp className="w-4 h-4" />
-          ) : (
-            <ChevronDown className="w-4 h-4" />
-          )}
-        </button>
-
-        {showBreakdown && (
-          <div className="lawd-machine mx-3 mb-3 rounded-xl p-4 font-tech text-xs space-y-2.5">
-            <div className="flex items-center justify-between text-[#cbb8e8] pb-2 border-b border-white/10">
-              <span>$ quiz.evaluate(4 respostas)</span>
-              <span className="text-[#00d18f] tabular-nums">
-                total: {result.totalPoints} pts
-              </span>
-            </div>
-
-            {result.ranking.map((entry) => {
-              const prof = INGREDIENTS[entry.ingredientId];
-              const isPrimary = result.primaryIngredients.includes(
-                entry.ingredientId
-              );
-              const pct = Math.round(entry.affinityRatio * 100);
-              return (
-                <div key={entry.ingredientId} className="space-y-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={
-                        isPrimary
-                          ? 'text-white font-semibold'
-                          : 'text-[#cbb8e8]'
-                      }
-                    >
-                      {isPrimary ? '▸ ' : '  '}
-                      {prof.name} ({prof.trait})
-                    </span>
-                    <span className="tabular-nums text-[#c79bff]">
-                      {entry.score}/{entry.maxAvailablePoints} pts ({pct}%)
-                    </span>
-                  </div>
-                  <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all duration-500"
-                      style={{
-                        width: `${Math.max(pct, entry.score > 0 ? 12 : 0)}%`,
-                        backgroundColor: isPrimary
-                          ? '#00d18f'
-                          : 'rgba(199, 155, 255, 0.5)',
-                      }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-
-            {result.tieBreakApplied && (
-              <p className="text-[11px] text-[#cbb8e8] pt-2 border-t border-white/10 leading-relaxed">
-                Critério de desempate aplicado (Seção 7): afinidade proporcional
-                às respostas disponíveis de cada ingrediente e peso da pergunta
-                final de essência.
-              </p>
+              </div>
             )}
-          </div>
-        )}
+          </form>
+        </section>
+
+        {/* Pontuação detalhada */}
+        <div className="py-4">
+          <button
+            type="button"
+            aria-expanded={showBreakdown}
+            onClick={() => setShowBreakdown((v) => !v)}
+            className="w-full flex items-center justify-between gap-2 text-left font-tech text-xs font-semibold uppercase text-[var(--suave)] cursor-pointer"
+          >
+            <span className="inline-flex items-center gap-2">
+              <Terminal className="w-4 h-4" aria-hidden="true" />
+              Pontuação detalhada do algoritmo
+            </span>
+            {showBreakdown ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+          </button>
+
+          {showBreakdown && (
+            <div className="mt-3 space-y-2.5 text-xs">
+              <p className="text-[var(--suave)] tabular-nums">
+                4 respostas • total {result.totalPoints} pts
+              </p>
+              {result.ranking.map((entry) => {
+                const prof = INGREDIENTS[entry.ingredientId];
+                const isPrimary = result.primaryIngredients.includes(entry.ingredientId);
+                const pct = Math.round(entry.affinityRatio * 100);
+                return (
+                  <div key={entry.ingredientId} className="space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={isPrimary ? 'font-bold text-[var(--fg)]' : 'text-[var(--suave)]'}>
+                        {prof.name} ({prof.trait})
+                      </span>
+                      <span className="tabular-nums text-[var(--suave)]">
+                        {entry.score}/{entry.maxAvailablePoints} pts ({pct}%)
+                      </span>
+                    </div>
+                    <div className="w-full h-1.5 bg-[var(--veu)]">
+                      <div
+                        className="h-full transition-all duration-500"
+                        style={{
+                          width: `${Math.max(pct, entry.score > 0 ? 12 : 0)}%`,
+                          backgroundColor: isPrimary
+                            ? 'var(--fg)'
+                            : 'color-mix(in srgb, var(--fg) 35%, transparent)',
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+              {result.tieBreakApplied && (
+                <p className="text-[11px] text-[var(--suave)] leading-relaxed">
+                  Critério de desempate aplicado (Seção 7): afinidade proporcional às
+                  respostas disponíveis de cada ingrediente e peso da pergunta final.
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Ações finais */}
+        <div className="py-4 flex flex-col sm:flex-row items-center justify-center gap-x-6 gap-y-3">
+          <button
+            type="button"
+            onClick={() => setFolderOpen(true)}
+            className="inline-flex items-center gap-2 font-tech text-xs font-semibold uppercase text-[var(--acento-texto)] cursor-pointer"
+          >
+            <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+            Conheça a LAWD
+          </button>
+          <button
+            type="button"
+            onClick={onNewParticipant}
+            className="inline-flex items-center gap-2 font-tech text-xs font-semibold uppercase text-[var(--suave)] cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            Próximo visitante
+          </button>
+        </div>
       </div>
 
-      {/* 6. Footer Actions: Digital Folder & Stand Reset */}
-      <div className="pt-1 flex flex-col sm:flex-row items-center justify-center gap-2">
-        <button
-          type="button"
-          onClick={() => setFolderOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
-          style={{ color: '#d5b3ff' }}
-        >
-          <BookOpen className="w-3.5 h-3.5" />
-          Conheça a LAWD (Folder)
-        </button>
-
-        <button
-          type="button"
-          onClick={onNewParticipant}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
-          style={{ color: 'var(--suave)' }}
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          Iniciar para o próximo visitante
-        </button>
-      </div>
+      <PorqueModal
+        open={showPorque}
+        onClose={() => setShowPorque(false)}
+        profiles={primaryProfiles}
+        secondary={secondaryProfile}
+      />
 
       {folderOpen && (
         <Suspense fallback={null}>

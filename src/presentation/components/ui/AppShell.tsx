@@ -1,5 +1,7 @@
 import {
+  AtSign,
   Check,
+  ChevronUp,
   Eye,
   HeartHandshake,
   Lock,
@@ -11,7 +13,7 @@ import {
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, usePathname } from '../../router/Router';
-import { AmbientOrbsCanvas } from '../background/AmbientOrbsCanvas';
+import { EventoLogo, FaixaLadrilhos } from '../brand/EventoMarca';
 import { LawdBrandMark } from '../brand/LawdLogo';
 
 type VisionMode = 'default' | 'high-contrast' | 'deuteranopia' | 'tritanopia';
@@ -30,7 +32,7 @@ const VISION_OPTIONS: readonly {
     id: 'default',
     label: 'Padrão LAWD',
     desc: 'Roxo escuro de alto contraste',
-    swatches: ['#8b3bff', '#34d399'],
+    swatches: ['var(--acento)', 'var(--ok)'],
   },
   {
     id: 'high-contrast',
@@ -278,7 +280,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 }}
               >
                 <div className="min-w-0">
-                  <span className="font-display font-semibold text-xs block leading-tight">
+                  <span className="font-evento font-semibold text-xs block leading-tight">
                     {opt.label}
                   </span>
                   <span
@@ -295,12 +297,12 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <div className="flex items-center gap-1 shrink-0">
                   <span
                     aria-hidden="true"
-                    className="w-3.5 h-3.5 rounded-full border border-white/60"
+                    className="w-3.5 h-3.5 rounded-full border border-[var(--linha-forte)]"
                     style={{ backgroundColor: opt.swatches[0] }}
                   />
                   <span
                     aria-hidden="true"
-                    className="w-3.5 h-3.5 rounded-full border border-white/60"
+                    className="w-3.5 h-3.5 rounded-full border border-[var(--linha-forte)]"
                     style={{ backgroundColor: opt.swatches[1] }}
                   />
                   {active && (
@@ -339,16 +341,13 @@ export const AppShell: React.FC<AppShellProps> = ({
       >
         Pular para o conteúdo principal
       </a>
-      <AmbientOrbsCanvas />
 
       {/* Sticky Top Chrome — wide spacious bar on desktop, clean hamburger on mobile */}
       <header
-        className="sticky top-0 z-30"
+        className="lawd-tinta-clara sticky top-0 z-30 shadow-[0_4px_0_var(--cor-laranja)]"
         style={{
           backgroundColor:
-            visionMode === 'high-contrast'
-              ? '#000000'
-              : 'rgba(9, 1, 18, 0.94)',
+            visionMode === 'high-contrast' ? '#000000' : 'var(--maquina-bg)',
           borderBottom: '1px solid var(--linha)',
         }}
       >
@@ -445,7 +444,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   }}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-display font-bold text-sm text-white">
+                    <span className="font-evento font-bold text-sm text-[var(--fg)]">
                       Acessibilidade Visual
                     </span>
                     <button
@@ -537,7 +536,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               className="md:hidden fixed inset-0 z-50 h-dvh w-screen flex flex-col animate-step-in"
               style={{
                 backgroundColor:
-                  visionMode === 'high-contrast' ? '#000000' : 'var(--bg)',
+                  visionMode === 'high-contrast' ? '#000000' : 'var(--card-bg)',
               }}
             >
               {/* Fixed Drawer Top Bar */}
@@ -700,24 +699,52 @@ export const AppShell: React.FC<AppShellProps> = ({
         id="conteudo-principal"
         tabIndex={-1}
         className={`relative z-10 flex-1 w-full mx-auto px-4 pt-5 pb-12 sm:pt-7 focus:outline-none ${
-          wide ? 'max-w-5xl' : 'max-w-[38rem]'
+          wide ? 'max-w-5xl' : 'max-w-[52rem]'
         }`}
       >
         {children}
       </main>
 
-      <footer
-        className="relative z-10 w-full py-5 px-4 text-center"
-        style={{ borderTop: '1px solid var(--linha)' }}
-      >
-        <div className="mx-auto w-full max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style={{ color: 'var(--suave)' }}>
-          <p className="font-tech tracking-wide">
-            <strong style={{ color: 'var(--acento-texto)' }}>LAWD UFS</strong> •
-            Café com Case À MESA
-          </p>
-          <p className="text-[11px]">
-            Liga Acadêmica de Desenvolvimento Web • Sergipe
-          </p>
+      <footer className="lawd-rodape lawd-tinta-clara relative z-10 w-full mt-6 pt-10 pb-6">
+        <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+          <div className="flex items-center gap-4">
+            <EventoLogo className="w-16 h-16 shrink-0 text-[var(--cor-areia)]" />
+            <div className="space-y-1">
+              <p className="font-frase text-base text-[var(--cor-areia)]">
+                Alimente-se de boas ideias!
+              </p>
+              <p className="text-xs leading-snug text-[var(--cor-cenoura)]">
+                Uma experiência{' '}
+                <strong className="font-lawd text-[var(--cor-areia)]">LAWD UFS</strong>
+                {' '}• Liga Acadêmica de Desenvolvimento Web
+              </p>
+            </div>
+          </div>
+          <a
+            href="https://www.instagram.com/cafecomcase/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sm:ml-auto inline-flex items-center gap-2 font-evento font-bold text-sm text-[var(--cor-areia)] hover:underline underline-offset-4"
+          >
+            <span className="w-8 h-8 rounded-full inline-flex items-center justify-center bg-[var(--cor-areia)] text-[var(--cor-pepino)]">
+              <AtSign className="w-4 h-4" aria-hidden="true" />
+            </span>
+            cafecomcase
+            <span className="sr-only">(Instagram do evento, abre em nova aba)</span>
+          </a>
+        </div>
+
+        <FaixaLadrilhos className="mt-8" />
+
+        <div className="mt-6 flex justify-center">
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="inline-flex items-center gap-1.5 font-evento font-bold text-sm text-[var(--cor-areia)] cursor-pointer hover:underline underline-offset-4"
+          >
+            <ChevronUp className="w-4 h-4" aria-hidden="true" />
+            Ir para o topo
+          </button>
         </div>
       </footer>
     </div>

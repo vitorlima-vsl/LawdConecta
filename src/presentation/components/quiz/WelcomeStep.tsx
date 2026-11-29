@@ -3,13 +3,13 @@ import {
   BookOpen,
   Clock,
   HeartHandshake,
-  Sparkles,
   Users,
 } from 'lucide-react';
 import React, { Suspense, lazy, useState } from 'react';
 import { INGREDIENT_LIST } from '../../../domain/data/ingredients';
-import { IngredientIllustration } from '../brand/IngredientIllustration';
-import { LawdChevrons } from '../brand/LawdLogo';
+import { LawdGlobeTinta } from '../brand/LawdLogo';
+import { SeloCartao } from '../brand/SeloIngrediente';
+import mapaSergipe from '../../assets/evento/mapa-sergipe.svg';
 
 const LawdFolderModal = lazy(() =>
   import('../brand/LawdFolderModal').then((m) => ({
@@ -34,72 +34,58 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
 
   return (
     <section className="space-y-5">
-      {/* Hero paints immediately at opacity 1 for instant LCP on mobile */}
-      <div className="lawd-machine relative overflow-hidden rounded-3xl p-6 sm:p-7 shadow-xl">
-        <svg
+      {/* Hero no estilo do site oficial: papel areia rasgado, logo, Gluten e blocos coloridos */}
+      <div className="lawd-card relative overflow-hidden px-5 pt-6 pb-6 sm:px-7 sm:pt-7">
+        {/* Mapa de Sergipe em gravura, no lugar da chaleira do site oficial */}
+        <img
+          src={mapaSergipe}
+          alt=""
           aria-hidden="true"
-          viewBox="0 0 400 220"
-          className="absolute inset-0 w-full h-full pointer-events-none opacity-25"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M -20 40 C 120 120, 240 20, 420 150"
-            stroke="#c79bff"
-            strokeWidth="1.2"
-            fill="none"
-          />
-          <path
-            d="M -20 65 C 120 145, 240 45, 420 175"
-            stroke="#a855f7"
-            strokeWidth="1"
-            fill="none"
-          />
-          <path
-            d="M -20 90 C 120 170, 240 70, 420 200"
-            stroke="#c79bff"
-            strokeWidth="0.9"
-            fill="none"
-            strokeDasharray="6 6"
-          />
-        </svg>
+          width={400}
+          height={448}
+          className="pointer-events-none select-none absolute right-3 top-4 w-20 sm:w-36 -rotate-[6deg]"
+        />
 
         <div className="relative z-10 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest bg-white/10 text-[#d8b4fe] border border-white/15">
-              <Sparkles className="w-3.5 h-3.5 text-[#00d18f]" />
-              Stand Interativo • Café com Case À MESA
-            </span>
-            <LawdChevrons className="w-10 h-3.5 text-white/80 shrink-0" />
+          <div className="flex items-start gap-3 pr-20 sm:pr-40">
+            <LawdGlobeTinta className="w-[76px] h-[76px] sm:w-[88px] sm:h-[88px] shrink-0 text-[var(--fg)] -rotate-6" />
+            <div className="pt-1 space-y-1.5">
+              <span className="inline-block font-tech text-[11px] font-semibold uppercase tracking-widest text-[var(--suave)]">
+                Stand interativo da LAWD
+              </span>
+              <p className="font-frase text-[15px] sm:text-base leading-snug text-[var(--fg)]">
+                Ideias alimentam
+                <br />a transformação.
+              </p>
+            </div>
           </div>
 
-          <div className="space-y-2.5">
-            <h1 className="font-display font-semibold text-[1.95rem] sm:text-[2.4rem] leading-[1.06] tracking-[-0.02em] text-white">
+          <div className="space-y-2">
+            <h1 className="font-titulo text-[2.15rem] sm:text-[2.75rem] leading-[1.02] text-[var(--fg)] sm:pr-36">
               Qual ingrediente sergipano{' '}
               <span style={{ color: 'var(--acento-texto)' }}>você seria?</span>
             </h1>
-            <p className="text-sm sm:text-[15px] text-[#d6c8eb] leading-relaxed max-w-[42ch]">
-              Responda 4 perguntas rápidas, descubra qual ícone da nossa mesa
-              traduz a sua personalidade e veja quem tem a maior compatibilidade
-              com você no evento!
+            <p className="text-sm sm:text-[15px] font-medium text-[var(--suave)] leading-relaxed max-w-[42ch]">
+              Responda 4 perguntas rápidas, descubra qual sabor da nossa mesa
+              traduz a sua personalidade e veja quem combina com você no evento!
             </p>
           </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2">
-            {INGREDIENT_LIST.map((item) => (
-              <div
-                key={item.id}
-                className="flex flex-col items-center rounded-2xl py-2.5 px-1.5 bg-white/[0.06] border border-white/10"
-              >
-                <IngredientIllustration
+          <ul className="grid grid-cols-3 lg:grid-cols-6 gap-3 pt-1" aria-label="Os seis ingredientes">
+            {INGREDIENT_LIST.map((item, i) => (
+              <li key={item.id} style={{ transform: `rotate(${[-2, 1.5, -1, 2, -1.5, 1][i]}deg)` }}>
+                <SeloCartao
                   ingredientId={item.id}
-                  className="w-11 h-11 sm:w-12 sm:h-12"
-                />
-                <span className="font-tech text-[11px] sm:text-[10px] font-medium text-[#e9ddff] mt-1 text-center leading-tight">
-                  {item.name}
-                </span>
-              </div>
+                  ilustracaoClassName="w-full aspect-square"
+                  className="w-full"
+                >
+                  <span className="lawd-selo-rotulo font-evento font-bold mt-1">
+                    {item.name}
+                  </span>
+                </SeloCartao>
+              </li>
             ))}
-          </div>
+          </ul>
 
           <div className="pt-2 flex flex-col sm:flex-row gap-2.5">
             <button
@@ -107,24 +93,19 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
               onClick={onStart}
               onMouseEnter={onPrefetchNext}
               onTouchStart={onPrefetchNext}
-              className="lawd-btn-primary w-full sm:flex-1 min-h-[52px] px-5 py-3.5 rounded-2xl font-display font-semibold text-base inline-flex items-center justify-center gap-2 transition-transform active:translate-y-[1px] cursor-pointer shadow-lg shadow-purple-950/50"
+              className="lawd-btn-primary w-full sm:flex-1 min-h-[54px] px-5 py-3.5 font-semibold text-lg inline-flex items-center justify-center gap-2 transition-transform active:translate-y-[1px] cursor-pointer"
             >
-              Começar o Quiz
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              Começar o quiz
+              <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
         </div>
       </div>
 
       {/* Concise 3-step roadmap card */}
-      <div className="lawd-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <div className="lawd-card p-4 sm:p-5 space-y-3.5">
         <div className="flex items-center justify-between gap-2">
-          <span
-            className="font-tech text-xs font-semibold uppercase tracking-widest"
-            style={{ color: 'var(--acento-texto)' }}
-          >
-            Como funciona no stand
-          </span>
+          <h2 className="lawd-nota text-base sm:text-lg -ml-1">Como funciona no stand</h2>
           <span
             className="inline-flex items-center gap-1 font-tech text-[11px] px-2.5 py-0.5 rounded-full"
             style={{
@@ -142,25 +123,25 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
               step: '01',
               title: 'Identificação',
               desc: 'Nome, idade e interesses em 3 passos rápidos.',
+              cor: 'var(--cor-pepino)',
             },
             {
               step: '02',
               title: '4 Perguntas',
               desc: 'Suas escolhas revelam seu ingrediente sergipano.',
+              cor: 'var(--cor-azul)',
             },
             {
               step: '03',
               title: 'Adesivo & Match',
               desc: 'Receba seu resultado e conheça sua dupla na mesa!',
+              cor: 'var(--cor-cafe)',
             },
           ].map((item) => (
             <li
               key={item.step}
-              className="rounded-xl p-3"
-              style={{
-                backgroundColor: 'var(--superficie)',
-                border: '1px solid var(--linha)',
-              }}
+              className="lawd-machine p-3.5"
+              style={{ ['--bloco-cor' as string]: item.cor }}
             >
               <span
                 className="font-tech text-[11px] font-bold tracking-widest"
@@ -168,7 +149,7 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
               >
                 ETAPA {item.step}
               </span>
-              <p className="font-display font-semibold text-sm mt-0.5">
+              <p className="font-titulo text-lg mt-0.5 leading-tight">
                 {item.title}
               </p>
               <p
@@ -182,10 +163,22 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
         </ol>
       </div>
 
+      {/* Frase de efeito no estilo do site oficial */}
+      <div
+        className="lawd-bloco px-6 py-8 sm:px-10 sm:py-10 text-center"
+        style={{ ['--bloco-cor' as string]: 'var(--cor-areia)' }}
+      >
+        <p className="font-frase font-medium text-xl sm:text-2xl leading-snug text-[var(--cor-pepino)] max-w-[30ch] mx-auto">
+          Aqui, quando falamos de <strong className="font-extrabold">conexão</strong>, a{' '}
+          <strong className="font-extrabold">tecnologia</strong> e a{' '}
+          <strong className="font-extrabold">cultura sergipana</strong> sentam à mesma mesa.
+        </p>
+      </div>
+
       {/* Live Counter + Digital Folder + Direct Compatibility Shortcuts */}
       <div className="space-y-2.5">
         <div
-          className="lawd-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2.5 text-xs"
+          className="lawd-card px-4 py-3 flex items-center justify-between gap-2.5 text-xs"
           style={{ color: 'var(--suave)' }}
         >
           <div className="flex items-center gap-2.5">
@@ -224,17 +217,17 @@ export const WelcomeStep: React.FC<WelcomeStepProps> = ({
           <button
             type="button"
             onClick={() => setFolderOpen(true)}
-            className="lawd-card rounded-2xl px-4 py-3 inline-flex items-center justify-center gap-2 font-tech text-xs font-semibold tracking-wide transition-colors hover:border-[var(--acento)] cursor-pointer"
+            className="lawd-card px-4 py-3 inline-flex items-center justify-center gap-2 font-tech text-xs font-semibold tracking-wide transition-colors hover:border-[var(--acento)] cursor-pointer"
             style={{ color: 'var(--fg)' }}
           >
-            <BookOpen className="w-4 h-4 shrink-0 text-[#d5b3ff]" />
+            <BookOpen className="w-4 h-4 shrink-0 text-[var(--acento-texto)]" />
             Conheça a LAWD (Folder Digital)
           </button>
 
           <button
             type="button"
             onClick={onOpenQuickCompatibility}
-            className="lawd-card rounded-2xl px-4 py-3 inline-flex items-center justify-center gap-2 font-tech text-xs font-semibold tracking-wide transition-colors hover:border-[var(--acento)] cursor-pointer"
+            className="lawd-card px-4 py-3 inline-flex items-center justify-center gap-2 font-tech text-xs font-semibold tracking-wide transition-colors hover:border-[var(--acento)] cursor-pointer"
             style={{ color: 'var(--acento-texto)' }}
           >
             <HeartHandshake className="w-4 h-4 shrink-0" />

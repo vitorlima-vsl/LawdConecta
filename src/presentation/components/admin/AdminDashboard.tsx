@@ -228,10 +228,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Admin Control Header */}
-      <section className="lawd-machine rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <section className="lawd-machine p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest bg-white/10 text-[#00d18f] border border-white/15">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest bg-[var(--veu)] text-[var(--ok)] border border-[var(--linha)]">
               <Database className="w-3 h-3" />
               {dataSourceMode === 'api'
                 ? 'Banco de Dados (API)'
@@ -242,14 +242,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               style={
                 demosEnabled
                   ? {
-                      backgroundColor: 'rgba(251, 191, 36, 0.14)',
-                      color: '#fbbf24',
-                      border: '1px solid rgba(251, 191, 36, 0.35)',
+                      backgroundColor: 'color-mix(in srgb, var(--warn) 14%, transparent)',
+                      color: 'var(--warn)',
+                      border: '1px solid color-mix(in srgb, var(--warn) 35%, transparent)',
                     }
                   : {
-                      backgroundColor: 'rgba(0, 209, 143, 0.16)',
-                      color: '#00d18f',
-                      border: '1px solid rgba(0, 209, 143, 0.4)',
+                      backgroundColor: 'color-mix(in srgb, var(--ok) 16%, transparent)',
+                      color: 'var(--ok)',
+                      border: '1px solid color-mix(in srgb, var(--ok) 40%, transparent)',
                     }
               }
             >
@@ -266,11 +266,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               )}
             </span>
           </div>
-          <h1 className="font-display font-bold text-2xl sm:text-3xl text-white leading-tight">
+          <h1 className="font-titulo text-2xl sm:text-3xl text-[var(--fg)] leading-tight">
             Painel Administrativo • LAWD
           </h1>
-          <p className="text-xs sm:text-sm text-[#cbb8e8]">
-            Stand Interativo Café com Case À MESA — métricas, duplas de
+          <p className="text-xs sm:text-sm text-[var(--suave)]">
+            Stand Interativo Café com Case À Mesa — métricas, duplas de
             compatibilidade e networking.
           </p>
         </div>
@@ -280,9 +280,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             type="button"
             onClick={handleOpenCompatibilityReport}
             disabled={participants.length < 2}
-            className="min-h-[42px] px-4 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 text-white shadow-lg disabled:opacity-40 cursor-pointer"
+            className="min-h-[42px] px-4 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 text-[var(--sobre-acento)] shadow-lg disabled:opacity-40 cursor-pointer"
             style={{
-              background: 'linear-gradient(135deg, #8b3bff 0%, #6a18e0 100%)',
+              background: 'var(--acento)',
             }}
           >
             <FileHeart className="w-4 h-4" />
@@ -298,14 +298,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             style={
               demosEnabled
                 ? {
-                    backgroundColor: 'rgba(251, 191, 36, 0.16)',
-                    color: '#fde68a',
-                    border: '1px solid rgba(251, 191, 36, 0.42)',
+                    backgroundColor: 'color-mix(in srgb, var(--warn) 16%, transparent)',
+                    color: 'var(--warn)',
+                    border: '1px solid color-mix(in srgb, var(--warn) 42%, transparent)',
                   }
                 : {
-                    backgroundColor: 'rgba(0, 209, 143, 0.18)',
-                    color: '#6ee7b7',
-                    border: '1px solid rgba(0, 209, 143, 0.42)',
+                    backgroundColor: 'color-mix(in srgb, var(--ok) 18%, transparent)',
+                    color: 'var(--ok)',
+                    border: '1px solid color-mix(in srgb, var(--ok) 42%, transparent)',
                   }
             }
           >
@@ -326,7 +326,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             type="button"
             onClick={handleExportCsv}
             disabled={filtered.length === 0}
-            className="min-h-[42px] px-3.5 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 text-white bg-[#00d18f]/20 border border-[#00d18f]/45 hover:bg-[#00d18f]/30 disabled:opacity-40 cursor-pointer"
+            className="min-h-[42px] px-3.5 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 text-[var(--fg)] bg-[var(--ok)]/20 border border-[var(--ok)]/45 hover:bg-[var(--ok)]/30 disabled:opacity-40 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             Exportar CSV
@@ -335,7 +335,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <button
             type="button"
             onClick={() => setPendingAction('reset_demos')}
-            className="min-h-[42px] px-3.5 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 text-[#e9ddff] bg-white/10 border border-white/15 hover:bg-white/15 cursor-pointer"
+            className="min-h-[42px] px-3.5 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 text-[var(--fg)] bg-[var(--veu)] border border-[var(--linha)] hover:bg-[var(--veu)] cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             Restaurar 10 Demos
@@ -344,7 +344,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <button
             type="button"
             onClick={onLogout}
-            className="min-h-[42px] px-3.5 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 text-[#fda4af] bg-rose-500/15 border border-rose-400/35 hover:bg-rose-500/25 cursor-pointer"
+            className="min-h-[42px] px-3.5 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 text-[var(--danger)] bg-[var(--danger)]/15 border border-[var(--danger)]/35 hover:bg-[var(--danger)]/25 cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             Sair
@@ -354,7 +354,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
       {/* KPI Cards */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="lawd-card rounded-2xl p-4 space-y-1">
+        <div className="lawd-card p-4 space-y-1">
           <span
             className="font-tech text-[11px] font-semibold uppercase tracking-wider"
             style={{ color: 'var(--suave)' }}
@@ -370,7 +370,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </p>
         </div>
 
-        <div className="lawd-card rounded-2xl p-4 space-y-1">
+        <div className="lawd-card p-4 space-y-1">
           <span
             className="font-tech text-[11px] font-semibold uppercase tracking-wider"
             style={{ color: 'var(--suave)' }}
@@ -380,7 +380,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <p className="font-tech font-bold text-3xl tabular-nums flex items-center gap-1.5">
             {analytics.averageRating !== null ? (
               <>
-                <Star className="w-6 h-6 text-[#facc15]" fill="#facc15" />
+                <Star className="w-6 h-6 text-[var(--warn)]" fill="currentColor" />
                 {analytics.averageRating}
               </>
             ) : (
@@ -395,7 +395,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </p>
         </div>
 
-        <div className="lawd-card rounded-2xl p-4 space-y-1">
+        <div className="lawd-card p-4 space-y-1">
           <span
             className="font-tech text-[11px] font-semibold uppercase tracking-wider"
             style={{ color: 'var(--suave)' }}
@@ -413,7 +413,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </p>
         </div>
 
-        <div className="lawd-card rounded-2xl p-4 space-y-1">
+        <div className="lawd-card p-4 space-y-1">
           <span
             className="font-tech text-[11px] font-semibold uppercase tracking-wider"
             style={{ color: 'var(--suave)' }}
@@ -428,7 +428,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   className="w-8 h-8 sm:w-9 sm:h-9 shrink-0"
                 />
                 <div className="min-w-0">
-                  <p className="font-display font-bold text-sm sm:text-lg leading-tight break-words">
+                  <p className="font-evento font-bold text-sm sm:text-lg leading-tight break-words">
                     {leaderProfile.name}
                   </p>
                   <p className="text-[11px] sm:text-xs mt-0.5" style={{ color: 'var(--suave)' }}>
@@ -445,9 +445,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
       {/* Visual Distribution Section */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lawd-card rounded-3xl p-5 lg:col-span-7 space-y-4">
+        <div className="lawd-card p-5 lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display font-semibold text-lg flex items-center gap-2">
+            <h2 className="font-titulo text-lg flex items-center gap-2">
               <Sparkles className="w-4 h-4" style={{ color: 'var(--acento-texto)' }} />
               Distribuição dos Ingredientes
             </h2>
@@ -471,7 +471,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   />
                   <div className="flex-1 min-w-0 space-y-1">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-display font-semibold">
+                      <span className="font-evento font-semibold">
                         {ing.name}{' '}
                         <span
                           className="font-tech font-normal"
@@ -503,9 +503,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </div>
         </div>
 
-        <div className="lawd-card rounded-3xl p-5 lg:col-span-5 space-y-5">
+        <div className="lawd-card p-5 lg:col-span-5 space-y-5">
           <div>
-            <h2 className="font-display font-semibold text-lg flex items-center gap-2 mb-3">
+            <h2 className="font-titulo text-lg flex items-center gap-2 mb-3">
               <Users className="w-4 h-4" style={{ color: 'var(--acento-texto)' }} />
               Instituições & Áreas
             </h2>
@@ -558,7 +558,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   >
                     <span>{interest}</span>
                     <strong
-                      className="font-tech text-[11px] px-1.5 py-0.2 rounded-full text-white"
+                      className="font-tech text-[11px] px-1.5 py-0.2 rounded-full text-[var(--sobre-acento)]"
                       style={{ backgroundColor: 'var(--acento)' }}
                     >
                       {count}
@@ -572,10 +572,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       </section>
 
       {/* Search & Filters + Participants List */}
-      <section className="lawd-card rounded-3xl p-4 sm:p-5 space-y-4">
+      <section className="lawd-card p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="font-display font-semibold text-lg">
+            <h2 className="font-titulo text-lg">
               Participantes Registrados ({filtered.length})
             </h2>
             <p className="text-xs" style={{ color: 'var(--suave)' }}>
@@ -668,7 +668,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               color: 'var(--suave)',
             }}
           >
-            <p className="font-display font-semibold text-base">
+            <p className="font-evento font-semibold text-base">
               Nenhum participante encontrado.
             </p>
             <p className="text-xs">
@@ -704,10 +704,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-tech text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#8b3bff]/20 text-[#d5b3ff] tabular-nums">
+                        <span className="font-tech text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--veu)] text-[var(--acento-texto)] tabular-nums">
                           #{p.registrationNumber}
                         </span>
-                        <p className="font-display font-semibold text-sm sm:text-base truncate">
+                        <p className="font-evento font-semibold text-sm sm:text-base truncate">
                           {p.identification.fullName}
                         </p>
                         <span
@@ -720,13 +720,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           {p.identification.age} anos
                         </span>
                         {p.feedback && (
-                          <span className="inline-flex items-center gap-0.5 font-tech text-[11px] px-2 py-0.5 rounded-full bg-[#facc15]/15 text-[#facc15]">
-                            <Star className="w-3 h-3" fill="#facc15" />
+                          <span className="inline-flex items-center gap-0.5 font-tech text-[11px] px-2 py-0.5 rounded-full bg-[var(--warn)]/15 text-[var(--warn)]">
+                            <Star className="w-3 h-3" fill="currentColor" />
                             {p.feedback.rating}
                           </span>
                         )}
                         {p.isSeedData && (
-                          <span className="font-tech text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-purple-500/15 text-[var(--acento)]">
+                          <span className="font-tech text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--veu)] text-[var(--acento)]">
                             Demo
                           </span>
                         )}
@@ -744,7 +744,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                       <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
                         <span
-                          className="font-tech text-[11px] font-semibold px-2 py-0.5 rounded-full text-white"
+                          className="font-tech text-[11px] font-semibold px-2 py-0.5 rounded-full text-[var(--sobre-acento)]"
                           style={{ backgroundColor: 'var(--acento)' }}
                         >
                           {primaries.map((pr) => pr.name).join(' + ')}
@@ -781,7 +781,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       aria-label={`Remover ${p.identification.fullName}`}
                       className="w-9 h-9 rounded-xl inline-flex items-center justify-center cursor-pointer"
                       style={{
-                        backgroundColor: 'rgba(225, 29, 72, 0.1)',
+                        backgroundColor: 'color-mix(in srgb, var(--danger) 10%, transparent)',
                         color: 'var(--danger)',
                       }}
                     >
@@ -797,15 +797,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
       {/* Recent Stand Feedbacks (Briefing Section 2) */}
       {participants.some((p) => p.feedback) && (
-        <section className="lawd-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <section className="lawd-card p-4 sm:p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display font-semibold text-lg flex items-center gap-2">
-              <MessageSquareHeart className="w-4 h-4 text-[#00d18f]" />
+            <h2 className="font-titulo text-lg flex items-center gap-2">
+              <MessageSquareHeart className="w-4 h-4 text-[var(--ok)]" />
               Feedbacks & Avaliações do Stand ({analytics.feedbackCount})
             </h2>
             {analytics.averageRating !== null && (
-              <span className="inline-flex items-center gap-1 font-tech text-xs font-bold px-2.5 py-1 rounded-full bg-[#facc15]/15 text-[#facc15]">
-                <Star className="w-3.5 h-3.5" fill="#facc15" />
+              <span className="inline-flex items-center gap-1 font-tech text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--warn)]/15 text-[var(--warn)]">
+                <Star className="w-3.5 h-3.5" fill="currentColor" />
                 {analytics.averageRating} / 5.0
               </span>
             )}
@@ -825,11 +825,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   }}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-display font-semibold text-sm truncate">
+                    <span className="font-evento font-semibold text-sm truncate">
                       #{p.registrationNumber} {p.identification.fullName}
                     </span>
-                    <span className="inline-flex items-center gap-0.5 text-[#facc15] font-tech text-xs font-bold shrink-0">
-                      <Star className="w-3.5 h-3.5" fill="#facc15" />
+                    <span className="inline-flex items-center gap-0.5 text-[var(--warn)] font-tech text-xs font-bold shrink-0">
+                      <Star className="w-3.5 h-3.5" fill="currentColor" />
                       {p.feedback?.rating}/5
                     </span>
                   </div>
@@ -852,7 +852,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label={confirmDialogConfig[pendingAction].title}
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#1c1f1c]/85 backdrop-blur-sm"
             onClick={() => !isProcessingAction && setPendingAction(null)}
           >
             <div
@@ -869,24 +869,24 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   style={
                     confirmDialogConfig[pendingAction].tone === 'danger'
                       ? {
-                          backgroundColor: 'rgba(251, 113, 133, 0.16)',
-                          color: '#fb7185',
+                          backgroundColor: 'color-mix(in srgb, var(--danger) 16%, transparent)',
+                          color: 'var(--danger)',
                         }
                       : confirmDialogConfig[pendingAction].tone === 'emerald'
                         ? {
-                            backgroundColor: 'rgba(0, 209, 143, 0.16)',
-                            color: '#00d18f',
+                            backgroundColor: 'color-mix(in srgb, var(--ok) 16%, transparent)',
+                            color: 'var(--ok)',
                           }
                         : {
-                            backgroundColor: 'rgba(139, 59, 255, 0.2)',
-                            color: '#d5b3ff',
+                            backgroundColor: 'color-mix(in srgb, var(--acento) 20%, transparent)',
+                            color: 'var(--acento-texto)',
                           }
                   }
                 >
                   <AlertTriangle className="w-5 h-5" />
                 </span>
                 <div className="space-y-1.5">
-                  <h3 className="font-display font-bold text-lg leading-snug text-white">
+                  <h3 className="font-evento font-bold text-lg leading-snug text-[var(--fg)]">
                     {confirmDialogConfig[pendingAction].title}
                   </h3>
                   <p
@@ -917,15 +917,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   type="button"
                   disabled={isProcessingAction}
                   onClick={handleConfirmPendingAction}
-                  className="min-h-[44px] px-5 rounded-xl font-display font-semibold text-sm text-white cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-5 rounded-xl font-display font-semibold text-sm text-[var(--sobre-acento)] cursor-pointer disabled:opacity-50"
                   style={
                     confirmDialogConfig[pendingAction].tone === 'danger'
-                      ? { backgroundColor: '#e11d48' }
+                      ? { backgroundColor: 'var(--danger)' }
                       : confirmDialogConfig[pendingAction].tone === 'emerald'
-                        ? { backgroundColor: '#059669' }
+                        ? { backgroundColor: 'var(--ok)' }
                         : {
                             background:
-                              'linear-gradient(135deg, #8b3bff 0%, #6a18e0 100%)',
+                              'var(--acento)',
                           }
                   }
                 >
@@ -947,7 +947,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Relatório de Duplas e Compatibilidade"
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#1c1f1c]/85 backdrop-blur-sm"
             onClick={() => setCompatReport(null)}
           >
             <div
@@ -961,11 +961,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               {/* Modal Header */}
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest bg-[#8b3bff]/20 text-[#d5b3ff] border border-[#8b3bff]/40">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest bg-[var(--veu)] text-[var(--acento-texto)] border border-[var(--linha-forte)]">
                     <HeartHandshake className="w-3.5 h-3.5" />
                     Relatório de Duplas & Networking • À MESA com a LAWD
                   </span>
-                  <h3 className="font-display font-bold text-xl sm:text-2xl mt-1">
+                  <h3 className="font-evento font-bold text-xl sm:text-2xl mt-1">
                     Mapa de Duplas / Compatibilidade Gastronômica
                   </h3>
                   <p className="text-xs leading-relaxed" style={{ color: 'var(--suave)' }}>
@@ -992,7 +992,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <button
                   type="button"
                   onClick={handleDownloadCompatibilityCsv}
-                  className="min-h-[40px] px-4 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 text-white bg-[#00d18f]/20 border border-[#00d18f]/45 hover:bg-[#00d18f]/30 cursor-pointer"
+                  className="min-h-[40px] px-4 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 text-[var(--fg)] bg-[var(--ok)]/20 border border-[var(--ok)]/45 hover:bg-[var(--ok)]/30 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Baixar Relatório CSV
@@ -1000,7 +1000,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="min-h-[40px] px-4 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 text-[#e9ddff] bg-white/10 border border-white/15 hover:bg-white/15 cursor-pointer"
+                  className="min-h-[40px] px-4 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 text-[var(--fg)] bg-[var(--veu)] border border-[var(--linha)] hover:bg-[var(--veu)] cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   Imprimir / PDF
@@ -1016,10 +1016,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     border: '1px solid var(--linha)',
                   }}
                 >
-                  <span className="block font-tech text-[10px] uppercase tracking-wider text-[#b5a4cf]">
+                  <span className="block font-tech text-[10px] uppercase tracking-wider text-[var(--suave)]">
                     Duplas Formadas
                   </span>
-                  <strong className="font-tech text-2xl text-white tabular-nums">
+                  <strong className="font-tech text-2xl text-[var(--fg)] tabular-nums">
                     {compatReport.suggestedDuos.length}
                   </strong>
                 </div>
@@ -1031,10 +1031,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     border: '1px solid var(--linha)',
                   }}
                 >
-                  <span className="block font-tech text-[10px] uppercase tracking-wider text-[#b5a4cf]">
+                  <span className="block font-tech text-[10px] uppercase tracking-wider text-[var(--suave)]">
                     100% Sem Defeito
                   </span>
-                  <strong className="font-tech text-2xl text-[#00d18f] tabular-nums">
+                  <strong className="font-tech text-2xl text-[var(--ok)] tabular-nums">
                     {compatReport.perfectMatchCount}
                   </strong>
                 </div>
@@ -1046,10 +1046,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     border: '1px solid var(--linha)',
                   }}
                 >
-                  <span className="block font-tech text-[10px] uppercase tracking-wider text-[#b5a4cf]">
+                  <span className="block font-tech text-[10px] uppercase tracking-wider text-[var(--suave)]">
                     Química Média
                   </span>
-                  <strong className="font-tech text-2xl text-[#d5b3ff] tabular-nums">
+                  <strong className="font-tech text-2xl text-[var(--acento-texto)] tabular-nums">
                     {compatReport.averageCompatibility}%
                   </strong>
                 </div>
@@ -1061,10 +1061,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     border: '1px solid var(--linha)',
                   }}
                 >
-                  <span className="block font-tech text-[10px] uppercase tracking-wider text-[#b5a4cf]">
+                  <span className="block font-tech text-[10px] uppercase tracking-wider text-[var(--suave)]">
                     Interdisciplinares
                   </span>
-                  <strong className="font-tech text-2xl text-white tabular-nums">
+                  <strong className="font-tech text-2xl text-[var(--fg)] tabular-nums">
                     {compatReport.crossAreaDuoCount}
                   </strong>
                 </div>
@@ -1072,7 +1072,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
               {/* Suggested Optimal Duos / Couples */}
               <div className="space-y-3">
-                <h4 className="font-display font-semibold text-base text-white">
+                <h4 className="font-evento font-semibold text-base text-[var(--fg)]">
                   Duplas Ideais Sugeridas ({compatReport.suggestedDuos.length})
                 </h4>
 
@@ -1083,20 +1083,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     return (
                       <div
                         key={duo.id}
-                        className="lawd-machine rounded-2xl p-4 space-y-3"
+                        className="lawd-machine p-4 space-y-3"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span className="font-tech text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-[#d5b3ff]">
+                            <span className="font-tech text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--veu)] text-[var(--acento-texto)]">
                               {duo.isExtraOddMatch
                                 ? 'Sugestão Extra (Trio)'
                                 : `Dupla #${index + 1}`}
                             </span>
-                            <span className="font-tech text-xs text-[#cbb8e8]">
+                            <span className="font-tech text-xs text-[var(--suave)]">
                               {duo.compatibility.label}
                             </span>
                             {duo.isCrossArea && (
-                              <span className="font-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#8b3bff]/25 text-[#e9ddff]">
+                              <span className="font-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--veu)] text-[var(--fg)]">
                                 Conexão entre Áreas
                               </span>
                             )}
@@ -1107,8 +1107,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             style={{
                               color:
                                 duo.compatibility.percentage === 100
-                                  ? '#00d18f'
-                                  : '#d5b3ff',
+                                  ? 'var(--ok)'
+                                  : 'var(--acento-texto)',
                             }}
                           >
                             {duo.compatibility.percentage}% Match
@@ -1116,23 +1116,23 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                          <div className="rounded-xl p-3 bg-white/[0.05] border border-white/10 flex items-center gap-2.5">
+                          <div className="rounded-xl p-3 bg-[var(--veu)] border border-[var(--linha)] flex items-center gap-2.5">
                             <IngredientIllustration
                               ingredientId={ingA.id}
                               className="w-11 h-11 shrink-0"
                             />
                             <div className="min-w-0">
-                              <p className="font-display font-semibold text-sm text-white truncate">
-                                <span className="font-tech text-xs text-[#00d18f] mr-1">
+                              <p className="font-evento font-semibold text-sm text-[var(--fg)] truncate">
+                                <span className="font-tech text-xs text-[var(--ok)] mr-1">
                                   #{duo.participantA.registrationNumber}
                                 </span>
                                 {duo.participantA.identification.fullName}
                               </p>
-                              <p className="text-[11px] text-[#cbb8e8] truncate">
+                              <p className="text-[11px] text-[var(--suave)] truncate">
                                 {ingA.name} ({ingA.trait}) •{' '}
                                 {duo.participantA.identification.institution}
                               </p>
-                              <p className="text-[11px] text-[#a996c7] truncate">
+                              <p className="text-[11px] text-[var(--suave)] truncate">
                                 {duo.participantA.identification.courseDetail ||
                                   duo.participantA.identification.area}
                                 {duo.participantA.identification.contact
@@ -1142,23 +1142,23 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             </div>
                           </div>
 
-                          <div className="rounded-xl p-3 bg-white/[0.05] border border-white/10 flex items-center gap-2.5">
+                          <div className="rounded-xl p-3 bg-[var(--veu)] border border-[var(--linha)] flex items-center gap-2.5">
                             <IngredientIllustration
                               ingredientId={ingB.id}
                               className="w-11 h-11 shrink-0"
                             />
                             <div className="min-w-0">
-                              <p className="font-display font-semibold text-sm text-white truncate">
-                                <span className="font-tech text-xs text-[#00d18f] mr-1">
+                              <p className="font-evento font-semibold text-sm text-[var(--fg)] truncate">
+                                <span className="font-tech text-xs text-[var(--ok)] mr-1">
                                   #{duo.participantB.registrationNumber}
                                 </span>
                                 {duo.participantB.identification.fullName}
                               </p>
-                              <p className="text-[11px] text-[#cbb8e8] truncate">
+                              <p className="text-[11px] text-[var(--suave)] truncate">
                                 {ingB.name} ({ingB.trait}) •{' '}
                                 {duo.participantB.identification.institution}
                               </p>
-                              <p className="text-[11px] text-[#a996c7] truncate">
+                              <p className="text-[11px] text-[var(--suave)] truncate">
                                 {duo.participantB.identification.courseDetail ||
                                   duo.participantB.identification.area}
                                 {duo.participantB.identification.contact
@@ -1169,19 +1169,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           </div>
                         </div>
 
-                        <p className="text-xs text-[#e3d7f7] leading-relaxed">
+                        <p className="text-xs text-[var(--fg)] leading-relaxed">
                           {duo.compatibility.description}
                         </p>
 
                         {duo.sharedInterests.length > 0 && (
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="font-tech text-[10px] uppercase tracking-wider text-[#b5a4cf]">
+                            <span className="font-tech text-[10px] uppercase tracking-wider text-[var(--suave)]">
                               Pauta pra conversa:
                             </span>
                             {duo.sharedInterests.map((tag) => (
                               <span
                                 key={tag}
-                                className="px-2 py-0.5 rounded-full text-[10px] bg-white/10 text-white"
+                                className="px-2 py-0.5 rounded-full text-[10px] bg-[var(--veu)] text-[var(--fg)]"
                               >
                                 {tag}
                               </span>
@@ -1196,8 +1196,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
               {/* Actual Recorded Checks at Stand */}
               {compatReport.recordedMatches.length > 0 && (
-                <div className="space-y-2.5 pt-2 border-t border-white/10">
-                  <h4 className="font-display font-semibold text-base text-white">
+                <div className="space-y-2.5 pt-2 border-t border-[var(--linha)]">
+                  <h4 className="font-evento font-semibold text-base text-[var(--fg)]">
                     Combinações Consultadas no Stand (
                     {compatReport.recordedMatches.length})
                   </h4>
@@ -1222,7 +1222,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             {rec.label}
                           </p>
                         </div>
-                        <strong className="font-tech text-sm text-[#00d18f] tabular-nums shrink-0">
+                        <strong className="font-tech text-sm text-[var(--ok)] tabular-nums shrink-0">
                           {rec.percentage}%
                         </strong>
                       </div>
@@ -1243,7 +1243,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Detalhes do participante"
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#1c1f1c]/85 backdrop-blur-sm"
             onClick={() => setSelectedParticipant(null)}
           >
             <div
@@ -1262,7 +1262,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   >
                     Ficha do Participante
                   </span>
-                  <h3 className="font-display font-bold text-xl mt-0.5">
+                  <h3 className="font-evento font-bold text-xl mt-0.5">
                     {selectedParticipant.identification.fullName}
                   </h3>
                   <p className="text-xs" style={{ color: 'var(--suave)' }}>
@@ -1315,8 +1315,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
               </div>
 
-              <div className="lawd-machine rounded-2xl p-4 space-y-2">
-                <span className="font-tech text-[11px] uppercase tracking-widest text-[#00d18f]">
+              <div className="lawd-machine p-4 space-y-2">
+                <span className="font-tech text-[11px] uppercase tracking-widest text-[var(--ok)]">
                   Resultado • {selectedParticipant.result.isTie ? 'Empate Predominante' : 'Personalidade Principal'}
                 </span>
                 <div className="flex items-center gap-3">
@@ -1324,10 +1324,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <div key={id} className="flex items-center gap-2">
                       <IngredientIllustration ingredientId={id} className="w-12 h-12" />
                       <div>
-                        <p className="font-display font-bold text-base text-white leading-none">
+                        <p className="font-evento font-bold text-base text-[var(--fg)] leading-none">
                           {INGREDIENTS[id].name}
                         </p>
-                        <span className="font-tech text-[11px] text-[#c79bff]">
+                        <span className="font-tech text-[11px] text-[var(--acento-texto)]">
                           {INGREDIENTS[id].trait}
                         </span>
                       </div>
@@ -1335,9 +1335,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   ))}
                 </div>
                 {selectedParticipant.result.secondaryIngredient && (
-                  <p className="text-xs text-[#cbb8e8]">
+                  <p className="text-xs text-[var(--suave)]">
                     Secundária:{' '}
-                    <strong className="text-white">
+                    <strong className="text-[var(--fg)]">
                       {INGREDIENTS[selectedParticipant.result.secondaryIngredient].name}
                     </strong>
                   </p>
