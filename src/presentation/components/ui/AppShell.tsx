@@ -1,6 +1,7 @@
 import {
   Check,
   Eye,
+  Flame,
   HeartHandshake,
   Lock,
   Menu,
@@ -99,6 +100,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   const pathname = usePathname();
   const isAdminRoute = pathname.startsWith('/admin');
   const isDuplasRoute = pathname.startsWith('/duplas');
+  const isCompareRoute = pathname.startsWith('/comparar');
 
   const [visionMode, setVisionMode] = useState<VisionMode>(readInitialVision);
   const [scaleIndex, setScaleIndex] = useState<number>(readInitialScaleIndex);
@@ -411,6 +413,33 @@ export const AppShell: React.FC<AppShellProps> = ({
               </Link>
             )}
 
+            {!isCompareRoute ? (
+              <Link
+                to="/comparar"
+                className="h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 font-tech text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors hover:border-[var(--acento)]"
+                style={{
+                  backgroundColor: 'var(--superficie)',
+                  color: 'var(--acento-texto)',
+                  border: '1px solid var(--linha)',
+                }}
+              >
+                <Flame className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                Comparar
+              </Link>
+            ) : (
+              <Link
+                to="/"
+                className="h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 font-tech text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors"
+                style={{
+                  backgroundColor: 'var(--acento)',
+                  color: 'var(--sobre-acento)',
+                }}
+              >
+                <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                Quiz
+              </Link>
+            )}
+
             {/* Desktop Accessibility Popover */}
             <div className="relative" ref={panelRef}>
               <button
@@ -591,15 +620,15 @@ export const AppShell: React.FC<AppShellProps> = ({
                       className="min-h-[48px] px-4 rounded-xl inline-flex items-center justify-between font-display font-semibold text-sm"
                       style={{
                         backgroundColor:
-                          !isAdminRoute && !isDuplasRoute
+                          !isAdminRoute && !isDuplasRoute && !isCompareRoute
                             ? 'var(--acento)'
                             : 'var(--superficie)',
                         color:
-                          !isAdminRoute && !isDuplasRoute
+                          !isAdminRoute && !isDuplasRoute && !isCompareRoute
                             ? 'var(--sobre-acento)'
                             : 'var(--fg)',
                         border:
-                          !isAdminRoute && !isDuplasRoute
+                          !isAdminRoute && !isDuplasRoute && !isCompareRoute
                             ? '2px solid var(--fg)'
                             : '1px solid var(--linha)',
                       }}
@@ -608,11 +637,14 @@ export const AppShell: React.FC<AppShellProps> = ({
                         <Sparkles className="w-4 h-4" aria-hidden="true" />
                         Quiz Interativo
                       </span>
-                      {statusText && !isAdminRoute && !isDuplasRoute && (
-                        <span className="font-tech text-[11px] opacity-85">
-                          {statusText}
-                        </span>
-                      )}
+                      {statusText &&
+                        !isAdminRoute &&
+                        !isDuplasRoute &&
+                        !isCompareRoute && (
+                          <span className="font-tech text-[11px] opacity-85">
+                            {statusText}
+                          </span>
+                        )}
                     </Link>
 
                     <Link
@@ -634,6 +666,28 @@ export const AppShell: React.FC<AppShellProps> = ({
                       <span className="inline-flex items-center gap-2">
                         <HeartHandshake className="w-4 h-4" aria-hidden="true" />
                         Duplas Ao Vivo (Monitor)
+                      </span>
+                    </Link>
+
+                    <Link
+                      to="/comparar"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="min-h-[48px] px-4 rounded-xl inline-flex items-center justify-between font-display font-semibold text-sm"
+                      style={{
+                        backgroundColor: isCompareRoute
+                          ? 'var(--acento)'
+                          : 'var(--superficie)',
+                        color: isCompareRoute
+                          ? 'var(--sobre-acento)'
+                          : 'var(--acento-texto)',
+                        border: isCompareRoute
+                          ? '2px solid var(--fg)'
+                          : '1px solid var(--linha)',
+                      }}
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <Flame className="w-4 h-4" aria-hidden="true" />
+                        Comparar Compatibilidade
                       </span>
                     </Link>
 

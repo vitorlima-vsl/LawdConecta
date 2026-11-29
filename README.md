@@ -9,6 +9,8 @@ Aplicação **mobile-first** em **React + TypeScript + Tailwind CSS** desenvolvi
   - **Formação Oficial de Duplas & Avaliação:** duplas **100% complementares** ficam fechadas definitivamente; duplas provisórias (`< 100%`) evoluem automaticamente quando entra alguém com maior compatibilidade, respeitando a precedência por ordem de cadastro (`#ID menor primeiro`). Inclui avaliação do stand (1–5 estrelas + comentário) e testador manual de combinações.
 - **Painel Ao Vivo do Monitor (`/duplas`):**
   - Atualização automática a cada **8 segundos** com coluna lateral de status + fila de espera em PC/monitor vertical e foco imediato nas **Duplas Mais Recentes** (no celular mantém o layout empilhado completo).
+- **Comparador Interativo de Compatibilidade (`/comparar`):**
+  - Simulador livre estilo *VS* onde é possível fixar uma pessoa (ou ingrediente) e ir comparando a afinidade com os demais participantes da mesa — mantendo as duplas oficiais de `/duplas` 100% intactas.
 - **Painel Administrativo (`/admin`):**
   - Protegido por login (`LAWD` / `LV2002`), com KPIs, nota média e feedbacks, gráficos de distribuição, **Relatório de Duplas (CSV e Impressão/PDF)**, exportação completa de participantes e botão **Desabilitar / Ativar Demos (Modo Dia do CCC)** com modal de confirmação.
 - **Acessibilidade Integrada (`Aa` / Visão):**
