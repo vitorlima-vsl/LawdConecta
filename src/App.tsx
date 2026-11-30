@@ -15,10 +15,18 @@ const DuplasPage = lazy(() =>
   }))
 );
 
+const ComparePage = lazy(() =>
+  import('./presentation/pages/ComparePage').then((m) => ({
+    default: m.ComparePage,
+  }))
+);
+
 const AppRoutes: React.FC = () => {
   const pathname = usePathname();
   const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
   const isDuplas = pathname === '/duplas' || pathname.startsWith('/duplas/');
+  const isCompare =
+    pathname === '/comparar' || pathname.startsWith('/comparar/');
 
   if (isAdmin) {
     return (
@@ -44,6 +52,20 @@ const AppRoutes: React.FC = () => {
         }
       >
         <DuplasPage />
+      </Suspense>
+    );
+  }
+
+  if (isCompare) {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-dvh flex items-center justify-center font-tech text-xs uppercase tracking-widest opacity-70">
+            Carregando comparador...
+          </div>
+        }
+      >
+        <ComparePage />
       </Suspense>
     );
   }
