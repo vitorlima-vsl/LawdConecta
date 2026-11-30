@@ -38,15 +38,16 @@ export const BLOCO_INGREDIENTE: Record<IngredientId, string> = {
 };
 
 /**
- * Ink that reads on each block color (all pairs ≥ 4.5:1): sand on the dark
- * blocks, pepino on the light ones.
+ * Ink that reads on each block color with the print grain on top (all pairs
+ * ≥ 4.5:1, measured): cream on the dark blocks, pepino on the light ones and
+ * a darker pepino on orange (plain pepino on orange is only 4.3:1).
  */
 export const TINTA_INGREDIENTE: Record<IngredientId, string> = {
-  amendoim: 'var(--cor-areia)',
-  milho: 'var(--cor-areia)',
+  amendoim: 'var(--tinta-clara)',
+  milho: 'var(--tinta-clara)',
   macaxeira: 'var(--cor-pepino)',
-  caranguejo: 'var(--cor-areia)',
-  coco: 'var(--cor-pepino)',
+  caranguejo: 'var(--tinta-clara)',
+  coco: 'var(--tinta-escura)',
   aratu: 'var(--cor-pepino)',
 };
 

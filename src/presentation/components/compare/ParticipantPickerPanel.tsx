@@ -68,7 +68,7 @@ export const ParticipantPickerPanel: React.FC<ParticipantPickerPanelProps> = ({
       <div className="lawd-card rounded-3xl p-4 sm:p-5 space-y-3">
         <label
           htmlFor="compare-select-a"
-          className="font-display font-bold text-sm sm:text-base flex items-center gap-2 text-white"
+          className="font-evento font-bold text-sm sm:text-base flex items-center gap-2 text-[var(--fg)]"
         >
           <UserCheck
             className="w-4 h-4"
@@ -95,7 +95,7 @@ export const ParticipantPickerPanel: React.FC<ParticipantPickerPanelProps> = ({
               <option
                 key={p.id}
                 value={p.id}
-                style={{ backgroundColor: '#120322', color: '#ffffff' }}
+                style={{ backgroundColor: 'var(--card-bg)', color: 'var(--fg)' }}
               >
                 #{p.registrationNumber} — {p.identification.fullName} ({ing.name}
                 )
@@ -113,7 +113,7 @@ export const ParticipantPickerPanel: React.FC<ParticipantPickerPanelProps> = ({
       {/* Step 2: Candidate B List */}
       <div className="lawd-card rounded-3xl p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display font-bold text-sm sm:text-base flex items-center gap-2 text-white">
+          <h2 className="font-titulo text-sm sm:text-base flex items-center gap-2 text-[var(--fg)]">
             <Users
               className="w-4 h-4"
               style={{ color: 'var(--ok)' }}
@@ -220,7 +220,7 @@ export const ParticipantPickerPanel: React.FC<ParticipantPickerPanelProps> = ({
                       className="w-10 h-10 shrink-0"
                     />
                     <div className="min-w-0">
-                      <p className="font-display font-semibold text-sm leading-tight truncate flex items-center gap-1">
+                      <p className="font-evento font-semibold text-sm leading-tight truncate flex items-center gap-1">
                         <span className="truncate">
                           {p.identification.fullName}
                         </span>

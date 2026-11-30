@@ -56,9 +56,13 @@
   /* Contexto "bloco colorido" (painéis escuros) */
   --maquina-bg: var(--cor-pepino);
   --maquina-surface: rgba(255, 187, 92, 0.1);
-  --maquina-fg: var(--cor-areia);
-  --maquina-suave: var(--cor-cenoura);
-  --maquina-destaque: var(--cor-amarelo);
+  /* Tintas claras dos painéis escuros: ≥ 4,5:1 também sobre café e azul com textura */
+  --maquina-fg: #ffd08a;
+  --maquina-suave: #ffe6c4;
+  --maquina-destaque: #ffd34d;
+  /* Tintas para texto sobre blocos coloridos */
+  --tinta-clara: #fff6ea;
+  --tinta-escura: #00230a;
   --maquina-linha: rgba(255, 187, 92, 0.24);
 
   --font-titulo: "Gluten", "Montserrat Alternates", ui-rounded, system-ui, sans-serif;
@@ -349,7 +353,7 @@ body::before {
     --acento: var(--cor-areia);
     --sobre-acento: var(--cor-pepino);
     --acento-texto: var(--maquina-destaque);
-    --ok: #a8e0a0;
+    --ok: #d9f7d3;
     --warn: var(--cor-amarelo);
     --danger: #ffb39a;
     --foco: var(--cor-amarelo);
@@ -541,6 +545,9 @@ body::before {
   --suave: var(--selo-tinta, var(--cor-pepino));
   --ok: var(--selo-tinta, var(--cor-pepino));
   --acento-texto: var(--selo-tinta, var(--cor-pepino));
+  --warn: var(--selo-tinta, var(--cor-pepino));
+  --linha: color-mix(in srgb, var(--selo-tinta, var(--cor-pepino)) 45%, transparent);
+  --superficie: color-mix(in srgb, var(--selo-tinta, var(--cor-pepino)) 12%, transparent);
 }
 
 /* Nome dentro do selo: escala com a largura do selo, com respiro nas laterais */
@@ -883,4 +890,40 @@ body::before {
 :root[data-vision] .lawd-nota::before {
   filter: none;
   background-color: var(--superficie);
+}
+
+/*
+ * Folha de papel dentro de um painel escuro: devolve todos os tokens ao
+ * contexto "papel" (os painéis .lawd-machine os redefinem para tinta clara).
+ */
+.lawd-machine .lawd-folha {
+  --fg: var(--cor-pepino);
+  --suave: #4d3413;
+  --acento-texto: #9c0101;
+  --linha: rgba(0, 59, 14, 0.3);
+  --superficie: #f6e1c1;
+  --ok: #0f5a22;
+  color: var(--fg);
+}
+
+.lawd-machine .lawd-folha .font-titulo {
+  filter: url(#titulo-textura-areia);
+}
+
+/* Indicadores em bloco colorido: texto creme, ≥ 4,5:1 em tomate, azul e café */
+.lawd-indicador {
+  color: var(--tinta-clara);
+}
+
+:root[data-vision] .lawd-machine .lawd-folha {
+  --fg: inherit;
+  --suave: inherit;
+  --acento-texto: inherit;
+  --linha: var(--maquina-linha);
+  --superficie: var(--maquina-surface);
+  --ok: inherit;
+}
+
+:root[data-vision] .lawd-indicador {
+  color: var(--fg);
 }

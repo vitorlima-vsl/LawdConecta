@@ -43,8 +43,10 @@ export const SeloCartao: React.FC<{
   readonly ingredientId: IngredientId;
   readonly ilustracaoClassName?: string;
   readonly className?: string;
+  /** Content shown above the illustration (e.g. a small label). */
+  readonly topo?: React.ReactNode;
   readonly children?: React.ReactNode;
-}> = ({ ingredientId, ilustracaoClassName = 'w-16 h-16', className = '', children }) => (
+}> = ({ ingredientId, ilustracaoClassName = 'w-16 h-16', className = '', topo, children }) => (
   <div
     className={`lawd-selo lawd-selo--cartao flex flex-col items-center text-center min-w-0 ${className}`}
     style={{
@@ -52,6 +54,7 @@ export const SeloCartao: React.FC<{
       ['--selo-tinta' as string]: TINTA_INGREDIENTE[ingredientId],
     }}
   >
+    {topo}
     <IngredientIllustration
       ingredientId={ingredientId}
       decorative

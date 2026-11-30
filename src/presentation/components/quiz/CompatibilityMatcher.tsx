@@ -139,20 +139,20 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
     if (tier === 'perfeita') {
       return {
         color: 'var(--ok)',
-        bg: 'color-mix(in srgb, var(--ok) 16%, transparent)',
+        bg: 'color-mix(in srgb, var(--ok) 7%, transparent)',
         border: 'color-mix(in srgb, var(--ok) 45%, transparent)',
       };
     }
     if (tier === 'boa') {
       return {
         color: 'var(--acento-texto)',
-        bg: 'color-mix(in srgb, var(--warn) 16%, transparent)',
+        bg: 'color-mix(in srgb, var(--warn) 7%, transparent)',
         border: 'color-mix(in srgb, var(--warn) 48%, transparent)',
       };
     }
     return {
       color: 'var(--warn)',
-      bg: 'color-mix(in srgb, var(--acento-texto) 16%, transparent)',
+      bg: 'color-mix(in srgb, var(--acento-texto) 7%, transparent)',
       border: 'color-mix(in srgb, var(--acento-texto) 48%, transparent)',
     };
   };
@@ -433,7 +433,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
                     <div className="min-w-0">
                       <p className="font-evento font-semibold text-sm truncate">
                         {match.candidate.identification.fullName}{' '}
-                        <span className="font-tech text-[11px] opacity-75">
+                        <span className="font-tech text-[11px]">
                           (#{match.candidate.registrationNumber})
                         </span>
                       </p>
@@ -441,7 +441,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
                         className="text-xs truncate"
                         style={{
                           color: isSelected
-                            ? 'color-mix(in srgb, var(--fg) 84%, transparent)'
+                            ? 'var(--sobre-acento)'
                             : 'var(--suave)',
                         }}
                       >

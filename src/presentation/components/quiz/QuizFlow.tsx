@@ -6,11 +6,11 @@ import type { QuestionId } from '../../../domain/entities/Question';
 
 /** Options take turns through the event palette; ink always ≥ 4.5:1 on its block. */
 const CORES_OPCAO = [
-  { fundo: 'var(--cor-tomate)', tinta: 'var(--cor-areia)' },
-  { fundo: 'var(--cor-azul)', tinta: 'var(--cor-areia)' },
+  { fundo: 'var(--cor-tomate)', tinta: 'var(--tinta-clara)' },
+  { fundo: 'var(--cor-azul)', tinta: 'var(--tinta-clara)' },
   { fundo: 'var(--cor-amarelo)', tinta: 'var(--cor-pepino)' },
-  { fundo: 'var(--cor-cafe)', tinta: 'var(--cor-areia)' },
-  { fundo: 'var(--cor-laranja)', tinta: 'var(--cor-pepino)' },
+  { fundo: 'var(--cor-cafe)', tinta: 'var(--tinta-clara)' },
+  { fundo: 'var(--cor-laranja)', tinta: 'var(--tinta-escura)' },
   { fundo: 'var(--cor-pepino)', tinta: 'var(--cor-areia)' },
 ] as const;
 

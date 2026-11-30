@@ -34,11 +34,11 @@ const C = {
 } as const;
 
 const SELO: Record<IngredientId, { bg: string; tinta: string }> = {
-  amendoim: { bg: C.tomate, tinta: C.areia },
-  milho: { bg: C.azul, tinta: C.areia },
+  amendoim: { bg: C.tomate, tinta: C.papel },
+  milho: { bg: C.azul, tinta: C.papel },
   macaxeira: { bg: C.cenoura, tinta: C.pepino },
-  caranguejo: { bg: C.cafe, tinta: C.areia },
-  coco: { bg: C.laranja, tinta: C.pepino },
+  caranguejo: { bg: C.cafe, tinta: C.papel },
+  coco: { bg: C.laranja, tinta: '#00230a' },
   aratu: { bg: C.amarelo, tinta: C.pepino },
 };
 

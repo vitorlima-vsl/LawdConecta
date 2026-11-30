@@ -70,7 +70,7 @@ export const IngredientSandboxPanel: React.FC = () => {
                     ingredientId={ing.id}
                     className="w-11 h-11"
                   />
-                  <span className="font-display font-semibold text-xs mt-1">
+                  <span className="font-evento font-semibold text-xs mt-1">
                     {ing.name}
                   </span>
                 </button>
@@ -112,7 +112,7 @@ export const IngredientSandboxPanel: React.FC = () => {
                       className="w-9 h-9 shrink-0"
                     />
                     <div className="min-w-0">
-                      <p className="font-display font-semibold text-sm leading-tight truncate">
+                      <p className="font-evento font-semibold text-sm leading-tight truncate">
                         {other.name}
                       </p>
                       <p
@@ -201,7 +201,7 @@ export const IngredientSandboxPanel: React.FC = () => {
                 ingredientId={profileA.id}
                 className="w-24 h-24 animate-gentle-bob"
               />
-              <h3 className="font-display font-bold text-lg text-white mt-1">
+              <h3 className="font-titulo text-lg text-[var(--fg)] mt-1">
                 {profileA.name}
               </h3>
               <span
@@ -266,7 +266,7 @@ export const IngredientSandboxPanel: React.FC = () => {
                 ingredientId={profileB.id}
                 className="w-24 h-24 animate-gentle-bob"
               />
-              <h3 className="font-display font-bold text-lg text-white mt-1">
+              <h3 className="font-titulo text-lg text-[var(--fg)] mt-1">
                 {profileB.name}
               </h3>
               <span
@@ -285,7 +285,7 @@ export const IngredientSandboxPanel: React.FC = () => {
               border: '1px solid var(--linha)',
             }}
           >
-            <p className="text-sm sm:text-base text-white leading-relaxed">
+            <p className="text-sm sm:text-base text-[var(--fg)] leading-relaxed">
               {result.description}
             </p>
             <p className="text-xs" style={{ color: 'var(--suave)' }}>

@@ -31,7 +31,7 @@ export const SessionComparisonHistory: React.FC<
   return (
     <div className="lawd-card rounded-3xl p-4 sm:p-5 space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="font-display font-bold text-sm sm:text-base flex items-center gap-2 text-white">
+        <h3 className="font-titulo text-sm sm:text-base flex items-center gap-2 text-[var(--fg)]">
           <History
             className="w-4 h-4"
             style={{ color: 'var(--acento-texto)' }}
@@ -66,7 +66,7 @@ export const SessionComparisonHistory: React.FC<
               }}
             >
               <div className="min-w-0">
-                <p className="font-display font-semibold text-xs text-white truncate">
+                <p className="font-evento font-semibold text-xs text-[var(--fg)] truncate">
                   #{entry.participantAReg}{' '}
                   {entry.participantAName.split(' ')[0]} + #
                   {entry.participantBReg} {entry.participantBName.split(' ')[0]}
