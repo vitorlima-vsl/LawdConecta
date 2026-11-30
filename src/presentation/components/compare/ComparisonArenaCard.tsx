@@ -170,7 +170,7 @@ export const ComparisonArenaCard: React.FC<ComparisonArenaCardProps> = ({
         <SeloCartao
           ingredientId={ingA.id}
           ilustracaoClassName="w-20 h-20 sm:w-24 sm:h-24"
-          className="w-full px-3 pt-4 pb-4 -rotate-[1.5deg]"
+          className="w-full max-w-[240px] mx-auto px-3 pt-4 pb-4 -rotate-[1.5deg]"
           topo={
             <span className="font-tech text-[10px] font-bold uppercase mb-1">
               Pessoa A • #{participantA.registrationNumber}
@@ -299,7 +299,7 @@ export const ComparisonArenaCard: React.FC<ComparisonArenaCardProps> = ({
         <SeloCartao
           ingredientId={ingB.id}
           ilustracaoClassName="w-20 h-20 sm:w-24 sm:h-24"
-          className="w-full px-3 pt-4 pb-4 rotate-[1.5deg]"
+          className="w-full max-w-[240px] mx-auto px-3 pt-4 pb-4 rotate-[1.5deg]"
           topo={
             <span className="font-tech text-[10px] font-bold uppercase mb-1">
               Pessoa B • #{participantB.registrationNumber}
