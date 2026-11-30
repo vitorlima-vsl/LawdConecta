@@ -12,7 +12,7 @@ import lawdGlobo from '../assets/logos/lawd-globo.webp';
 /**
  * Story art (1080×1920) drawn straight on a canvas, so the app can hand the
  * visitor a PNG through the Web Share API. Layout follows
- * docs/roteiro-arte-stories: paper card with torn edge, perforated stamp,
+ * the story-art brief: paper card with torn edge, perforated stamp,
  * ink stamp for the trait, hashtags and a LAWD signature footer.
  * Safe area: nothing essential above y=250 or below y=1580.
  */
