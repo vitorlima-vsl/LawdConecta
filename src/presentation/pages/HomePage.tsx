@@ -58,7 +58,7 @@ type FlowStage =
   | 'compatibility';
 
 const StepLoadingFallback: React.FC = () => (
-  <div className="lawd-card rounded-3xl p-8 text-center font-tech text-xs uppercase tracking-widest opacity-70">
+  <div className="lawd-card p-8 text-center font-tech text-xs uppercase tracking-widest opacity-70">
     Carregando etapa...
   </div>
 );
@@ -255,7 +255,7 @@ export const HomePage: React.FC = () => {
   const { progressPercent, statusText } = useMemo(() => {
     switch (stage) {
       case 'welcome':
-        return { progressPercent: 0, statusText: 'Café com Case À MESA' };
+        return { progressPercent: 0, statusText: 'Café com Case À Mesa' };
       case 'identification':
         return {
           progressPercent: (idSubStep / 8) * 100,
@@ -330,9 +330,9 @@ export const HomePage: React.FC = () => {
               role="alert"
               className="mb-3 rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium"
               style={{
-                backgroundColor: 'rgba(225, 29, 72, 0.14)',
-                color: '#fda4af',
-                border: '1px solid rgba(225, 29, 72, 0.4)',
+                backgroundColor: 'color-mix(in srgb, var(--danger) 14%, transparent)',
+                color: 'var(--danger)',
+                border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)',
               }}
             >
               {submitError}

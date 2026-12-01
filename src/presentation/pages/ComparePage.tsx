@@ -212,7 +212,7 @@ export const ComparePage: React.FC = () => {
                 Mantém duplas oficiais intactas em /duplas
               </span>
             </div>
-            <h1 className="font-display font-bold text-xl sm:text-2xl text-white leading-tight">
+            <h1 className="font-titulo text-xl sm:text-2xl text-[var(--fg)] leading-tight">
               Comparar Compatibilidade
             </h1>
             <p className="text-xs sm:text-sm" style={{ color: 'var(--suave)' }}>
@@ -310,7 +310,7 @@ export const ComparePage: React.FC = () => {
               aria-hidden="true"
             />
             <div className="space-y-1">
-              <h2 className="font-display font-bold text-lg text-white">
+              <h2 className="font-titulo text-lg text-[var(--fg)]">
                 Precisamos de pelo menos 2 participantes na mesa
               </h2>
               <p className="text-xs sm:text-sm" style={{ color: 'var(--suave)' }}>
@@ -329,7 +329,7 @@ export const ComparePage: React.FC = () => {
               </button>
               <Link
                 to="/"
-                className="h-10 px-4 rounded-xl font-display font-semibold text-xs inline-flex items-center gap-1.5"
+                className="h-10 px-4 rounded-xl font-evento font-semibold text-xs inline-flex items-center gap-1.5"
                 style={{
                   backgroundColor: 'var(--superficie)',
                   color: 'var(--acento-texto)',

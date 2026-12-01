@@ -16,7 +16,7 @@ import {
   assignExclusiveFifoCouples,
   getBestMatchesFor,
 } from '../../domain/services/compatibilityEngine';
-import { IngredientIllustration } from '../components/brand/IngredientIllustration';
+import { SeloCartao, SeloIngrediente } from '../components/brand/SeloIngrediente';
 import { AppShell } from '../components/ui/AppShell';
 import { useDependencies } from '../context/DependenciesContext';
 
@@ -97,7 +97,7 @@ export const DuplasPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           {/* STATUS + WAITING QUEUE (full stacked on mobile, sticky lateral column on PC/monitor) */}
           <aside className="md:col-span-5 lg:col-span-4 md:sticky md:top-20 space-y-5">
-            <div className="lawd-machine rounded-3xl p-5 space-y-4 shadow-2xl">
+            <div className="lawd-machine p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span
                   className="inline-flex items-center gap-2 px-3 py-1 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest"
@@ -168,9 +168,9 @@ export const DuplasPage: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <h1 className="font-display font-bold text-xl sm:text-2xl md:text-xl text-white leading-tight">
+                <h1 className="font-titulo text-2xl sm:text-3xl md:text-2xl text-[var(--fg)] leading-tight">
                   Duplas à Mesa •{' '}
-                  <span style={{ color: 'var(--acento-texto)' }}>
+                  <span className="font-lawd font-bold" style={{ color: 'var(--acento-texto)' }}>
                     Lawd Conecta
                   </span>
                 </h1>
@@ -198,7 +198,7 @@ export const DuplasPage: React.FC = () => {
                   >
                     Na Mesa
                   </span>
-                  <strong className="font-tech text-2xl text-white tabular-nums">
+                  <strong className="font-tech text-2xl text-[var(--fg)] tabular-nums">
                     {participants.length}
                   </strong>
                 </div>
@@ -254,8 +254,8 @@ export const DuplasPage: React.FC = () => {
 
             {/* EM ESPERA NA FILA */}
             <div aria-live="polite" className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="font-display font-bold text-lg md:text-base flex items-center gap-2">
+              <div className="lawd-etiqueta lawd-recorte flex items-center justify-between gap-2">
+                <h2 className="font-titulo text-lg md:text-base flex items-center gap-2">
                   <Clock
                     className="w-4 h-4"
                     style={{ color: 'var(--warn)' }}
@@ -283,16 +283,17 @@ export const DuplasPage: React.FC = () => {
                     return (
                       <div
                         key={person.id}
-                        className="lawd-card rounded-2xl p-4 space-y-3"
+                        className="lawd-card p-4 space-y-3"
                         style={{
                           borderColor: 'var(--warn)',
                           boxShadow: '0 0 0 1px var(--warn)',
                         }}
                       >
                         <div className="flex items-center gap-3">
-                          <IngredientIllustration
+                          <SeloIngrediente
                             ingredientId={primaryId}
-                            className="w-14 h-14 shrink-0 animate-gentle-bob"
+                            colorido
+                            className="w-[68px] h-[68px] -rotate-2"
                           />
                           <div className="min-w-0 flex-1">
                             <span
@@ -305,7 +306,7 @@ export const DuplasPage: React.FC = () => {
                             >
                               #{person.registrationNumber} • AGUARDANDO PAR
                             </span>
-                            <p className="font-display font-bold text-base text-white leading-tight truncate mt-1">
+                            <p className="font-evento font-bold text-base text-[var(--fg)] leading-tight truncate mt-1">
                               {person.identification.fullName}
                             </p>
                             <p
@@ -331,7 +332,7 @@ export const DuplasPage: React.FC = () => {
                             <span style={{ color: 'var(--suave)' }}>
                               100% com:{' '}
                             </span>
-                            <strong className="font-display text-white">
+                            <strong className="font-evento text-[var(--fg)]">
                               {bestTargets.join(' • ')}
                             </strong>
                           </div>
@@ -342,7 +343,7 @@ export const DuplasPage: React.FC = () => {
                 </div>
               ) : (
                 <div
-                  className="lawd-card rounded-2xl p-4 flex items-center gap-3 text-sm md:text-xs"
+                  className="lawd-card p-4 flex items-center gap-3 text-sm md:text-xs"
                   style={{ color: 'var(--suave)' }}
                 >
                   <Sparkles
@@ -364,8 +365,8 @@ export const DuplasPage: React.FC = () => {
 
           {/* MAIN FOCUS: DUPLAS MAIS RECENTES */}
           <div className="md:col-span-7 lg:col-span-8 space-y-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display font-bold text-xl sm:text-2xl flex items-center gap-2">
+            <div className="lawd-etiqueta lawd-recorte flex items-center justify-between gap-2">
+              <h2 className="font-titulo text-xl sm:text-2xl flex items-center gap-2">
                 <HeartHandshake
                   className="w-5 h-5"
                   style={{ color: 'var(--acento-texto)' }}
@@ -383,14 +384,14 @@ export const DuplasPage: React.FC = () => {
 
             {couplesNewestFirst.length === 0 ? (
               <div
-                className="lawd-card rounded-3xl p-8 text-center space-y-2"
+                className="lawd-card p-8 text-center space-y-2"
                 style={{ color: 'var(--suave)' }}
               >
                 <Users
                   className="w-8 h-8 mx-auto opacity-60"
                   aria-hidden="true"
                 />
-                <p className="font-display font-semibold text-base text-white">
+                <p className="font-evento font-semibold text-base text-[var(--fg)]">
                   Aguardando a primeira dupla oficial
                 </p>
                 <p className="text-xs">
@@ -411,7 +412,7 @@ export const DuplasPage: React.FC = () => {
                   return (
                     <article
                       key={couple.id}
-                      className={`lawd-machine rounded-3xl p-4 sm:p-5 space-y-3.5 ${
+                      className={`lawd-machine p-4 sm:p-5 space-y-3.5 ${
                         isLatest ? 'lawd-card-active' : ''
                       }`}
                     >
@@ -483,24 +484,18 @@ export const DuplasPage: React.FC = () => {
                       </div>
 
                       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
-                        <div
-                          className="rounded-2xl p-3 flex flex-col items-center text-center min-w-0"
-                          style={{
-                            backgroundColor: 'var(--superficie)',
-                            border: '1px solid var(--linha)',
-                          }}
+                        <SeloCartao
+                          ingredientId={ingA.id}
+                          ilustracaoClassName="w-16 h-16 sm:w-20 sm:h-20"
+                          className="-rotate-[1.5deg]"
                         >
-                          <IngredientIllustration
-                            ingredientId={ingA.id}
-                            className="w-16 h-16 sm:w-20 sm:h-20"
-                          />
                           <span
                             className="font-tech text-[11px] font-bold mt-1 tabular-nums"
                             style={{ color: 'var(--ok)' }}
                           >
                             #{couple.participantA.registrationNumber}
                           </span>
-                          <p className="font-display font-bold text-sm sm:text-base text-white leading-tight truncate w-full">
+                          <p className="font-evento font-bold text-sm sm:text-base text-[var(--fg)] leading-tight truncate w-full">
                             {couple.participantA.identification.fullName
                               .split(' ')
                               .slice(0, 2)
@@ -513,7 +508,7 @@ export const DuplasPage: React.FC = () => {
                             {ingA.name} •{' '}
                             {couple.participantA.identification.institution}
                           </p>
-                        </div>
+                        </SeloCartao>
 
                         <div
                           className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shrink-0 font-tech font-bold text-sm sm:text-base tabular-nums"
@@ -532,24 +527,18 @@ export const DuplasPage: React.FC = () => {
                           {couple.compatibility.percentage}%
                         </div>
 
-                        <div
-                          className="rounded-2xl p-3 flex flex-col items-center text-center min-w-0"
-                          style={{
-                            backgroundColor: 'var(--superficie)',
-                            border: '1px solid var(--linha)',
-                          }}
+                        <SeloCartao
+                          ingredientId={ingB.id}
+                          ilustracaoClassName="w-16 h-16 sm:w-20 sm:h-20"
+                          className="rotate-[1.5deg]"
                         >
-                          <IngredientIllustration
-                            ingredientId={ingB.id}
-                            className="w-16 h-16 sm:w-20 sm:h-20"
-                          />
                           <span
                             className="font-tech text-[11px] font-bold mt-1 tabular-nums"
                             style={{ color: 'var(--ok)' }}
                           >
                             #{couple.participantB.registrationNumber}
                           </span>
-                          <p className="font-display font-bold text-sm sm:text-base text-white leading-tight truncate w-full">
+                          <p className="font-evento font-bold text-sm sm:text-base text-[var(--fg)] leading-tight truncate w-full">
                             {couple.participantB.identification.fullName
                               .split(' ')
                               .slice(0, 2)
@@ -562,7 +551,7 @@ export const DuplasPage: React.FC = () => {
                             {ingB.name} •{' '}
                             {couple.participantB.identification.institution}
                           </p>
-                        </div>
+                        </SeloCartao>
                       </div>
 
                       {couple.sharedInterests.length > 0 && (

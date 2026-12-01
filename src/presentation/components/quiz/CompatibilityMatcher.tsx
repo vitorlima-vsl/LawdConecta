@@ -19,6 +19,7 @@ import {
   rankParticipantsByCompatibility,
 } from '../../../domain/services/compatibilityEngine';
 import { IngredientIllustration } from '../brand/IngredientIllustration';
+import { RedeLawd, SeloCartao, SeloIngrediente } from '../brand/SeloIngrediente';
 
 interface CompatibilityMatcherProps {
   readonly currentParticipant: Participant | null;
@@ -137,22 +138,22 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
   const tierStyles = (tier: 'perfeita' | 'boa' | 'tempero') => {
     if (tier === 'perfeita') {
       return {
-        color: '#00d18f',
-        bg: 'rgba(0, 209, 143, 0.16)',
-        border: 'rgba(0, 209, 143, 0.45)',
+        color: 'var(--ok)',
+        bg: 'color-mix(in srgb, var(--ok) 7%, transparent)',
+        border: 'color-mix(in srgb, var(--ok) 45%, transparent)',
       };
     }
     if (tier === 'boa') {
       return {
-        color: '#c79bff',
-        bg: 'rgba(139, 59, 255, 0.22)',
-        border: 'rgba(199, 155, 255, 0.48)',
+        color: 'var(--acento-texto)',
+        bg: 'color-mix(in srgb, var(--warn) 7%, transparent)',
+        border: 'color-mix(in srgb, var(--warn) 48%, transparent)',
       };
     }
     return {
-      color: '#fbbf24',
-      bg: 'rgba(251, 191, 36, 0.16)',
-      border: 'rgba(251, 191, 36, 0.45)',
+      color: 'var(--warn)',
+      bg: 'color-mix(in srgb, var(--acento-texto) 7%, transparent)',
+      border: 'color-mix(in srgb, var(--acento-texto) 48%, transparent)',
     };
   };
 
@@ -182,7 +183,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1 font-tech text-xs font-semibold uppercase tracking-wider cursor-pointer"
+            className="lawd-etiqueta lawd-recorte !py-2 !px-3.5 inline-flex items-center gap-1 font-tech text-xs font-semibold uppercase tracking-wider cursor-pointer"
             style={{ color: 'var(--suave)' }}
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -193,7 +194,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
 
       {/* Standalone Self Ingredient Selector (when entering directly from Welcome) */}
       {!currentParticipant && (
-        <div className="lawd-card rounded-2xl p-4 space-y-2.5">
+        <div className="lawd-card p-4 space-y-2.5">
           <span
             className="block font-tech text-xs font-semibold uppercase tracking-wider"
             style={{ color: 'var(--suave)' }}
@@ -228,7 +229,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
                     backgroundColor: active
                       ? 'var(--acento)'
                       : 'var(--superficie)',
-                    color: active ? '#ffffff' : 'var(--fg)',
+                    color: active ? 'var(--sobre-acento)' : 'var(--fg)',
                     border: active
                       ? '1px solid var(--acento)'
                       : '1px solid var(--linha)',
@@ -252,37 +253,37 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
           key={`${selfIngredient}-${partnerIngredient}-${selectedCandidateId ?? 'manual'}`}
           aria-live="polite"
           aria-atomic="true"
-          className="lawd-machine rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 animate-step-in"
+          className="lawd-machine lawd-machine--azul p-5 sm:p-6 space-y-5 animate-step-in"
         >
           {selectedMatchEntry &&
             selectedMatchEntry.candidate.id === topMatch?.candidate.id && (
               <div className="flex items-center justify-center">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest bg-[#00d18f]/18 text-[#00d18f] border border-[#00d18f]/45">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-tech text-[11px] font-semibold uppercase tracking-widest bg-[var(--ok)]/18 text-[var(--ok)] border border-[var(--ok)]/45">
                   <Trophy className="w-3.5 h-3.5" />
                   #1 Maior Compatibilidade entre os Participantes
                 </span>
               </div>
             )}
 
-          <div className="flex items-center justify-between gap-2 sm:gap-4">
-            <div className="flex-1 flex flex-col items-center text-center">
-              <IngredientIllustration
-                ingredientId={selfIngredient}
-                className="w-20 h-20 sm:w-24 sm:h-24 animate-gentle-bob"
-              />
-              <span className="font-display font-semibold text-sm sm:text-base text-white mt-1">
+          <div className="relative flex items-center justify-between gap-2 sm:gap-4">
+            <RedeLawd />
+            <div className="relative flex-1 flex flex-col items-center text-center">
+              <div className="animate-gentle-bob">
+                <SeloIngrediente ingredientId={selfIngredient} />
+              </div>
+              <span className="font-evento font-semibold text-sm sm:text-base text-[var(--fg)] mt-1">
                 {selfProfile.name}
               </span>
-              <span className="font-tech text-[10px] uppercase tracking-wider text-[#cbb8e8]">
+              <span className="font-tech text-[10px] uppercase tracking-wider text-[var(--suave)]">
                 {selfDisplayName}
               </span>
             </div>
 
-            <div className="flex flex-col items-center justify-center shrink-0">
+            <div className="relative flex flex-col items-center justify-center shrink-0">
               <div
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-full flex flex-col items-center justify-center shadow-lg"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-full flex flex-col items-center justify-center shadow-lg bg-[var(--maquina-bg)]"
                 style={{
-                  backgroundColor: tierStyles(compatibility.tier).bg,
+                  background: `linear-gradient(${tierStyles(compatibility.tier).bg}, ${tierStyles(compatibility.tier).bg}), var(--maquina-bg)`,
                   border: `2.5px solid ${tierStyles(compatibility.tier).border}`,
                 }}
               >
@@ -292,21 +293,20 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
                 >
                   {compatibility.percentage}%
                 </span>
-                <span className="font-tech text-[9px] uppercase tracking-widest text-[#e9ddff] mt-1">
+                <span className="font-tech text-[9px] uppercase tracking-widest text-[var(--fg)] mt-1">
                   Match
                 </span>
               </div>
             </div>
 
-            <div className="flex-1 flex flex-col items-center text-center">
-              <IngredientIllustration
-                ingredientId={partnerProfile.id}
-                className="w-20 h-20 sm:w-24 sm:h-24 animate-gentle-bob"
-              />
-              <span className="font-display font-semibold text-sm sm:text-base text-white mt-1">
+            <div className="relative flex-1 flex flex-col items-center text-center">
+              <div className="animate-gentle-bob">
+                <SeloIngrediente ingredientId={partnerProfile.id} />
+              </div>
+              <span className="font-evento font-semibold text-sm sm:text-base text-[var(--fg)] mt-1">
                 {partnerProfile.name}
               </span>
-              <span className="font-tech text-[10px] uppercase tracking-wider text-[#cbb8e8] truncate max-w-[120px]">
+              <span className="font-tech text-[10px] uppercase tracking-wider text-[var(--suave)] truncate max-w-[120px]">
                 {partnerName.trim().split(' ')[0] || 'Parceiro(a)'}
               </span>
             </div>
@@ -314,10 +314,10 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
 
           {selectedMatchEntry && (
             <div className="text-center space-y-1">
-              <p className="font-display font-semibold text-base text-white">
+              <p className="font-evento font-semibold text-base text-[var(--fg)]">
                 {selectedMatchEntry.candidate.identification.fullName}
               </p>
-              <p className="text-xs text-[#cbb8e8]">
+              <p className="text-xs text-[var(--suave)]">
                 {selectedMatchEntry.candidate.identification.age} anos •{' '}
                 {selectedMatchEntry.candidate.identification.institution} •{' '}
                 {selectedMatchEntry.candidate.identification.area}
@@ -331,7 +331,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
             </div>
           )}
 
-          <div className="rounded-2xl p-4 bg-white/[0.06] border border-white/12 text-center space-y-2.5">
+          <div className="rounded-2xl p-4 bg-[var(--veu)] border border-[var(--linha)] text-center space-y-2.5">
             <span
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-tech text-xs font-semibold uppercase tracking-widest"
               style={{
@@ -348,20 +348,20 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
               {compatibility.label}
             </span>
 
-            <p className="text-sm sm:text-[15px] text-[#efe7fc] leading-relaxed">
+            <p className="text-sm sm:text-[15px] text-[var(--fg)] leading-relaxed">
               {compatibility.description}
             </p>
 
             {selectedMatchEntry &&
               selectedMatchEntry.sharedInterests.length > 0 && (
                 <div className="pt-1 flex flex-wrap items-center justify-center gap-1.5">
-                  <span className="font-tech text-[11px] uppercase tracking-wider text-[#cbb8e8]">
+                  <span className="font-tech text-[11px] uppercase tracking-wider text-[var(--suave)]">
                     Em comum:
                   </span>
                   {selectedMatchEntry.sharedInterests.map((interest) => (
                     <span
                       key={interest}
-                      className="px-2 py-0.5 rounded-full text-[11px] bg-white/12 text-white"
+                      className="px-2 py-0.5 rounded-full text-[11px] bg-[var(--veu)] text-[var(--fg)]"
                     >
                       {interest}
                     </span>
@@ -374,10 +374,10 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
 
       {/* Ranked Registered Participants List */}
       {rankedParticipants.length > 0 && (
-        <div className="lawd-card rounded-3xl p-5 space-y-3.5">
+        <div className="lawd-card p-5 space-y-3.5">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-display font-semibold text-base sm:text-lg flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#8b3bff]" />
+            <h3 className="font-evento font-semibold text-base sm:text-lg flex items-center gap-2">
+              <Users className="w-4 h-4 text-[var(--acento-texto)]" />
               Participantes por Maior Compatibilidade
             </h3>
             <span
@@ -402,7 +402,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
                     backgroundColor: isSelected
                       ? 'var(--acento)'
                       : 'var(--superficie)',
-                    color: isSelected ? '#ffffff' : 'var(--fg)',
+                    color: isSelected ? 'var(--sobre-acento)' : 'var(--fg)',
                     border: isSelected
                       ? '1.5px solid var(--acento)'
                       : '1px solid var(--linha)',
@@ -413,14 +413,14 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
                       className="w-7 h-7 rounded-lg font-tech text-xs font-bold inline-flex items-center justify-center shrink-0"
                       style={{
                         backgroundColor: isSelected
-                          ? 'rgba(255,255,255,0.2)'
+                          ? 'color-mix(in srgb, var(--fg) 20%, transparent)'
                           : idx === 0
-                            ? 'rgba(0, 209, 143, 0.18)'
+                            ? 'color-mix(in srgb, var(--ok) 18%, transparent)'
                             : 'var(--card-bg)',
                         color: isSelected
-                          ? '#ffffff'
+                          ? 'var(--sobre-acento)'
                           : idx === 0
-                            ? '#00d18f'
+                            ? 'var(--ok)'
                             : 'var(--suave)',
                       }}
                     >
@@ -431,9 +431,9 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
                       className="w-10 h-10 shrink-0"
                     />
                     <div className="min-w-0">
-                      <p className="font-display font-semibold text-sm truncate">
+                      <p className="font-evento font-semibold text-sm truncate">
                         {match.candidate.identification.fullName}{' '}
-                        <span className="font-tech text-[11px] opacity-75">
+                        <span className="font-tech text-[11px]">
                           (#{match.candidate.registrationNumber})
                         </span>
                       </p>
@@ -441,7 +441,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
                         className="text-xs truncate"
                         style={{
                           color: isSelected
-                            ? 'rgba(255,255,255,0.84)'
+                            ? 'var(--sobre-acento)'
                             : 'var(--suave)',
                         }}
                       >
@@ -458,9 +458,9 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
                     className="font-tech font-bold text-sm tabular-nums shrink-0"
                     style={{
                       color: isSelected
-                        ? '#ffffff'
+                        ? 'var(--sobre-acento)'
                         : match.compatibility.percentage === 100
-                          ? '#00d18f'
+                          ? 'var(--ok)'
                           : 'var(--acento)',
                     }}
                   >
@@ -474,7 +474,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
       )}
 
       {/* Manual Ingredient Selector */}
-      <div className="lawd-card rounded-3xl p-5 space-y-3">
+      <div className="lawd-card p-5 space-y-3">
         <span
           className="block font-tech text-xs font-semibold uppercase tracking-wider"
           style={{ color: 'var(--suave)' }}
@@ -490,25 +490,21 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
               <button
                 key={ing.id}
                 type="button"
+                aria-pressed={selected}
                 onClick={() => handleSelectManualIngredient(ing.id)}
-                className="p-2.5 rounded-2xl flex flex-col items-center text-center transition-all cursor-pointer active:scale-[0.97]"
-                style={{
-                  backgroundColor: selected
-                    ? 'var(--acento)'
-                    : 'var(--superficie)',
-                  color: selected ? '#ffffff' : 'var(--fg)',
-                  border: selected
-                    ? '1.5px solid var(--acento)'
-                    : '1px solid var(--linha)',
-                }}
+                className={`block transition-transform cursor-pointer active:scale-[0.97] ${
+                  selected ? '-rotate-3 scale-[1.06] drop-shadow-[4px_4px_0_var(--cor-pepino)]' : 'hover:-rotate-1'
+                }`}
               >
-                <IngredientIllustration
+                <SeloCartao
                   ingredientId={ing.id}
-                  className="w-12 h-12"
-                />
-                <span className="font-display font-semibold text-xs mt-1">
-                  {ing.name}
-                </span>
+                  ilustracaoClassName="w-12 h-12"
+                  className="w-full"
+                >
+                  <span className="lawd-selo-rotulo font-evento font-bold mt-1">
+                    {ing.name}
+                  </span>
+                </SeloCartao>
               </button>
             );
           })}
@@ -516,7 +512,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
       </div>
 
       {/* Expandable Full Compatibility Table */}
-      <div className="lawd-card rounded-2xl overflow-hidden">
+      <div className="lawd-card overflow-hidden">
         <button
           type="button"
           aria-expanded={showAllMatches}
@@ -553,7 +549,7 @@ export const CompatibilityMatcher: React.FC<CompatibilityMatcherProps> = ({
                       className="w-9 h-9 shrink-0"
                     />
                     <div className="min-w-0">
-                      <p className="font-display font-semibold text-sm leading-tight">
+                      <p className="font-evento font-semibold text-sm leading-tight">
                         {selfProfile.name} + {other.name}
                       </p>
                       <p

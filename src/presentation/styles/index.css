@@ -1,39 +1,81 @@
 @import "tailwindcss";
 
+/*
+ * Identidade visual do Café com Case À Mesa, seguindo o site oficial
+ * (cafe-com-case-web): papel areia com borda rasgada, blocos coloridos com
+ * textura, Gluten nos títulos, Montserrat Alternates nos destaques.
+ * A LAWD aparece só na assinatura (logo, Saira e a "rede" de nós).
+ */
 :root {
-  /* Exclusive Dark Mode LAWD UFS Palette */
-  color-scheme: dark;
-  --bg: #090112;
-  --bg-subtle: #110421;
-  --fg: #f8f5ff;
-  --suave: #b5a4cf;
-  --superficie: #19092f;
-  --superficie-hover: #240e42;
-  --card-bg: rgba(20, 7, 38, 0.93);
-  --linha: rgba(199, 155, 255, 0.18);
-  --linha-forte: rgba(199, 155, 255, 0.34);
-  --acento: #8b3bff;
-  --acento-texto: #c79bff;
-  --acento-forte: #a366ff;
-  --acento-vivo: #b54dff;
-  --sobre-acento: #ffffff;
-  --maquina-bg: #06000c;
-  --maquina-surface: #130424;
-  --maquina-fg: #ffffff;
-  --maquina-suave: #cbb8e8;
-  --maquina-destaque: #d5b3ff;
-  --maquina-linha: rgba(255, 255, 255, 0.15);
-  --ok: #34d399;
-  --warn: #fde047;
-  --danger: #fda4af;
+  color-scheme: light;
 
-  --font-display: "MuseoModerno", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  /* Paleta oficial (cafe-com-case-web/app/globals.css) */
+  --cor-pepino: #003b0e;
+  --cor-cafe: #7d450f;
+  --cor-cafe-escuro: #422911;
+  --cor-cenoura: #f2b15a;
+  --cor-areia: #ffbb5c;
+  --cor-damasco: #ffb353;
+  --cor-amarelo: #ffb700;
+  --cor-laranja: #ff6400;
+  --cor-tomate: #af0101;
+  --cor-azul: #1d467d;
+  --lawd-roxo: #b100ff; /* roxo oficial do globo */
+
+  /*
+   * Página: creme (areia dessaturada). O laranja e a areia puros, lado a lado
+   * em telas inteiras, cansam a vista; aqui eles ficam como acento
+   * (faixa do cabeçalho, blocos, botões) e o fundo descansa.
+   */
+  --pagina: #f8ead6;
+
+  /* Contexto "papel" (padrão): papel claro, tinta pepino */
+  --bg: var(--pagina);
+  --bg-subtle: #f3dfc2;
+  --fg: var(--cor-pepino);
+  --suave: #4d3413;
+  --superficie: #f6e1c1;
+  --superficie-hover: #f1d6ad;
+  --card-bg: #fff6ea;
+  --veu: rgba(0, 59, 14, 0.07);
+  --linha: rgba(0, 59, 14, 0.2);
+  --linha-forte: rgba(0, 59, 14, 0.45);
+  --acento: var(--cor-pepino);
+  --acento-texto: #9c0101;
+  --acento-forte: var(--cor-azul);
+  --acento-vivo: var(--cor-pepino);
+  --sobre-acento: var(--cor-cenoura);
+  --foco: var(--cor-azul);
+  --ok: #0f5a22;
+  --warn: var(--cor-cafe);
+  --danger: #9c0101;
+  --no-rede: var(--cor-tomate);
+  --sombra-botao: rgba(178, 91, 6, 0.66);
+
+  /* Contexto "bloco colorido" (painéis escuros) */
+  --maquina-bg: var(--cor-pepino);
+  --maquina-surface: rgba(255, 187, 92, 0.1);
+  /* Tintas claras dos painéis escuros: ≥ 4,5:1 também sobre café e azul com textura */
+  --maquina-fg: #ffd08a;
+  --maquina-suave: #ffe6c4;
+  --maquina-destaque: #ffd34d;
+  /* Tintas para texto sobre blocos coloridos */
+  --tinta-clara: #fff6ea;
+  --tinta-escura: #00230a;
+  --maquina-linha: rgba(255, 187, 92, 0.24);
+
+  --font-titulo: "Gluten", "Montserrat Alternates", ui-rounded, system-ui, sans-serif;
+  --font-display: "Montserrat Alternates", "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-tech: "Saira", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-lawd: "MuseoModerno", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* High Contrast Mode (Low Vision, Bright Sunlight & Achromatopsia) */
+/* ---------- Modos de acessibilidade (mantidos escuros e de alto contraste) ---------- */
+
 :root[data-vision="high-contrast"] {
+  color-scheme: dark;
+  --pagina: #000000;
   --bg: #000000;
   --bg-subtle: #000000;
   --fg: #ffffff;
@@ -41,6 +83,7 @@
   --superficie: #0a0a0a;
   --superficie-hover: #1a1a1a;
   --card-bg: #000000;
+  --veu: rgba(255, 255, 255, 0.1);
   --linha: rgba(255, 255, 255, 0.78);
   --linha-forte: #ffffff;
   --acento: #fde047;
@@ -57,82 +100,73 @@
   --ok: #fde047;
   --warn: #ffffff;
   --danger: #fde047;
+  --foco: #fde047;
+  --no-rede: #fde047;
 }
 
-:root[data-vision="high-contrast"] .lawd-ambient-bg {
-  display: none !important;
-}
-
-:root[data-vision="high-contrast"] .lawd-machine {
-  background: #000000 !important;
-  border: 2px solid #fde047 !important;
-}
-
-:root[data-vision="high-contrast"] .lawd-card {
-  background: #000000 !important;
-  border: 2px solid rgba(255, 255, 255, 0.85) !important;
-}
-
-:root[data-vision="high-contrast"] .lawd-card-active {
-  border-color: #fde047 !important;
-  box-shadow: 0 0 0 2px #fde047 !important;
-}
-
-/* Color-Blind Mode 1: Protanopia / Deuteranopia (Red-Green) — Okabe-Ito Blue + Gold Palette */
 :root[data-vision="deuteranopia"] {
+  color-scheme: dark;
+  --pagina: #06101f;
   --bg: #06101f;
   --bg-subtle: #0b192e;
   --fg: #f8fafc;
   --suave: #cbd5e1;
   --superficie: #0f223d;
   --superficie-hover: #163056;
-  --card-bg: rgba(11, 25, 46, 0.95);
+  --card-bg: #0b192e;
+  --veu: rgba(255, 255, 255, 0.07);
   --linha: rgba(86, 180, 233, 0.34);
   --linha-forte: rgba(86, 180, 233, 0.7);
   --acento: #0072b2;
   --acento-texto: #7dd3fc;
   --acento-forte: #56b4e9;
   --acento-vivo: #0284c7;
-  --maquina-bg: #040b16;
+  --sobre-acento: #ffffff;
+  --maquina-bg: #0c2342;
   --maquina-surface: #0b192e;
+  --maquina-fg: #f8fafc;
+  --maquina-suave: #cbd5e1;
   --maquina-destaque: #f0e442;
+  --maquina-linha: rgba(86, 180, 233, 0.45);
   --ok: #56b4e9;
   --warn: #f0e442;
   --danger: #ffad60;
+  --foco: #f0e442;
+  --no-rede: #f0e442;
 }
 
-:root[data-vision="deuteranopia"] .lawd-machine {
-  background: linear-gradient(155deg, #0c2342 0%, #050e1c 60%, #0a1b33 100%) !important;
-  border-color: rgba(86, 180, 233, 0.45) !important;
-}
-
-/* Color-Blind Mode 2: Tritanopia (Blue-Yellow) — Cyan + Rose-Magenta Palette */
 :root[data-vision="tritanopia"] {
+  color-scheme: dark;
+  --pagina: #0c0612;
   --bg: #0c0612;
   --bg-subtle: #160a20;
   --fg: #ffffff;
   --suave: #e2d9eb;
   --superficie: #1e0f2c;
   --superficie-hover: #2b153f;
-  --card-bg: rgba(24, 11, 36, 0.95);
+  --card-bg: #180b24;
+  --veu: rgba(255, 255, 255, 0.07);
   --linha: rgba(34, 211, 238, 0.35);
   --linha-forte: rgba(34, 211, 238, 0.72);
   --acento: #be185d;
   --acento-texto: #67e8f9;
   --acento-forte: #22d3ee;
   --acento-vivo: #db2777;
-  --maquina-bg: #07030b;
+  --sobre-acento: #ffffff;
+  --maquina-bg: #2a0d29;
   --maquina-surface: #140820;
+  --maquina-fg: #ffffff;
+  --maquina-suave: #e2d9eb;
   --maquina-destaque: #67e8f9;
+  --maquina-linha: rgba(34, 211, 238, 0.45);
   --ok: #22d3ee;
   --warn: #fda4af;
   --danger: #fb7185;
+  --foco: #67e8f9;
+  --no-rede: #67e8f9;
 }
 
-:root[data-vision="tritanopia"] .lawd-machine {
-  background: linear-gradient(155deg, #2a0d29 0%, #0a040f 60%, #170926 100%) !important;
-  border-color: rgba(34, 211, 238, 0.45) !important;
-}
+/* ---------- Base ---------- */
 
 * {
   box-sizing: border-box;
@@ -140,7 +174,7 @@
 }
 
 :focus-visible {
-  outline: 2.5px solid #c79bff;
+  outline: 3px solid var(--foco);
   outline-offset: 2px;
 }
 
@@ -162,10 +196,9 @@
   top: 0;
   z-index: 100;
   padding: 0.75rem 1.25rem;
-  background-color: #8b3bff;
-  color: #ffffff;
+  background-color: var(--cor-pepino);
+  color: var(--cor-cenoura);
   font-weight: 700;
-  border-radius: 0 0 0.75rem 0;
 }
 
 .skip-link:focus {
@@ -174,7 +207,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg);
+  background-color: var(--pagina);
   color: var(--fg);
   font-family: var(--font-sans);
 }
@@ -182,15 +215,102 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background-color: var(--bg);
+  /* Mural de selos do evento ao fundo, atenuado por um véu creme */
+  background:
+    linear-gradient(var(--mural-veu), var(--mural-veu)),
+    url("/texturas/mural.svg") center top / 480px auto repeat,
+    var(--pagina);
   color: var(--fg);
   font-family: var(--font-sans);
   line-height: 1.55;
   overflow-x: hidden;
 }
 
+/* Textura global translúcida de favas sobre tudo, como no site oficial */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: url("/texturas/fava-beans.webp") center / 46% auto repeat;
+  opacity: 0.06;
+}
+
+@media (min-width: 768px) {
+  body::before {
+    background-size: 23% auto;
+  }
+}
+
+:root[data-vision] body::before {
+  display: none;
+}
+
+:root {
+  --mural-veu: rgba(248, 234, 214, 0.55);
+}
+
+@media (min-width: 768px) {
+  body {
+    background-size: auto, 600px auto, auto;
+  }
+}
+
+:root[data-vision] body {
+  background: var(--pagina);
+}
+
 .font-display {
   font-family: var(--font-display);
+}
+
+/* Títulos: Gluten com a textura de carimbo do site (filtros SVG em index.html) */
+.font-titulo {
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  filter: url(#titulo-textura-areia);
+}
+
+.lawd-machine .font-titulo,
+.lawd-tinta-clara .font-titulo {
+  filter: url(#titulo-textura-pepino);
+}
+
+:root[data-vision] .font-titulo {
+  filter: none;
+}
+
+/* Frases de destaque em itálico, como "Ideias alimentam a transformação." */
+.font-frase {
+  font-family: "Montserrat Alternates", var(--font-sans);
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* Gluten sem a textura de carimbo: nomes, subtítulos e rótulos pequenos */
+.font-evento {
+  font-family: var(--font-titulo);
+  letter-spacing: 0.005em;
+}
+
+/*
+ * Rótulos técnicos (antes em Saira) passam para a fonte do evento.
+ * Números tabulares (placares, contadores, cadastro) continuam em Saira,
+ * que tem algarismos de largura fixa.
+ */
+.font-tech:not(.tabular-nums) {
+  font-family: var(--font-titulo);
+}
+
+/* Gluten já é larga: o espaçamento extra pensado para a Saira fica exagerado */
+.font-tech:not(.tabular-nums).uppercase {
+  letter-spacing: 0.06em;
+}
+
+.font-lawd {
+  font-family: var(--font-lawd);
 }
 
 .font-tech {
@@ -201,32 +321,293 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Signature LAWD card styling — zero expensive backdrop-filter blur on cards for 60fps mobile */
-.lawd-card {
-  background: var(--card-bg);
-  border: 1px solid var(--linha);
+/* ---------- Superfícies (em @layer components para que utilitários as sobrescrevam) ---------- */
+
+@layer components {
+  /* Sobre o creme o pepino oficial já passa do AA com folga (>11:1). */
+  #conteudo-principal,
+  .lawd-card {
+    --fg: var(--cor-pepino);
+    --suave: #4d3413;
+    --acento-texto: #9c0101;
+  }
+
+  :root[data-vision] #conteudo-principal,
+  :root[data-vision] .lawd-card {
+    --fg: inherit;
+    --suave: inherit;
+    --acento-texto: inherit;
+  }
+
+  /* Contexto escuro: reatribui os tokens, então tudo dentro se adapta sozinho */
+  .lawd-machine,
+  .lawd-tinta-clara {
+    --fg: var(--maquina-fg);
+    --suave: var(--maquina-suave);
+    --linha: var(--maquina-linha);
+    --linha-forte: rgba(255, 187, 92, 0.55);
+    --veu: rgba(255, 187, 92, 0.1);
+    --superficie: rgba(255, 187, 92, 0.1);
+    --superficie-hover: rgba(255, 187, 92, 0.18);
+    --acento: var(--cor-areia);
+    --sobre-acento: var(--cor-pepino);
+    --acento-texto: var(--maquina-destaque);
+    --ok: #d9f7d3;
+    --warn: var(--cor-amarelo);
+    --danger: #ffb39a;
+    --foco: var(--cor-amarelo);
+    --no-rede: var(--cor-amarelo);
+    --sombra-botao: rgba(0, 0, 0, 0.35);
+    color: var(--fg);
+  }
+
+  :root[data-vision] .lawd-machine,
+  :root[data-vision] .lawd-tinta-clara {
+    --linha-forte: var(--maquina-linha);
+    --veu: rgba(255, 255, 255, 0.08);
+    --superficie: var(--maquina-surface);
+    --acento: var(--maquina-destaque);
+    --sobre-acento: #000000;
+    --acento-texto: var(--maquina-destaque);
+  }
+
+  /* Papel areia / bloco colorido com borda rasgada (o fundo fica num pseudo-elemento filtrado) */
+  .lawd-card,
+  .lawd-machine,
+  .lawd-bloco {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    border: 0;
+  }
+
+  .lawd-card::before,
+  .lawd-machine::before,
+  .lawd-bloco::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--card-bg);
+    filter: url(#papel-rasgado);
+  }
+
+  /* Textura de girassol em soft-light, diluída por uma camada da própria cor por cima */
+  .lawd-machine::before {
+    background:
+      linear-gradient(
+        color-mix(in srgb, var(--bloco-cor, var(--maquina-bg)) 80%, transparent),
+        color-mix(in srgb, var(--bloco-cor, var(--maquina-bg)) 80%, transparent)
+      ),
+      url("/texturas/sunflower-seeds.webp") center / 420px auto repeat,
+      var(--bloco-cor, var(--maquina-bg));
+    background-blend-mode: normal, soft-light, normal;
+  }
+
+  .lawd-bloco::before {
+    background-color: var(--bloco-cor, var(--cor-cenoura));
+    filter: url(#papel-fino);
+  }
+
+  .lawd-machine--cafe {
+    --bloco-cor: var(--cor-cafe);
+  }
+
+  .lawd-machine--azul {
+    --bloco-cor: var(--cor-azul);
+  }
+
+  /* Destaque: sombra deslocada, como os botões do site */
+  .lawd-card-active::before {
+    box-shadow: 5px 5px 0 rgba(0, 59, 14, 0.85);
+  }
+
+  /* Botão principal do site: retângulo pepino rasgado, texto cenoura, sombra deslocada */
+  .lawd-btn-primary {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+    color: var(--sobre-acento);
+    font-family: "Montserrat Alternates", var(--font-sans);
+    transition: color 0.2s ease;
+  }
+
+  .lawd-btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--acento);
+    box-shadow: 3px 3px 0 var(--sombra-botao);
+    filter: url(#papel-fino);
+  }
+
+  .lawd-btn-primary:hover:not(:disabled) {
+    color: var(--cor-amarelo);
+  }
+
+  .lawd-machine .lawd-btn-primary:hover:not(:disabled) {
+    color: var(--cor-tomate);
+  }
+
+  /* Modos de acessibilidade: superfícies lisas, sem distorção nem textura */
+  :root[data-vision] .lawd-card::before,
+  :root[data-vision] .lawd-machine::before,
+  :root[data-vision] .lawd-bloco::before,
+  :root[data-vision] .lawd-btn-primary::before {
+    filter: none;
+    background-image: none;
+  }
+
+  :root[data-vision] .lawd-card::before {
+    background-color: var(--card-bg);
+    border: 1px solid var(--linha);
+  }
+
+  :root[data-vision] .lawd-machine::before {
+    background-color: var(--maquina-bg);
+    border: 1px solid var(--maquina-linha);
+  }
+
+  :root[data-vision="high-contrast"] .lawd-card::before,
+  :root[data-vision="high-contrast"] .lawd-machine::before {
+    border: 2px solid #ffffff;
+  }
+
+  :root[data-vision="high-contrast"] .lawd-card-active::before {
+    box-shadow: 0 0 0 3px #fde047;
+  }
+
+  :root[data-vision="high-contrast"] .lawd-btn-primary::before {
+    background-color: #fde047;
+    border: 2px solid #ffffff;
+    box-shadow: none;
+  }
+
+  :root[data-vision="high-contrast"] .lawd-btn-primary {
+    color: #000000;
+  }
 }
 
-.lawd-card-active {
-  border-color: var(--acento);
-  box-shadow: 0 0 0 1px var(--acento), 0 14px 36px -14px rgba(139, 59, 255, 0.3);
+/* Selo serrilhado (quadrados do manual); tamanho múltiplo de --selo-passo */
+/*
+ * Selo picotado (o "quadrado" do evento). Os furos saem de 4 gradientes, um
+ * por canto do ladrilho, intersectados; com repeat "round" o ladrilho se
+ * ajusta para caber um número inteiro de furos, então o picote fecha certinho
+ * nos cantos em qualquer largura/altura. O miolo (tudo menos a faixa dos furos)
+ * é somado de volta.
+ */
+.lawd-selo {
+  --selo-raio: 4.5px;
+  --selo-passo: 15px;
+  --selo-furo: #0000 calc(var(--selo-raio) - 0.5px), #000 var(--selo-raio);
+  position: relative;
+  isolation: isolate;
+  background: var(--selo-bg, var(--cor-areia));
+  padding: calc(var(--selo-raio) + 6px);
+  -webkit-mask:
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--selo-raio) - 1px) calc(100% - 2 * var(--selo-raio) - 1px) no-repeat,
+    radial-gradient(circle at 0 0, var(--selo-furo)) 0 0 / var(--selo-passo) var(--selo-passo) round,
+    radial-gradient(circle at 100% 0, var(--selo-furo)) 0 0 / var(--selo-passo) var(--selo-passo) round,
+    radial-gradient(circle at 0 100%, var(--selo-furo)) 0 0 / var(--selo-passo) var(--selo-passo) round,
+    radial-gradient(circle at 100% 100%, var(--selo-furo)) 0 0 / var(--selo-passo) var(--selo-passo) round;
+  -webkit-mask-composite: source-over, source-in, source-in, source-in;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--selo-raio) - 1px) calc(100% - 2 * var(--selo-raio) - 1px) no-repeat,
+    radial-gradient(circle at 0 0, var(--selo-furo)) 0 0 / var(--selo-passo) var(--selo-passo) round,
+    radial-gradient(circle at 100% 0, var(--selo-furo)) 0 0 / var(--selo-passo) var(--selo-passo) round,
+    radial-gradient(circle at 0 100%, var(--selo-furo)) 0 0 / var(--selo-passo) var(--selo-passo) round,
+    radial-gradient(circle at 100% 100%, var(--selo-furo)) 0 0 / var(--selo-passo) var(--selo-passo) round;
+  mask-composite: add, intersect, intersect, intersect;
 }
 
-.lawd-machine {
-  background: linear-gradient(155deg, #21073d 0%, #0d021c 56%, #18052e 100%);
-  color: var(--maquina-fg);
-  border: 1px solid var(--maquina-linha);
+/* Desgaste de impressão: pintinhas claras por cima da arte, como nas referências */
+.lawd-selo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.05' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.96 0 0 0 0 0.9 0 0 0 7 -4.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.55;
 }
 
-.lawd-btn-primary {
-  background: linear-gradient(135deg, var(--acento) 0%, var(--acento-vivo) 100%);
-  color: var(--sobre-acento);
+/* Selo-cartão: leva ilustração + texto; a tinta vem da cor do ingrediente */
+.lawd-selo--cartao {
+  container-type: inline-size;
+  --selo-raio: 5px;
+  --selo-passo: 16px;
+  padding: 16px 10px 14px;
+  color: var(--selo-tinta, var(--cor-pepino));
+  --fg: var(--selo-tinta, var(--cor-pepino));
+  --suave: var(--selo-tinta, var(--cor-pepino));
+  --ok: var(--selo-tinta, var(--cor-pepino));
+  --acento-texto: var(--selo-tinta, var(--cor-pepino));
+  --warn: var(--selo-tinta, var(--cor-pepino));
+  --linha: color-mix(in srgb, var(--selo-tinta, var(--cor-pepino)) 45%, transparent);
+  --superficie: color-mix(in srgb, var(--selo-tinta, var(--cor-pepino)) 12%, transparent);
 }
 
-:root[data-vision="high-contrast"] .lawd-btn-primary {
-  background: #fde047 !important;
-  color: #000000 !important;
-  border: 2px solid #ffffff !important;
+/* Nome dentro do selo: escala com a largura do selo, com respiro nas laterais */
+.lawd-selo-rotulo {
+  display: block;
+  max-width: 100%;
+  font-size: clamp(10px, 13.5cqi, 16px);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.lawd-selo > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* A arte fica sob o desgaste; o texto fica por cima, legível */
+.lawd-selo > img,
+.lawd-selo .lawd-selo-arte {
+  z-index: 0;
+}
+
+:root[data-vision] .lawd-selo::after {
+  display: none;
+}
+
+:root[data-vision="high-contrast"] .lawd-selo--cartao {
+  color: #ffffff;
+  --fg: #ffffff;
+  --suave: #ffffff;
+  --ok: #ffffff;
+  --acento-texto: #fde047;
+}
+
+:root[data-vision="high-contrast"] .lawd-selo {
+  background: #000000 !important;
+}
+
+/* Logo do evento recolorido por máscara (como o MaskIcon do site) */
+.lawd-logo-evento {
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: var(--logo-src) center / contain no-repeat;
+  mask: var(--logo-src) center / contain no-repeat;
+}
+
+/* Linha de rede da LAWD ligando dois elementos */
+@keyframes redeFluxo {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.lawd-rede-linha {
+  stroke: var(--no-rede);
+  stroke-width: 2.5;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 0.9;
+  animation: redeFluxo 1.6s linear infinite;
 }
 
 /* Zero-JS step transitions (replaces framer-motion, saving ~140KB JS!) */
@@ -291,33 +672,6 @@ body {
 }
 
 /* Subtle ambient floating animations (~20% calm motion) */
-@keyframes orbFloatA {
-  0%, 100% {
-    transform: translate3d(-14px, -10px, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(16px, 12px, 0) scale(1.03);
-  }
-}
-
-@keyframes orbFloatB {
-  0%, 100% {
-    transform: translate3d(16px, 10px, 0) scale(1.02);
-  }
-  50% {
-    transform: translate3d(-16px, -12px, 0) scale(0.98);
-  }
-}
-
-@keyframes orbFloatC {
-  0%, 100% {
-    transform: translate3d(-10px, 14px, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(12px, -14px, 0) rotate(2.5deg);
-  }
-}
-
 @keyframes statusBlink {
   0%, 100% {
     opacity: 1;
@@ -336,21 +690,6 @@ body {
   }
 }
 
-.animate-orb-float-a {
-  will-change: transform;
-  animation: orbFloatA 13s ease-in-out infinite;
-}
-
-.animate-orb-float-b {
-  will-change: transform;
-  animation: orbFloatB 16s ease-in-out infinite;
-}
-
-.animate-orb-float-c {
-  will-change: transform;
-  animation: orbFloatC 19s ease-in-out infinite;
-}
-
 .animate-status-blink {
   animation: statusBlink 1.3s steps(2) infinite;
 }
@@ -360,15 +699,230 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-orb-float-a,
-  .animate-orb-float-b,
-  .animate-orb-float-c,
   .animate-status-blink,
   .animate-gentle-bob,
   .animate-step-in,
   .animate-slide-next,
   .animate-slide-prev,
-  .animate-pop-reveal {
+  .animate-pop-reveal,
+  .lawd-rede-linha {
     animation: none !important;
   }
+}
+
+/* ---------- Bordas rasgadas nas caixas internas ----------
+ * Máscara com quatro tiras irregulares (geradas por script) + o miolo.
+ * Fica sem distorcer o texto e funciona com qualquer fundo, inclusive inline.
+ * Campos de texto ficam de fora para manter o contorno de foco visível;
+ * nos botões o anel de foco é desenhado por dentro da borda rasgada.
+ */
+:root {
+  --rasgo-cima: url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width%3D'96' height%3D'8'%3E%3Cpath d%3D'M0 8 L0 3 L3 1 L6 2.9 L9 2.3 L12 1.2 L15 4.6 L18 2.7 L21 3.2 L24 3 L27 3 L30 2.2 L33 1.9 L36 4 L39 1.6 L42 2.6 L45 3.5 L48 4.5 L51 2.6 L54 1.4 L57 1.9 L60 4.1 L63 3.5 L66 3.3 L69 3 L72 2 L75 2.3 L78 4.3 L81 1 L84 1.8 L87 3.4 L90 4 L93 1.1 L96 3 L96 8Z'%2F%3E%3C%2Fsvg%3E");
+  --rasgo-baixo: url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width%3D'96' height%3D'8'%3E%3Cpath d%3D'M0 0 L0 5 L3 7 L6 5.1 L9 5.7 L12 6.8 L15 3.4000000000000004 L18 5.3 L21 4.8 L24 5 L27 5 L30 5.8 L33 6.1 L36 4 L39 6.4 L42 5.4 L45 4.5 L48 3.5 L51 5.4 L54 6.6 L57 6.1 L60 3.9000000000000004 L63 4.5 L66 4.7 L69 5 L72 6 L75 5.7 L78 3.7 L81 7 L84 6.2 L87 4.6 L90 4 L93 6.9 L96 5 L96 0Z'%2F%3E%3C%2Fsvg%3E");
+  --rasgo-esq: url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width%3D'8' height%3D'96'%3E%3Cpath d%3D'M8 0 L3 0 L1 3 L2.9 6 L2.3 9 L1.2 12 L4.6 15 L2.7 18 L3.2 21 L3 24 L3 27 L2.2 30 L1.9 33 L4 36 L1.6 39 L2.6 42 L3.5 45 L4.5 48 L2.6 51 L1.4 54 L1.9 57 L4.1 60 L3.5 63 L3.3 66 L3 69 L2 72 L2.3 75 L4.3 78 L1 81 L1.8 84 L3.4 87 L4 90 L1.1 93 L3 96 L8 96Z'%2F%3E%3C%2Fsvg%3E");
+  --rasgo-dir: url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width%3D'8' height%3D'96'%3E%3Cpath d%3D'M0 0 L5 0 L7 3 L5.1 6 L5.7 9 L6.8 12 L3.4000000000000004 15 L5.3 18 L4.8 21 L5 24 L5 27 L5.8 30 L6.1 33 L4 36 L6.4 39 L5.4 42 L4.5 45 L3.5 48 L5.4 51 L6.6 54 L6.1 57 L3.9000000000000004 60 L4.5 63 L4.7 66 L5 69 L6 72 L5.7 75 L3.7 78 L7 81 L6.2 84 L4.6 87 L4 90 L6.9 93 L5 96 L0 96Z'%2F%3E%3C%2Fsvg%3E");
+}
+
+:root:not([data-vision]) #conteudo-principal :is(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl):not(input, textarea, select, .lawd-btn-primary, .lawd-selo),
+:root:not([data-vision]) .lawd-recorte {
+  -webkit-mask:
+    linear-gradient(#000 0 0) center / calc(100% - 14px) calc(100% - 14px) no-repeat,
+    var(--rasgo-cima) left top / 96px 8px repeat-x,
+    var(--rasgo-baixo) left bottom / 96px 8px repeat-x,
+    var(--rasgo-esq) left top / 8px 96px repeat-y,
+    var(--rasgo-dir) right top / 8px 96px repeat-y;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 14px) calc(100% - 14px) no-repeat,
+    var(--rasgo-cima) left top / 96px 8px repeat-x,
+    var(--rasgo-baixo) left bottom / 96px 8px repeat-x,
+    var(--rasgo-esq) left top / 8px 96px repeat-y,
+    var(--rasgo-dir) right top / 8px 96px repeat-y;
+  border-color: transparent !important;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:root:not([data-vision]) #conteudo-principal :is(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl):is(button, a):focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: -10px;
+}
+
+/* Traço do resultado como carimbo de correio: moldura dupla, inclinada */
+.lawd-carimbo {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  color: var(--acento-texto);
+  border: 3px double currentColor;
+  border-radius: 6px;
+  transform: rotate(-4deg);
+}
+
+/* Rótulo de papel para títulos que ficariam soltos sobre o mural */
+.lawd-etiqueta {
+  background-color: var(--card-bg);
+  padding: 0.7rem 0.95rem;
+}
+
+/* ---------- Opções do quiz: blocos coloridos da paleta ---------- */
+.lawd-opcao {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border: 0;
+  color: var(--opcao-tinta);
+  transition: transform 0.18s ease;
+}
+
+.lawd-opcao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--opcao-cor);
+  filter: url(#papel-fino);
+  transition: box-shadow 0.18s ease;
+}
+
+.lawd-opcao:hover {
+  transform: translateY(-1px) rotate(-0.4deg);
+}
+
+.lawd-opcao--marcada {
+  transform: rotate(-1deg) scale(1.015);
+}
+
+.lawd-opcao--marcada::before {
+  box-shadow: 5px 5px 0 var(--cor-pepino);
+}
+
+.lawd-opcao-letra {
+  border-radius: 999px;
+  background-color: var(--opcao-tinta);
+  color: var(--opcao-cor);
+}
+
+.lawd-opcao:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+:root[data-vision] .lawd-opcao {
+  color: var(--fg);
+}
+
+:root[data-vision] .lawd-opcao::before {
+  filter: none;
+  background-color: var(--superficie);
+  border: 1.5px solid var(--linha);
+}
+
+:root[data-vision] .lawd-opcao--marcada::before {
+  background-color: var(--acento);
+  box-shadow: none;
+}
+
+:root[data-vision] .lawd-opcao--marcada {
+  color: var(--sobre-acento);
+}
+
+:root[data-vision] .lawd-opcao-letra {
+  background-color: var(--card-bg);
+  color: var(--acento-texto);
+}
+
+/* Ícones oficiais do evento recoloridos por máscara */
+.lawd-icone-evento {
+  display: inline-block;
+  background-color: currentColor;
+  -webkit-mask: var(--icone-src) center / contain no-repeat;
+  mask: var(--icone-src) center / contain no-repeat;
+}
+
+/* ---------- Rodapé no estilo do site: verde com textura, borda de cima rasgada ---------- */
+.lawd-rodape {
+  background:
+    linear-gradient(rgba(0, 59, 14, 0.7), rgba(0, 59, 14, 0.7)),
+    url("/texturas/sunflower-seeds.webp") center / 420px auto repeat,
+    var(--cor-pepino);
+  background-blend-mode: normal, soft-light, normal;
+  -webkit-mask:
+    var(--rasgo-cima) left top / 96px 8px repeat-x,
+    linear-gradient(#000 0 0) left 7px / 100% calc(100% - 7px) no-repeat;
+  mask:
+    var(--rasgo-cima) left top / 96px 8px repeat-x,
+    linear-gradient(#000 0 0) left 7px / 100% calc(100% - 7px) no-repeat;
+}
+
+:root[data-vision] .lawd-rodape {
+  background: var(--maquina-bg);
+  -webkit-mask: none;
+  mask: none;
+}
+
+/* ---------- Bilhete colado (como "Tem espaço na mesa…" do site) ---------- */
+.lawd-nota {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  padding: 0.55rem 1.1rem;
+  font-family: "Montserrat Alternates", var(--font-sans);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--nota-tinta, var(--cor-areia));
+  transform: rotate(var(--nota-giro, -1.5deg));
+}
+
+.lawd-nota::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--nota-cor, var(--cor-azul));
+  filter: url(#papel-fino);
+}
+
+:root[data-vision] .lawd-nota {
+  color: var(--fg);
+  transform: none;
+}
+
+:root[data-vision] .lawd-nota::before {
+  filter: none;
+  background-color: var(--superficie);
+}
+
+/*
+ * Folha de papel dentro de um painel escuro: devolve todos os tokens ao
+ * contexto "papel" (os painéis .lawd-machine os redefinem para tinta clara).
+ */
+.lawd-machine .lawd-folha {
+  --fg: var(--cor-pepino);
+  --suave: #4d3413;
+  --acento-texto: #9c0101;
+  --linha: rgba(0, 59, 14, 0.3);
+  --superficie: #f6e1c1;
+  --ok: #0f5a22;
+  color: var(--fg);
+}
+
+.lawd-machine .lawd-folha .font-titulo {
+  filter: url(#titulo-textura-areia);
+}
+
+/* Indicadores em bloco colorido: texto creme, ≥ 4,5:1 em tomate, azul e café */
+.lawd-indicador {
+  color: var(--tinta-clara);
+}
+
+:root[data-vision] .lawd-machine .lawd-folha {
+  --fg: inherit;
+  --suave: inherit;
+  --acento-texto: inherit;
+  --linha: var(--maquina-linha);
+  --superficie: var(--maquina-surface);
+  --ok: inherit;
+}
+
+:root[data-vision] .lawd-indicador {
+  color: var(--fg);
 }

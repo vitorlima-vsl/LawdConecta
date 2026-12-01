@@ -37,7 +37,7 @@ export const LawdBrandMark: React.FC<LawdBrandMarkProps> = ({
     <div className="flex flex-col leading-none">
       <div className="flex items-center gap-1.5">
         <span
-          className="font-display font-bold tracking-[0.04em] text-sm px-2.5 py-0.5 rounded-[5px] select-none"
+          className="font-lawd font-bold tracking-[0.04em] text-sm px-2.5 py-0.5 rounded-[5px] select-none"
           style={{
             backgroundColor: 'var(--acento)',
             color: 'var(--sobre-acento)',
@@ -60,7 +60,7 @@ export const LawdBrandMark: React.FC<LawdBrandMarkProps> = ({
       {!compact && (
         <span
           className="font-tech text-[10px] sm:text-[11px] uppercase tracking-[0.06em] mt-1"
-          style={{ color: inverted ? '#cbb8e8' : 'var(--suave)' }}
+          style={{ color: inverted ? '#e8d3c4' : 'var(--suave)' }}
         >
           Liga Acadêmica de Desenvolvimento Web
         </span>
@@ -100,4 +100,20 @@ export const LawdChevrons: React.FC<{ className?: string }> = ({
       opacity="0.45"
     />
   </svg>
+);
+
+/**
+ * Official LAWD globe recolored to a single palette ink (follows currentColor),
+ * using the same mask technique as the event logo. The network lines stay
+ * transparent, so the paper shows through them.
+ */
+export const LawdGlobeTinta: React.FC<{ readonly className?: string }> = ({
+  className = 'w-20 h-20',
+}) => (
+  <span
+    role="img"
+    aria-label="LAWD — Liga Acadêmica de Desenvolvimento Web"
+    className={`lawd-logo-evento ${className}`}
+    style={{ ['--logo-src' as string]: `url("${lawdGlobo}")` }}
+  />
 );

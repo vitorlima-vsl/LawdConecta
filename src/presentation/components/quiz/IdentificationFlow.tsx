@@ -181,7 +181,7 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
       <form
         onSubmit={handleNext}
         noValidate
-        className="lawd-card lawd-card-active rounded-3xl p-5 sm:p-6 overflow-hidden"
+        className="lawd-card lawd-card-active p-5 sm:p-6 overflow-hidden"
       >
         {currentSubStep === 1 && (
           <div
@@ -189,7 +189,7 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
             className={`space-y-5 ${direction === 1 ? 'animate-slide-next' : 'animate-slide-prev'}`}
           >
               <div>
-                <h2 className="font-display font-semibold text-2xl leading-tight">
+                <h2 className="font-titulo text-2xl leading-tight">
                   Quem está chegando à mesa?
                 </h2>
                 <p className="text-sm mt-1" style={{ color: 'var(--suave)' }}>
@@ -327,7 +327,7 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
               className={`space-y-5 ${direction === 1 ? 'animate-slide-next' : 'animate-slide-prev'}`}
             >
               <div>
-                <h2 className="font-display font-semibold text-2xl leading-tight">
+                <h2 className="font-titulo text-2xl leading-tight">
                   De onde você vem,{' '}
                   <span style={{ color: 'var(--acento-texto)' }}>
                     {draft.fullName.trim().split(' ')[0]}
@@ -335,7 +335,7 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                   ?
                 </h2>
                 <p className="text-sm mt-1" style={{ color: 'var(--suave)' }}>
-                  Queremos conhecer o público do Café com Case À MESA e conectar
+                  Queremos conhecer o público do Café com Case À Mesa e conectar
                   áreas!
                 </p>
               </div>
@@ -371,7 +371,7 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                         }}
                       >
                         <div className="flex items-center justify-between gap-1">
-                          <span className="font-display font-semibold text-sm">
+                          <span className="font-evento font-semibold text-sm">
                             {inst.value}
                           </span>
                           {selected && <Check className="w-4 h-4 shrink-0" aria-hidden="true" />}
@@ -480,7 +480,7 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
               className={`space-y-5 ${direction === 1 ? 'animate-slide-next' : 'animate-slide-prev'}`}
             >
               <div>
-                <h2 className="font-display font-semibold text-2xl leading-tight">
+                <h2 className="font-titulo text-2xl leading-tight">
                   O que mais desperta seu interesse?
                 </h2>
                 <p className="text-sm mt-1" style={{ color: 'var(--suave)' }}>
@@ -564,7 +564,7 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                             : '1.5px solid var(--linha)',
                         }}
                       >
-                        <span className="inline-flex items-center justify-center gap-1 font-display font-semibold text-sm">
+                        <span className="inline-flex items-center justify-center gap-1 font-evento font-semibold text-sm">
                           {selected && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
                           {opt.label}
                         </span>
@@ -607,7 +607,7 @@ export const IdentificationFlow: React.FC<IdentificationFlowProps> = ({
                   onChange={(e) =>
                     updateField('wantsLawdUpdates', e.target.checked)
                   }
-                  className="mt-0.5 w-5 h-5 accent-[#6a18e0] rounded cursor-pointer shrink-0"
+                  className="mt-0.5 w-5 h-5 accent-[var(--acento)] rounded cursor-pointer shrink-0"
                 />
                 <span className="text-xs sm:text-sm leading-snug">
                   <strong className="font-semibold block">
