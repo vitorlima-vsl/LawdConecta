@@ -1,5 +1,4 @@
 import {
-  AlertTriangle,
   Database,
   Download,
   Eye,
@@ -10,7 +9,6 @@ import {
   LogOut,
   MessageSquareHeart,
   Printer,
-  RefreshCw,
   Search,
   Sparkles,
   Star,
@@ -37,24 +35,24 @@ import {
 } from '../../../domain/services/analyticsEngine';
 import type { DataSourceMode } from '../../../infrastructure/persistence/repositoryFactory';
 import { IngredientIllustration } from '../brand/IngredientIllustration';
+import {
+  ConfirmActionModal,
+  type ConfirmModalTone,
+} from './ConfirmActionModal';
 
 interface AdminDashboardProps {
   readonly participants: readonly Participant[];
   readonly analytics: StandAnalytics;
   readonly dataSourceMode: DataSourceMode;
   readonly demosEnabled: boolean;
-  readonly onToggleDemos: (enabled: boolean) => Promise<void>;
   readonly onDeleteParticipant: (id: string) => Promise<void>;
-  readonly onResetDemoData: () => Promise<void>;
   readonly onClearAll: () => Promise<void>;
   readonly onLogout: () => void;
 }
 
-type ConfirmActionType =
-  | 'disable_demos'
-  | 'enable_demos'
-  | 'reset_demos'
-  | 'clear_all';
+type PendingAdminAction =
+  | { readonly kind: 'clear_all' }
+  | { readonly kind: 'delete_participant'; readonly participant: Participant };
 
 const INSTITUTIONS: readonly InstitutionType[] = [
   'UFS',
@@ -87,9 +85,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   analytics,
   dataSourceMode,
   demosEnabled,
-  onToggleDemos,
   onDeleteParticipant,
-  onResetDemoData,
   onClearAll,
   onLogout,
 }) => {
@@ -98,40 +94,33 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [institutionFilter, setInstitutionFilter] = useState<InstitutionType | 'all'>('all');
   const [selectedParticipant, setSelectedParticipant] = useState<Participant | null>(null);
   const [compatReport, setCompatReport] = useState<CompatibilityReport | null>(null);
-  const [pendingAction, setPendingAction] = useState<ConfirmActionType | null>(null);
+  const [pendingAction, setPendingAction] = useState<PendingAdminAction | null>(null);
   const [isProcessingAction, setIsProcessingAction] = useState(false);
 
-  const confirmDialogConfig: Record<
-    ConfirmActionType,
-    {
-      title: string;
-      description: string;
-      confirmLabel: string;
-      tone: 'primary' | 'emerald' | 'danger';
+  const activeConfirmDialog = useMemo<{
+    eyebrow?: string;
+    title: string;
+    description: string;
+    confirmLabel: string;
+    tone: ConfirmModalTone;
+    participant?: Participant;
+  } | null>(() => {
+    if (!pendingAction) return null;
+
+    if (pendingAction.kind === 'delete_participant') {
+      const { participant } = pendingAction;
+      return {
+        eyebrow: 'Confirmação • Excluir registro',
+        title: 'Excluir este participante?',
+        description: `As respostas do quiz, compatibilidades registradas e o feedback de ${participant.identification.fullName} serão removidos permanentemente e não poderão ser recuperados.`,
+        confirmLabel: 'Sim, excluir',
+        tone: 'danger',
+        participant,
+      };
     }
-  > = {
-    disable_demos: {
-      title: 'Desabilitar participantes demo para o dia do CCC?',
-      description:
-        'Os 10 participantes pré-cadastrados de teste serão ocultados do quiz, do contador, do pareamento de duplas e dos relatórios. Nenhum participante real será apagado e você pode reativar os demos quando quiser.',
-      confirmLabel: 'Sim, desabilitar demos',
-      tone: 'emerald',
-    },
-    enable_demos: {
-      title: 'Reativar os 10 participantes demo?',
-      description:
-        'Os 10 participantes pré-cadastrados voltarão a aparecer no quiz, nos gráficos e no relatório de compatibilidade para testes. Todos os participantes reais cadastrados continuam preservados.',
-      confirmLabel: 'Sim, ativar demos',
-      tone: 'primary',
-    },
-    reset_demos: {
-      title: 'Restaurar dados para os 10 demos originais?',
-      description:
-        'Isso irá reativar o modo demo e substituir a lista atual pelos 10 participantes pré-cadastrados originais. Participantes adicionados manualmente neste navegador serão removidos.',
-      confirmLabel: 'Sim, restaurar 10 demos',
-      tone: 'danger',
-    },
-    clear_all: {
+
+    return {
+      eyebrow: 'Atenção • Ação irreversível',
       title: demosEnabled
         ? 'Limpar todos os participantes?'
         : 'Limpar todos os participantes reais?',
@@ -140,20 +129,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         : 'Todos os participantes reais registrados no evento serão removidos deste navegador. Os demos continuarão desabilitados.',
       confirmLabel: 'Sim, limpar tudo',
       tone: 'danger',
-    },
-  };
+    };
+  }, [pendingAction, demosEnabled]);
 
   const handleConfirmPendingAction = async () => {
     if (!pendingAction || isProcessingAction) return;
     setIsProcessingAction(true);
     try {
-      if (pendingAction === 'disable_demos') {
-        await onToggleDemos(false);
-      } else if (pendingAction === 'enable_demos') {
-        await onToggleDemos(true);
-      } else if (pendingAction === 'reset_demos') {
-        await onResetDemoData();
-      } else if (pendingAction === 'clear_all') {
+      if (pendingAction.kind === 'delete_participant') {
+        await onDeleteParticipant(pendingAction.participant.id);
+        if (selectedParticipant?.id === pendingAction.participant.id) {
+          setSelectedParticipant(null);
+        }
+      } else if (pendingAction.kind === 'clear_all') {
         await onClearAll();
       }
       setPendingAction(null);
@@ -291,54 +279,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
           <button
             type="button"
-            onClick={() =>
-              setPendingAction(demosEnabled ? 'disable_demos' : 'enable_demos')
-            }
-            className="min-h-[42px] px-3.5 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-            style={
-              demosEnabled
-                ? {
-                    backgroundColor: 'color-mix(in srgb, var(--warn) 16%, transparent)',
-                    color: 'var(--warn)',
-                    border: '1px solid color-mix(in srgb, var(--warn) 42%, transparent)',
-                  }
-                : {
-                    backgroundColor: 'color-mix(in srgb, var(--ok) 18%, transparent)',
-                    color: 'var(--ok)',
-                    border: '1px solid color-mix(in srgb, var(--ok) 42%, transparent)',
-                  }
-            }
-          >
-            {demosEnabled ? (
-              <>
-                <FlaskConicalOff className="w-3.5 h-3.5" />
-                Desabilitar Demos (CCC)
-              </>
-            ) : (
-              <>
-                <FlaskConical className="w-3.5 h-3.5" />
-                Ativar Demos
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
             onClick={handleExportCsv}
             disabled={filtered.length === 0}
             className="min-h-[42px] px-3.5 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 text-[var(--fg)] bg-[var(--ok)]/20 border border-[var(--ok)]/45 hover:bg-[var(--ok)]/30 disabled:opacity-40 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             Exportar CSV
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setPendingAction('reset_demos')}
-            className="min-h-[42px] px-3.5 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 text-[var(--fg)] bg-[var(--veu)] border border-[var(--linha)] hover:bg-[var(--veu)] cursor-pointer"
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            Restaurar 10 Demos
           </button>
 
           <button
@@ -587,7 +533,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {participants.length > 0 && (
             <button
               type="button"
-              onClick={() => setPendingAction('clear_all')}
+              onClick={() => setPendingAction({ kind: 'clear_all' })}
               className="font-tech text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1 px-3 py-1.5 rounded-lg cursor-pointer"
               style={{ color: 'var(--danger)' }}
             >
@@ -672,8 +618,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               Nenhum participante encontrado.
             </p>
             <p className="text-xs">
-              Ajuste os filtros ou clique em “Restaurar 10 Demos” para testar a
-              visualização.
+              Ajuste os filtros ou aguarde novos registros no quiz.
             </p>
           </div>
         ) : (
@@ -777,9 +722,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                     <button
                       type="button"
-                      onClick={() => onDeleteParticipant(p.id)}
+                      onClick={() =>
+                        setPendingAction({
+                          kind: 'delete_participant',
+                          participant: p,
+                        })
+                      }
                       aria-label={`Remover ${p.identification.fullName}`}
-                      className="w-9 h-9 rounded-xl inline-flex items-center justify-center cursor-pointer"
+                      className="w-9 h-9 rounded-xl inline-flex items-center justify-center cursor-pointer transition-colors hover:opacity-90"
                       style={{
                         backgroundColor: 'color-mix(in srgb, var(--danger) 10%, transparent)',
                         color: 'var(--danger)',
@@ -844,100 +794,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </section>
       )}
 
-      {/* Confirmation Modal for Demo Toggle, Reset & Clear Actions */}
-      {pendingAction &&
-        typeof document !== 'undefined' &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={confirmDialogConfig[pendingAction].title}
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#1c1f1c]/85 backdrop-blur-sm"
-            onClick={() => !isProcessingAction && setPendingAction(null)}
-          >
-            <div
-              className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-5 shadow-2xl"
-              style={{
-                backgroundColor: 'var(--bg)',
-                border: '1px solid var(--linha)',
-              }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-start gap-3">
-                <span
-                  className="w-11 h-11 rounded-2xl inline-flex items-center justify-center shrink-0"
-                  style={
-                    confirmDialogConfig[pendingAction].tone === 'danger'
-                      ? {
-                          backgroundColor: 'color-mix(in srgb, var(--danger) 16%, transparent)',
-                          color: 'var(--danger)',
-                        }
-                      : confirmDialogConfig[pendingAction].tone === 'emerald'
-                        ? {
-                            backgroundColor: 'color-mix(in srgb, var(--ok) 16%, transparent)',
-                            color: 'var(--ok)',
-                          }
-                        : {
-                            backgroundColor: 'color-mix(in srgb, var(--acento) 20%, transparent)',
-                            color: 'var(--acento-texto)',
-                          }
-                  }
-                >
-                  <AlertTriangle className="w-5 h-5" />
-                </span>
-                <div className="space-y-1.5">
-                  <h3 className="font-evento font-bold text-lg leading-snug text-[var(--fg)]">
-                    {confirmDialogConfig[pendingAction].title}
-                  </h3>
-                  <p
-                    className="text-xs sm:text-sm leading-relaxed"
-                    style={{ color: 'var(--suave)' }}
-                  >
-                    {confirmDialogConfig[pendingAction].description}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
-                <button
-                  type="button"
-                  disabled={isProcessingAction}
-                  onClick={() => setPendingAction(null)}
-                  className="min-h-[44px] px-4 rounded-xl font-tech text-xs font-semibold uppercase tracking-wider cursor-pointer"
-                  style={{
-                    backgroundColor: 'var(--superficie)',
-                    color: 'var(--suave)',
-                    border: '1px solid var(--linha)',
-                  }}
-                >
-                  Cancelar
-                </button>
-
-                <button
-                  type="button"
-                  disabled={isProcessingAction}
-                  onClick={handleConfirmPendingAction}
-                  className="min-h-[44px] px-5 rounded-xl font-display font-semibold text-sm text-[var(--sobre-acento)] cursor-pointer disabled:opacity-50"
-                  style={
-                    confirmDialogConfig[pendingAction].tone === 'danger'
-                      ? { backgroundColor: 'var(--danger)' }
-                      : confirmDialogConfig[pendingAction].tone === 'emerald'
-                        ? { backgroundColor: 'var(--ok)' }
-                        : {
-                            background:
-                              'var(--acento)',
-                          }
-                  }
-                >
-                  {isProcessingAction
-                    ? 'Aplicando...'
-                    : confirmDialogConfig[pendingAction].confirmLabel}
-                </button>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
+      {/* Confirmation Modal for Delete, Demo Toggle, Reset & Clear Actions */}
+      <ConfirmActionModal
+        open={Boolean(activeConfirmDialog)}
+        eyebrow={activeConfirmDialog?.eyebrow}
+        title={activeConfirmDialog?.title ?? ''}
+        description={activeConfirmDialog?.description ?? ''}
+        confirmLabel={activeConfirmDialog?.confirmLabel ?? 'Confirmar'}
+        tone={activeConfirmDialog?.tone ?? 'primary'}
+        participant={activeConfirmDialog?.participant}
+        isProcessing={isProcessingAction}
+        onCancel={() => setPendingAction(null)}
+        onConfirm={handleConfirmPendingAction}
+      />
 
       {/* Compatibility & Duos Report Modal */}
       {compatReport &&
