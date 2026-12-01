@@ -892,35 +892,38 @@ body::before {
 }
 
 /*
- * Folha de papel dentro de um painel escuro: devolve todos os tokens ao
- * contexto "papel" (os painéis .lawd-machine os redefinem para tinta clara).
+ * Folha de papel dentro de um contexto escuro (painel .lawd-machine ou
+ * cabeçalho/rodapé .lawd-tinta-clara, que trocam os tokens para tinta clara):
+ * devolve todos os tokens ao contexto "papel". Nos modos de acessibilidade
+ * a regra não se aplica e a folha herda as cores escuras do modo.
  */
-.lawd-machine .lawd-folha {
+:root:not([data-vision]) :is(.lawd-machine, .lawd-tinta-clara) .lawd-folha {
   --fg: var(--cor-pepino);
   --suave: #4d3413;
   --acento-texto: #9c0101;
   --linha: rgba(0, 59, 14, 0.3);
+  --linha-forte: rgba(0, 59, 14, 0.45);
+  --veu: rgba(0, 59, 14, 0.07);
   --superficie: #f6e1c1;
+  --superficie-hover: #f1d6ad;
+  --acento: var(--cor-pepino);
+  --sobre-acento: var(--cor-cenoura);
+  --foco: var(--cor-azul);
   --ok: #0f5a22;
+  --warn: var(--cor-cafe);
+  --danger: #9c0101;
+  --no-rede: var(--cor-tomate);
+  --sombra-botao: rgba(178, 91, 6, 0.66);
   color: var(--fg);
 }
 
-.lawd-machine .lawd-folha .font-titulo {
+:root:not([data-vision]) :is(.lawd-machine, .lawd-tinta-clara) .lawd-folha .font-titulo {
   filter: url(#titulo-textura-areia);
 }
 
 /* Indicadores em bloco colorido: texto creme, ≥ 4,5:1 em tomate, azul e café */
 .lawd-indicador {
   color: var(--tinta-clara);
-}
-
-:root[data-vision] .lawd-machine .lawd-folha {
-  --fg: inherit;
-  --suave: inherit;
-  --acento-texto: inherit;
-  --linha: var(--maquina-linha);
-  --superficie: var(--maquina-surface);
-  --ok: inherit;
 }
 
 :root[data-vision] .lawd-indicador {

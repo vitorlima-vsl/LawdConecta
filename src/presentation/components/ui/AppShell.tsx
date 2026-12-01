@@ -31,9 +31,9 @@ const VISION_OPTIONS: readonly {
 }[] = [
   {
     id: 'default',
-    label: 'Padrão LAWD',
-    desc: 'Roxo escuro de alto contraste',
-    swatches: ['var(--acento)', 'var(--ok)'],
+    label: 'Padrão do evento',
+    desc: 'Cores do Café com Case À Mesa',
+    swatches: ['var(--cor-pepino)', 'var(--cor-laranja)'],
   },
   {
     id: 'high-contrast',
@@ -466,9 +466,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <div
                   role="dialog"
                   aria-label="Opções de acessibilidade"
-                  className="absolute right-0 mt-2 w-[330px] rounded-2xl p-4 shadow-2xl space-y-4 z-50"
+                  className="lawd-folha absolute right-0 mt-2 w-[330px] rounded-2xl p-4 shadow-2xl space-y-4 z-50"
                   style={{
-                    backgroundColor: 'var(--bg)',
+                    backgroundColor: 'var(--card-bg)',
                     border: '1.5px solid var(--linha-forte)',
                   }}
                 >
