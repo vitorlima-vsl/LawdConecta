@@ -211,7 +211,7 @@ describe('Application Layer — Use Cases, Sequential FIFO IDs, Feedback & Admin
     expect(assignExclusiveFifoCouples(list1).couples).toHaveLength(0);
     expect(assignExclusiveFifoCouples(list1).unpaired).toHaveLength(1);
 
-    // 3. 2º participante real (Gabriel #2 - Caranguejo) -> 1 dupla dose dupla (90%) sem quebrar!
+    // 3. 2º participante real (Gabriel #2 - Caranguejo) -> 1 dupla dose dupla (65%) sem quebrar!
     const gabriel = await submitQuiz.execute({
       identification: {
         fullName: 'Gabriel Real',
@@ -228,7 +228,7 @@ describe('Application Layer — Use Cases, Sequential FIFO IDs, Feedback & Admin
     const list2 = await repo.list();
     const match2 = assignExclusiveFifoCouples(list2);
     expect(match2.couples).toHaveLength(1);
-    expect(match2.couples[0].compatibility.percentage).toBe(90);
+    expect(match2.couples[0].compatibility.percentage).toBe(65);
 
     // 4. 3º participante real (Ana #3 - Coco) -> #1 Guilherme + #3 Ana (100%), #2 Gabriel aguarda!
     await submitQuiz.execute({

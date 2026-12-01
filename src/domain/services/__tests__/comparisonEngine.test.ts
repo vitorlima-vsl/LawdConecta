@@ -63,10 +63,10 @@ function makeParticipant(
 describe('comparisonEngine & CompareCompatibilityUseCase', () => {
   it('builds read-only official couple status map preserving locked 100%, provisional, and waiting states', () => {
     const p1 = makeParticipant('p1', 1, 'Ana Caranguejo', 'caranguejo');
-    const p2 = makeParticipant('p2', 2, 'Bruno Aratu', 'aratu'); // 100% locked with p1
-    const p3 = makeParticipant('p3', 3, 'Carla Amendoim', 'amendoim'); // 95% provisional with p4
+    const p2 = makeParticipant('p2', 2, 'Bruno Coco', 'coco'); // 100% locked with p1
+    const p3 = makeParticipant('p3', 3, 'Carla Amendoim', 'amendoim'); // 75% provisional with p4
     const p4 = makeParticipant('p4', 4, 'Diego Amendoim', 'amendoim');
-    const p5 = makeParticipant('p5', 5, 'Eva Coco', 'coco'); // waiting
+    const p5 = makeParticipant('p5', 5, 'Eva Aratu', 'aratu'); // waiting
 
     const statusMap = buildOfficialStatusMap([p1, p2, p3, p4, p5]);
 
@@ -86,7 +86,7 @@ describe('comparisonEngine & CompareCompatibilityUseCase', () => {
       institution: 'UFS',
       interests: ['Desenvolvimento Web (LAWD)', 'Networking'],
     });
-    const p2 = makeParticipant('p2', 2, 'Bruno Aratu', 'aratu', {
+    const p2 = makeParticipant('p2', 2, 'Bruno Coco', 'coco', {
       area: 'Ciências Humanas',
       institution: 'UNIT',
       interests: [
@@ -94,7 +94,7 @@ describe('comparisonEngine & CompareCompatibilityUseCase', () => {
         'Direitos humanos & Políticas públicas',
       ],
     });
-    const p3 = makeParticipant('p3', 3, 'Clara Coco', 'coco', {
+    const p3 = makeParticipant('p3', 3, 'Clara Aratu', 'aratu', {
       area: 'Comunicação Social',
       institution: 'UFS',
       interests: ['Networking'],
@@ -107,7 +107,7 @@ describe('comparisonEngine & CompareCompatibilityUseCase', () => {
     // Compare p1 with p3 (not her official partner p2)
     const comparison = compareParticipants(p1, p3, statusMap);
 
-    expect(comparison.compatibility.percentage).toBe(100);
+    expect(comparison.compatibility.percentage).toBe(75);
     expect(comparison.sharedInterests).toEqual(['Networking']);
     expect(comparison.isCrossArea).toBe(true);
     expect(comparison.sameInstitution).toBe(true);
@@ -119,6 +119,7 @@ describe('comparisonEngine & CompareCompatibilityUseCase', () => {
     // Comparing official couple recognizes areOfficialCouple = true
     const officialComparison = compareParticipants(p1, p2, statusMap);
     expect(officialComparison.areOfficialCouple).toBe(true);
+    expect(officialComparison.compatibility.percentage).toBe(100);
 
     // Pool remains 100% untouched
     expect(JSON.stringify(pool)).toBe(beforeSnapshot);
@@ -126,9 +127,9 @@ describe('comparisonEngine & CompareCompatibilityUseCase', () => {
 
   it('lists comparison candidates excluding the anchor and sorted by compatibility DESC then ID ASC', () => {
     const anchor = makeParticipant('p1', 1, 'Ana Caranguejo', 'caranguejo');
-    const p2 = makeParticipant('p2', 2, 'Beto Milho', 'milho'); // 80%
+    const p2 = makeParticipant('p2', 2, 'Beto Milho', 'milho'); // 45%
     const p3 = makeParticipant('p3', 3, 'Caio Coco', 'coco'); // 100%
-    const p4 = makeParticipant('p4', 4, 'Duda Aratu', 'aratu'); // 100%
+    const p4 = makeParticipant('p4', 4, 'Duda Aratu', 'aratu'); // 75%
 
     const candidates = listComparisonCandidates(anchor, [anchor, p2, p3, p4]);
 
@@ -138,7 +139,7 @@ describe('comparisonEngine & CompareCompatibilityUseCase', () => {
 
   it('CompareCompatibilityUseCase operates strictly read-only on ParticipantRepository', async () => {
     const p1 = makeParticipant('p1', 1, 'Ana', 'caranguejo');
-    const p2 = makeParticipant('p2', 2, 'Bruno', 'aratu');
+    const p2 = makeParticipant('p2', 2, 'Bruno', 'coco');
     const saveSpy = vi.fn();
     const deleteSpy = vi.fn();
 

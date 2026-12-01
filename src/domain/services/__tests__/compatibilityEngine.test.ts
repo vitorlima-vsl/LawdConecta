@@ -41,28 +41,28 @@ function makeTestParticipant(
   };
 }
 
-describe('compatibilityEngine — Matriz de Compatibilidade (Seção 11) & Precedência FIFO', () => {
-  const briefingPairs: Array<
+describe('compatibilityEngine — Matriz de Compatibilidade 1-para-1 Dinâmica & Precedência FIFO', () => {
+  const expectedPairs: Array<
     [IngredientId, IngredientId, number, string]
   > = [
-    ['macaxeira', 'caranguejo', 100, 'Combinação sem defeito'],
-    ['macaxeira', 'coco', 100, 'Combinação sem defeito'],
-    ['macaxeira', 'aratu', 100, 'Combinação sem defeito'],
-    ['coco', 'milho', 100, 'Combinação sem defeito'],
-    ['coco', 'aratu', 100, 'Combinação sem defeito'],
     ['coco', 'caranguejo', 100, 'Combinação sem defeito'],
-    ['aratu', 'caranguejo', 100, 'Combinação sem defeito'],
     ['milho', 'amendoim', 100, 'Combinação sem defeito'],
-    ['macaxeira', 'milho', 95, 'Boa combinação'],
-    ['macaxeira', 'amendoim', 85, 'Boa combinação'],
-    ['coco', 'amendoim', 85, 'Boa combinação'],
-    ['caranguejo', 'milho', 80, 'Química que pede tempero'],
-    ['caranguejo', 'amendoim', 80, 'Química que pede tempero'],
-    ['aratu', 'amendoim', 70, 'Química que pede tempero'],
-    ['aratu', 'milho', 70, 'Química que pede tempero'],
+    ['macaxeira', 'aratu', 100, 'Combinação sem defeito'],
+    ['macaxeira', 'coco', 85, 'Boa combinação'],
+    ['macaxeira', 'milho', 80, 'Boa combinação'],
+    ['caranguejo', 'amendoim', 80, 'Boa combinação'],
+    ['aratu', 'caranguejo', 75, 'Boa combinação'],
+    ['coco', 'milho', 70, 'Boa combinação'],
+    ['aratu', 'milho', 65, 'Química que pede tempero'],
+    ['macaxeira', 'amendoim', 60, 'Química que pede tempero'],
+    ['coco', 'amendoim', 55, 'Química que pede tempero'],
+    ['macaxeira', 'caranguejo', 50, 'Química que pede tempero'],
+    ['caranguejo', 'milho', 45, 'Tempero ousado'],
+    ['coco', 'aratu', 40, 'Tempero ousado'],
+    ['aratu', 'amendoim', 35, 'Tempero ousado'],
   ];
 
-  it.each(briefingPairs)(
+  it.each(expectedPairs)(
     'valida exatamente a combinação %s + %s = %i%% (%s) em ambas as ordens',
     (a, b, expectedPct, expectedLabel) => {
       const forward = calculateCompatibility(a, b);
@@ -79,13 +79,26 @@ describe('compatibilityEngine — Matriz de Compatibilidade (Seção 11) & Prece
     }
   );
 
-  it('cobre todos os 36 pares ordenados (15 distintos + 6 dose dupla) sem falhas', () => {
+  it('cobre todos os 36 pares ordenados, garante 1 único par 100% por ingrediente e zero empates por linha', () => {
     for (const a of INGREDIENT_IDS) {
-      for (const b of INGREDIENT_IDS) {
-        const res = calculateCompatibility(a, b);
-        expect(res.percentage).toBeGreaterThanOrEqual(70);
+      const row = INGREDIENT_IDS.map((b) => calculateCompatibility(a, b));
+      const perfectDistinct = row.filter(
+        (res) => res.percentage === 100 && !res.isSameIngredient
+      );
+      const selfRes = row.find((res) => res.isSameIngredient)!;
+
+      // Exatamente 1 par 100% por ingrediente; dose dupla nunca é 100%
+      expect(perfectDistinct).toHaveLength(1);
+      expect(selfRes.percentage).toBeLessThan(100);
+
+      // Todas as 6 porcentagens de cada ingrediente são estritamente distintas
+      const uniquePcts = new Set(row.map((r) => r.percentage));
+      expect(uniquePcts.size).toBe(INGREDIENT_IDS.length);
+
+      for (const res of row) {
+        expect(res.percentage).toBeGreaterThanOrEqual(35);
         expect(res.percentage).toBeLessThanOrEqual(100);
-        expect(res.isSameIngredient).toBe(a === b);
+        expect(res.isSameIngredient).toBe(res.ingredientA === res.ingredientB);
       }
     }
   });
@@ -96,13 +109,16 @@ describe('compatibilityEngine — Matriz de Compatibilidade (Seção 11) & Prece
     expect(matches[0].ingredientB).toBe('milho');
     expect(matches[0].percentage).toBe(100);
     expect(matches[matches.length - 1].ingredientB).toBe('aratu');
-    expect(matches[matches.length - 1].percentage).toBe(70);
+    expect(matches[matches.length - 1].percentage).toBe(35);
   });
 
   it('getBestMatchesFor limita a quantidade corretamente', () => {
     const top2 = getBestMatchesFor('macaxeira', 2);
     expect(top2).toHaveLength(2);
-    expect(top2.every((m) => m.percentage === 100)).toBe(true);
+    expect(top2[0].ingredientB).toBe('aratu');
+    expect(top2[0].percentage).toBe(100);
+    expect(top2[1].ingredientB).toBe('coco');
+    expect(top2[1].percentage).toBe(85);
   });
 
   it('calculateBestGroupCompatibility encontra o melhor match para resultados empatados', () => {
@@ -169,23 +185,23 @@ describe('compatibilityEngine — Matriz de Compatibilidade (Seção 11) & Prece
     expect(matchForCoco2?.compatibility.percentage).toBe(100);
   });
 
-  it('UPGRADE PROVISÓRIO & TRAVA 100%: dupla 70% evolui para 100% com novo cadastro, e dupla 100% fica presa permanentemente', () => {
+  it('UPGRADE PROVISÓRIO & TRAVA 100%: dupla 35% evolui para 100% com novo cadastro, e dupla 100% fica presa permanentemente', () => {
     const aratuAnswers: QuizAnswers = { q1: 'q1_a', q2: 'q2_a', q3: 'q3_b', q4: 'q4_b' };
     const amendoimAnswers: QuizAnswers = { q1: 'q1_b', q2: 'q2_a', q3: 'q3_b', q4: 'q4_a' };
     const milhoAnswers: QuizAnswers = { q1: 'q1_a', q2: 'q2_c', q3: 'q3_a', q4: 'q4_c' };
-    const cocoAnswers: QuizAnswers = { q1: 'q1_b', q2: 'q2_c', q3: 'q3_a', q4: 'q4_c' };
+    const macaxeiraAnswers: QuizAnswers = { q1: 'q1_b', q2: 'q2_b', q3: 'q3_b', q4: 'q4_c' };
 
     const p1Aratu = makeTestParticipant('u1', 1, 'Aratu #1', aratuAnswers);
     const p2Amendoim = makeTestParticipant('u2', 2, 'Amendoim #2', amendoimAnswers);
     const p3Milho = makeTestParticipant('u3', 3, 'Milho #3', milhoAnswers);
-    const p4Coco = makeTestParticipant('u4', 4, 'Coco #4', cocoAnswers);
+    const p4Macaxeira = makeTestParticipant('u4', 4, 'Macaxeira #4', macaxeiraAnswers);
 
-    // 1. Apenas #1 Aratu e #2 Amendoim -> dupla provisória de 70%
+    // 1. Apenas #1 Aratu e #2 Amendoim -> dupla provisória de 35%
     const step1 = assignExclusiveFifoCouples([p1Aratu, p2Amendoim]);
     expect(step1.couples).toHaveLength(1);
-    expect(step1.couples[0].compatibility.percentage).toBe(70);
+    expect(step1.couples[0].compatibility.percentage).toBe(35);
 
-    // 2. Chega #3 Milho -> #2 Amendoim evolui de 70% para 100% com #3 Milho! #1 Aratu vai para espera
+    // 2. Chega #3 Milho -> #2 Amendoim evolui de 35% para 100% com #3 Milho! #1 Aratu vai para espera
     const step2 = assignExclusiveFifoCouples([p1Aratu, p2Amendoim, p3Milho]);
     expect(step2.couples).toHaveLength(1);
     expect(step2.couples[0].participantA.id).toBe('u2');
@@ -193,9 +209,9 @@ describe('compatibilityEngine — Matriz de Compatibilidade (Seção 11) & Prece
     expect(step2.couples[0].compatibility.percentage).toBe(100);
     expect(step2.unpaired.map((p) => p.id)).toEqual(['u1']);
 
-    // 3. Chega #4 Coco (100% tanto com #3 Milho quanto com #1 Aratu) ->
-    //    #2 Amendoim + #3 Milho PERMANECE PRESA (100%), e #1 Aratu fecha 100% com #4 Coco!
-    const step3 = assignExclusiveFifoCouples([p1Aratu, p2Amendoim, p3Milho, p4Coco]);
+    // 3. Chega #4 Macaxeira (100% com #1 Aratu) ->
+    //    #2 Amendoim + #3 Milho PERMANECE PRESA (100%), e #1 Aratu fecha 100% com #4 Macaxeira!
+    const step3 = assignExclusiveFifoCouples([p1Aratu, p2Amendoim, p3Milho, p4Macaxeira]);
     expect(step3.couples).toHaveLength(2);
     expect(step3.unpaired).toHaveLength(0);
     const pairIds = step3.couples.map((c) => [c.participantA.id, c.participantB.id]);
